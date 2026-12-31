@@ -238,6 +238,17 @@ export function HomePrincipal() {
               support are essential for student success.
             </blockquote>
           </div>
+          <p className="principal-body-text">
+            Our school is a part of a larger community that values kindness,
+            empathy, social-emotional learning, character development and
+            academic achievement.
+          </p>
+          <p className="principal-body-text">
+            As the Principal, I am committed to being approachable and
+            responsive to our school community — working together through
+            teamwork and mutual respect for many more years of inspiring minds
+            and shaping futures.
+          </p>
           <div className="principal-footer-row">
             <p className="principal-meta">
               <strong className="principal-meta-name">Mrs. Asha A</strong> · M.A., M.Ed.
