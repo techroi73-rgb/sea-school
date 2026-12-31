@@ -1472,6 +1472,9 @@
 .stage-photo-card:hover .stage-photo-frame {
   transform: translateY(-4px) rotate(0deg);
 }
+.stage-step-in {
+  animation: socialStepIn 0.45s ease;
+}
 .stage-title-row {
   position: relative;
   display: flex;

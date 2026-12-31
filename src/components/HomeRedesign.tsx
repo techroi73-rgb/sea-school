@@ -8,6 +8,7 @@ import {
   AdventureInteractiveCTA,
   GalleryVideoTrigger,
   HomeHeroSlider,
+  LittleStepsActivities,
   NewsSocialGridSection,
   SeaNowBento,
   TeachersCarouselSection,
@@ -171,110 +172,7 @@ export function HomeSeaNow() {
 }
 
 export function HomeLittleSteps() {
-  const stages = [
-    {
-      title: "Play & discover",
-      desc: "Early curiosity, hands-on play and caring guidance.",
-      img: 29,
-      slug: "early-years",
-      dot: "#f8c630",
-      cls: "stage-card-1",
-    },
-    {
-      title: "Think & create",
-      desc: "Competency-based learning, NCERT subjects and holistic education.",
-      img: 327,
-      slug: "primary",
-      dot: "#a7f3d0",
-      cls: "stage-card-2",
-    },
-    {
-      title: "Lead & grow",
-      desc: "Innovation, life skills and confident young citizens.",
-      img: 365,
-      slug: "secondary",
-      dot: "#ddd6fe",
-      cls: "stage-card-3",
-    },
-  ];
-
-  return (
-    <section className="home-stages-sec" data-scout-section="learning-journey">
-      <div className="home-wrap">
-        <div className="home-sec-head">
-          <div>
-            <span className="home-eyebrow" style={{ color: "var(--home-coral)" }}>
-              • The SEA learning journey
-            </span>
-            <h2 className="home-sec-title">
-              Big dreams start
-              <br />
-              <em style={{ color: "var(--home-coral)" }}>with little steps.</em>
-            </h2>
-          </div>
-          <div className="home-sec-right">
-            <p>
-              Founded by Shri A. Krishnappa in 2001, SEA makes quality education
-              accessible while nurturing confidence, values and curiosity.
-            </p>
-          </div>
-        </div>
-
-        <div className="home-stages-wrapper">
-          <svg
-            className="home-stages-path"
-            viewBox="0 0 1200 260"
-            fill="none"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M -40 165 Q 160 45, 360 175 T 760 140 T 1240 120"
-              stroke="#ef4438"
-              strokeWidth="2.5"
-              strokeDasharray="7 8"
-              strokeLinecap="round"
-            />
-            <path
-              d="M412 108 L417 123 L432 128 L417 133 L412 148 L407 133 L392 128 L407 123 Z"
-              fill="#ef4438"
-            />
-            <path
-              d="M832 148 L837 163 L852 168 L837 173 L832 188 L827 173 L812 168 L827 163 Z"
-              fill="#1d4ed8"
-            />
-          </svg>
-
-          <div className="home-stages-grid">
-            {stages.map((s) => (
-              <a
-                href={url(s.slug)}
-                key={s.slug}
-                className={`stage-photo-card ${s.cls}`}
-              >
-                <div className="stage-photo-frame">
-                  <Photo
-                    id={s.img}
-                    alt={s.title}
-                    sizes="(max-width: 768px) 90vw, 28vw"
-                  />
-                </div>
-                <div className="stage-title-row">
-                  <span
-                    className="stage-dot"
-                    style={{ background: s.dot }}
-                    aria-hidden="true"
-                  />
-                  <h3>{s.title}</h3>
-                </div>
-                <p>{s.desc}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <LittleStepsActivities />;
 }
 
 export function HomePrincipal() {

@@ -656,6 +656,159 @@ export function TeachersCarouselSection({
   );
 }
 
+const ACTIVITY_STAGES = [
+  {
+    title: "Bharatanatyam & Dance",
+    desc: "Classical Bharatanatyam, western dance and cultural expression.",
+    img: 309,
+    slug: "activities",
+    dot: "#f8c630",
+  },
+  {
+    title: "Yoga, Arts & Karate",
+    desc: "Mindfulness, creative arts, music, tabla, keyboard and karate.",
+    img: 36,
+    slug: "activities",
+    dot: "#a7f3d0",
+  },
+  {
+    title: "Robotics & ATL",
+    desc: "Hands-on robotics workshops, abacus and working science models.",
+    img: 172,
+    slug: "atal",
+    dot: "#ddd6fe",
+  },
+  {
+    title: "NCC Cadets",
+    desc: "Cadet training, parades, discipline and national service.",
+    img: 351,
+    slug: "ncc",
+    dot: "#f8c630",
+  },
+  {
+    title: "Scouts & Guides",
+    desc: "Outdoor skills, tree planting and community service.",
+    img: 614,
+    slug: "scouts-guides",
+    dot: "#a7f3d0",
+  },
+  {
+    title: "Sports & Athletics",
+    desc: "Track & field, basketball, badminton, cricket and indoor games.",
+    img: 620,
+    slug: "sports",
+    dot: "#ddd6fe",
+  },
+];
+
+export function LittleStepsActivities() {
+  const [offset, setOffset] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const total = ACTIVITY_STAGES.length;
+
+  useEffect(() => {
+    if (paused) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const t = window.setInterval(() => {
+      setOffset((o) => (o + 1) % total);
+    }, 3500);
+    return () => window.clearInterval(t);
+  }, [paused, total]);
+
+  const visible = Array.from(
+    { length: 3 },
+    (_, i) => ACTIVITY_STAGES[(offset + i) % total],
+  );
+  const slotCls = ["stage-card-1", "stage-card-2", "stage-card-3"];
+
+  return (
+    <section
+      className="home-stages-sec"
+      data-scout-section="learning-journey"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="home-wrap">
+        <div className="home-sec-head">
+          <div>
+            <span
+              className="home-eyebrow"
+              style={{ color: "var(--home-coral)" }}
+            >
+              • Activities at SEA School
+            </span>
+            <h2 className="home-sec-title">
+              Big dreams start
+              <br />
+              <em style={{ color: "var(--home-coral)" }}>with little steps.</em>
+            </h2>
+          </div>
+          <div className="home-sec-right">
+            <p>
+              From Bharatanatyam, yoga and karate to robotics, NCC, Scouts &amp;
+              Guides and sports — every child discovers their passion.
+            </p>
+          </div>
+        </div>
+
+        <div className="home-stages-wrapper">
+          <svg
+            className="home-stages-path"
+            viewBox="0 0 1200 260"
+            fill="none"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M -40 165 Q 160 45, 360 175 T 760 140 T 1240 120"
+              stroke="#ef4438"
+              strokeWidth="2.5"
+              strokeDasharray="7 8"
+              strokeLinecap="round"
+            />
+            <path
+              d="M412 108 L417 123 L432 128 L417 133 L412 148 L407 133 L392 128 L407 123 Z"
+              fill="#ef4438"
+            />
+            <path
+              d="M832 148 L837 163 L852 168 L837 173 L832 188 L827 173 L812 168 L827 163 Z"
+              fill="#1d4ed8"
+            />
+          </svg>
+
+          <div className="home-stages-grid">
+            {visible.map((s, idx) => (
+              <a
+                href={url(s.slug)}
+                key={s.title}
+                className={`stage-photo-card stage-step-in ${slotCls[idx]}`}
+              >
+                <div className="stage-photo-frame">
+                  <Photo
+                    id={s.img}
+                    alt={s.title}
+                    sizes="(max-width: 768px) 90vw, 28vw"
+                  />
+                </div>
+                <div className="stage-title-row">
+                  <span
+                    className="stage-dot"
+                    style={{ background: s.dot }}
+                    aria-hidden="true"
+                  />
+                  <h3>{s.title}</h3>
+                </div>
+                <p>{s.desc}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function GalleryVideoTrigger() {
   const [playing, setPlaying] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
