@@ -141,7 +141,7 @@ export function HomeSeaLetters() {
 }
 
 export function HomeSeaNow() {
-  const newsItems = news.slice(0, 8).map((n) => ({
+  const newsItems = news.slice(0, 4).map((n) => ({
     title: n.title,
     date: n.date,
     img: n.img,
