@@ -5,6 +5,7 @@ import announcements from "@/lib/announcements.json";
 import { url } from "@/lib/identity";
 import { Photo } from "./UI";
 import {
+  AdventureInteractiveCTA,
   GalleryVideoTrigger,
   HomeHeroSlider,
   NewsSocialGridSection,
@@ -561,48 +562,5 @@ export function HomeNewsSocialGrid() {
 }
 
 export function HomeAdventureCTA() {
-  return (
-    <section className="home-adventure-cta" data-scout-section="admissions">
-      <div className="home-wrap adventure-grid">
-        <div>
-          <span className="home-eyebrow" style={{ color: "#ffe270" }}>
-            • Admissions open · Academic year 2027–28
-          </span>
-          <h2>
-            Ready for the
-            <br />
-            <em>next adventure?</em>
-          </h2>
-          <p>Nursery to Class 10 · Begin at S.E.A. School.</p>
-        </div>
-
-        <div className="adventure-actions">
-          <a href={url("admission-enquiry")} className="home-btn home-btn-gold">
-            Apply online
-          </a>
-          <a href={url("contact-us")} className="home-btn home-btn-ghost">
-            Book a campus visit
-          </a>
-          <a
-            href="https://wa.me/917829934560"
-            className="home-btn home-btn-green"
-          >
-            <MessageCircle className="w-4 h-4" /> WhatsApp admissions
-          </a>
-          <a href="tel:+917829934560" className="home-btn home-btn-ghost">
-            <Phone className="w-4 h-4" /> +91 78299 34560
-          </a>
-        </div>
-
-        <div className="adventure-mascot">
-          <Image
-            src="/astronaut.png"
-            alt="SEA School astronaut mascot"
-            width={240}
-            height={212}
-          />
-        </div>
-      </div>
-    </section>
-  );
+  return <AdventureInteractiveCTA />;
 }

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
+import gsap from "gsap";
 import {
   ArrowRight,
   Bookmark,
@@ -826,6 +827,134 @@ export function NewsSocialGridSection({ items }: { items: UpdateItem[] }) {
               ))}
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const ADVENTURE_ACTIONS = [
+  {
+    label: "Apply online",
+    href: url("admission-enquiry"),
+    cls: "home-btn-gold",
+    desc: "Submit your 2027–28 Nursery to Class 10 admission enquiry in minutes.",
+    icon: null,
+  },
+  {
+    label: "Book a campus visit",
+    href: url("contact-us"),
+    cls: "home-btn-ghost",
+    desc: "Tour our K.R. Puram classrooms, Atal Tinkering Lab, library & sports grounds.",
+    icon: null,
+  },
+  {
+    label: "WhatsApp admissions",
+    href: "https://wa.me/917829934560",
+    cls: "home-btn-green",
+    desc: "Chat directly with our admissions desk for fee structure and age criteria.",
+    icon: "wa",
+  },
+  {
+    label: "+91 78299 34560",
+    href: "tel:+917829934560",
+    cls: "home-btn-ghost",
+    desc: "Speak with our office Mon–Fri (8:30 AM – 4:00 PM) & Sat (until 1:00 PM).",
+    icon: "phone",
+  },
+] as const;
+
+export function AdventureInteractiveCTA() {
+  const [activeIdx, setActiveIdx] = useState<number>(-1);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const mascotRef = useRef<HTMLDivElement>(null);
+
+  // Slow continuous loop flight following the drawn loop path
+  useEffect(() => {
+    const node = mascotRef.current;
+    if (!node) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    const tl = gsap.timeline({ repeat: -1 });
+    tl.to(node, {
+      keyframes: [
+        { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.2, ease: "sine.inOut" },
+        { x: -120, y: -42, rotation: -8, scale: 0.96, duration: 2.4, ease: "sine.inOut" },
+        { x: -340, y: -54, rotation: -12, scale: 0.92, duration: 2.6, ease: "sine.inOut" },
+        { x: -420, y: 18, rotation: 8, scale: 0.95, duration: 2.2, ease: "sine.inOut" },
+        { x: -240, y: 54, rotation: 14, scale: 0.98, duration: 2.6, ease: "sine.inOut" },
+        { x: 0, y: 0, rotation: 0, scale: 1, duration: 2.4, ease: "sine.inOut" },
+      ],
+    });
+    return () => {
+      tl.kill();
+    };
+  }, []);
+
+  // Show all 4 buttons first, then spotlight each one with its explanation
+  useEffect(() => {
+    if (hoverPaused) return;
+    const delay = activeIdx === -1 ? 1400 : 2800;
+    const t = window.setTimeout(() => {
+      setActiveIdx((i) => (i + 1) % ADVENTURE_ACTIONS.length);
+    }, delay);
+    return () => window.clearTimeout(t);
+  }, [activeIdx, hoverPaused]);
+
+  return (
+    <section className="home-adventure-cta" data-scout-section="admissions">
+      <div className="home-wrap adventure-grid">
+        <div>
+          <span className="home-eyebrow" style={{ color: "#ffe270" }}>
+            • Admissions open · Academic year 2027–28
+          </span>
+          <h2>
+            Ready for the
+            <br />
+            <em>next adventure?</em>
+          </h2>
+          <p>Nursery to Class 10 · Begin at S.E.A. School.</p>
+        </div>
+
+        <div
+          className="adventure-actions"
+          onMouseEnter={() => setHoverPaused(true)}
+          onMouseLeave={() => setHoverPaused(false)}
+        >
+          {ADVENTURE_ACTIONS.map((btn, idx) => {
+            const isSpotlight = activeIdx === idx;
+            return (
+              <a
+                key={btn.label}
+                href={btn.href}
+                onFocus={() => {
+                  setHoverPaused(true);
+                  setActiveIdx(idx);
+                }}
+                onBlur={() => setHoverPaused(false)}
+                className={`home-btn ${btn.cls} adventure-btn-item ${isSpotlight ? "is-spotlight" : ""}`}
+              >
+                <span className="adventure-btn-main">
+                  {btn.icon === "wa" && <MessageCircle className="w-4 h-4" />}
+                  {btn.icon === "phone" && <Phone className="w-4 h-4" />}
+                  <span>{btn.label}</span>
+                </span>
+                {isSpotlight && (
+                  <span className="adventure-btn-desc">{btn.desc}</span>
+                )}
+              </a>
+            );
+          })}
+        </div>
+
+        <div className="adventure-mascot" ref={mascotRef}>
+          <Image
+            src="/astronaut.png"
+            alt="SEA School flying mascot"
+            width={240}
+            height={212}
+          />
         </div>
       </div>
     </section>
