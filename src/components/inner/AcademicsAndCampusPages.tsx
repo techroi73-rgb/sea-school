@@ -855,29 +855,59 @@ export function FacilityAndLifePage({ slug }: { slug: keyof typeof learning.faci
       />
 
       <InnerSection tone="white">
-        <InnerSplit
-          photoId={details.photos[0]}
-          photoAlt={page.title}
-          badge={meta.eyebrow}
-          eyebrow="Overview"
-          title={page.title}
-          accent="at S.E.A. School"
-          paragraphs={[
-            details.description,
-            meta.extraParagraph,
-            "Guided by experienced staff, students use these facilities regularly as part of their weekly academic and co-curricular timetable.",
-          ]}
-          facts={meta.facts}
-          bullets={[
-            ...meta.features.map((f) => f.title),
-            "Integrated into weekly student learning",
-          ]}
-          action={{
-            label: "Enquire for admission",
-            href: url("admission-enquiry"),
-            style: "blue",
-          }}
-        />
+        {slug === "atal" ? (
+          <InnerSplit
+            photoId={details.photos[0]}
+            photoAlt={page.title}
+            badge="ATL-ATAL Innovation Mission · Inaugurated Oct 2019"
+            eyebrow="ATL-ATAL Innovation Mission / ATAL Tinkering Lab"
+            title="ATL-ATAL Innovation Mission /"
+            accent="ATAL Tinkering Lab"
+            paragraphs={[
+              "ATL is a workshop with kids with their wonderful ideas to do projects with machines, tools and equipment. ATL is currently available in 202 schools with mentors.",
+              "This program was set up by NITI Aayog in the year 2016. In total there are 8,706 laboratories all over India. The purpose of these labs was to provide activity based learning in identified schools across the country where young minds can give shape to their ideas for societal problems. ATL also collaborated with companies like Dell, ISRO, and Business Sweden etc. In Labs we use STEM method of learning i.e. Science, Technology, Engineering and Math.",
+              "Our Institution is also one of the associates of ATL-ATAL Innovation Mission / ATAL Tinkering Lab. Our exclusive laboratory was set up and inaugurated during October 2019 by our respected dignitaries: Prof. V N Rao (Director of SEA Group of Institution), Smt Poornima (CEO) MLA Hiriyur, Sri Srinivasa (Secretary), and Smt Asha (Principal).",
+              "Since then our students with enthusiasm are attending the classes, and most of our students are participating in events and competitions organized by ATAL.",
+              details.description,
+            ]}
+            bullets={[
+              "Prof. V N Rao (Director of SEA Group of Institution)",
+              "Smt Poornima (CEO) MLA Hiriyur",
+              "Sri Srinivasa (Secretary)",
+              "Smt Asha (Principal)",
+            ]}
+            facts={meta.facts}
+            action={{
+              label: "Enquire for admission",
+              href: url("admission-enquiry"),
+              style: "blue",
+            }}
+          />
+        ) : (
+          <InnerSplit
+            photoId={details.photos[0]}
+            photoAlt={page.title}
+            badge={meta.eyebrow}
+            eyebrow="Overview"
+            title={page.title}
+            accent="at S.E.A. School"
+            paragraphs={[
+              details.description,
+              meta.extraParagraph,
+              "Guided by experienced staff, students use these facilities regularly as part of their weekly academic and co-curricular timetable.",
+            ]}
+            facts={meta.facts}
+            bullets={[
+              ...meta.features.map((f) => f.title),
+              "Integrated into weekly student learning",
+            ]}
+            action={{
+              label: "Enquire for admission",
+              href: url("admission-enquiry"),
+              style: "blue",
+            }}
+          />
+        )}
       </InnerSection>
 
       <InnerSection tone="sky">
