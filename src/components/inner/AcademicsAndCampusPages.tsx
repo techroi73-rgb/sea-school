@@ -31,6 +31,12 @@ import {
   InnerStatsBand,
   InnerTimeline,
 } from "./InnerKit";
+import {
+  CompetencyHexDiagram,
+  FocusCapDiagram,
+  HolisticDiamondDiagram,
+} from "./CurriculumDiagrams";
+import { InnerReveal } from "./InnerMotion";
 
 export function CurriculumPage() {
   return (
@@ -70,6 +76,143 @@ export function CurriculumPage() {
             style: "blue",
           }}
         />
+      </InnerSection>
+
+      <InnerSection tone="white">
+        <InnerSectionHead
+          eyebrow="School curriculum"
+          title="Competency Based"
+          accent="Curriculum"
+        />
+        <div className="ip-split">
+          <InnerReveal className="h-full">
+            <div className="ip-split-col">
+              <div className="ip-prose-card">
+                <p>
+                  Our Competency Based Curriculum develops higher-order thinking
+                  skills systematically from foundational recall to original
+                  creation.
+                </p>
+              </div>
+              <ul className="ip-checklist">
+                {[
+                  "Create",
+                  "Evaluate",
+                  "Analyze",
+                  "Apply",
+                  "Understand",
+                  "Remember",
+                ].map((lvl, idx) => (
+                  <li key={lvl}>
+                    <span
+                      style={{
+                        width: 22,
+                        height: 22,
+                        borderRadius: 6,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 11,
+                        fontWeight: 800,
+                        background:
+                          idx % 2 === 0 ? "var(--ip-blue)" : "var(--ip-red)",
+                        color: "#ffffff",
+                        flexShrink: 0,
+                      }}
+                    >
+                      {6 - idx}
+                    </span>
+                    <span>{lvl}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </InnerReveal>
+          <InnerReveal delay={0.08} className="h-full">
+            <div className="ip-split-col">
+              <CompetencyHexDiagram />
+            </div>
+          </InnerReveal>
+        </div>
+      </InnerSection>
+
+      <InnerSection tone="sky">
+        <InnerSectionHead
+          eyebrow="All-round development"
+          title="Holistic"
+          accent="Curriculum"
+        />
+        <div className="ip-split reverse">
+          <InnerReveal className="h-full">
+            <div className="ip-split-col">
+              <div className="ip-prose-card">
+                <p>
+                  Nine balanced learning domains connect core academics with
+                  creative arts, values, leadership, and digital literacy.
+                </p>
+              </div>
+              <ul className="ip-checklist">
+                {[
+                  "Languages",
+                  "Social and Environmental Sciences",
+                  "Sciences",
+                  "Mathematics",
+                  "Performing Arts",
+                  "Visual Arts",
+                  "Value based Education",
+                  "Leadership",
+                  "ICT",
+                ].map((subj) => (
+                  <li key={subj}>
+                    <BookOpen />
+                    <span>{subj}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </InnerReveal>
+          <InnerReveal delay={0.08} className="h-full">
+            <div className="ip-split-col">
+              <HolisticDiamondDiagram />
+            </div>
+          </InnerReveal>
+        </div>
+      </InnerSection>
+
+      <InnerSection tone="white">
+        <InnerSectionHead
+          eyebrow="NEP priorities"
+          title="Focus Areas"
+          accent="for Schools"
+        />
+        <div className="ip-split">
+          <InnerReveal className="h-full">
+            <div className="ip-split-col">
+              <ul className="ip-checklist" style={{ marginTop: 0 }}>
+                {[
+                  "Competency based education",
+                  "Flexibility in choice of subjects in secondary classes",
+                  "Reduction of curriculum to core essentials",
+                  "Multilingualism",
+                  "Integrating knowledge of India",
+                  "Teaching life skills, citizenship, appreciation of national heritage, respect for public property, taking care of elders, spirit of service",
+                  "Integration of toys, sports and physical education",
+                  "Internship with artisans for skill development",
+                ].map((item) => (
+                  <li key={item}>
+                    <GraduationCap />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </InnerReveal>
+          <InnerReveal delay={0.08} className="h-full">
+            <div className="ip-split-col">
+              <FocusCapDiagram />
+            </div>
+          </InnerReveal>
+        </div>
       </InnerSection>
 
       <InnerSection tone="sky">
