@@ -1767,12 +1767,12 @@
 
 /* People Grids (Leadership & Teachers) */
 .home-people-sec {
-  background: #ffffff;
+  background: #fdf6eb;
   padding-block: clamp(52px, 5.5vw, 76px);
 }
 .home-people-sec.tinted {
-  background: #ffffff;
-  border-top: 1px solid #eef2f6;
+  background: #eaf4f4;
+  border-top: 0;
 }
 .people-7-grid {
   display: grid;
@@ -1804,6 +1804,29 @@
   margin-bottom: 10px;
   border: 2px solid #ffffff;
   box-shadow: 0 6px 16px rgba(14, 26, 47, 0.08);
+}
+[data-scout-section="leadership"] .person-mini-photo {
+  border-radius: 100px 100px 16px 16px;
+  border: 3px solid #f5dfc4;
+}
+[data-scout-section="teachers"] .person-mini-photo {
+  padding: 8px;
+  border: 0;
+}
+[data-scout-section="teachers"] .person-mini-card:nth-child(1) .person-mini-photo,
+[data-scout-section="teachers"] .person-mini-card:nth-child(5) .person-mini-photo {
+  background: #f8d568;
+}
+[data-scout-section="teachers"] .person-mini-card:nth-child(2) .person-mini-photo,
+[data-scout-section="teachers"] .person-mini-card:nth-child(6) .person-mini-photo {
+  background: #c7d7f7;
+}
+[data-scout-section="teachers"] .person-mini-card:nth-child(3) .person-mini-photo,
+[data-scout-section="teachers"] .person-mini-card:nth-child(7) .person-mini-photo {
+  background: #f7c9b6;
+}
+[data-scout-section="teachers"] .person-mini-card:nth-child(4) .person-mini-photo {
+  background: #ddd6fe;
 }
 .person-mini-photo img {
   object-position: top center;
