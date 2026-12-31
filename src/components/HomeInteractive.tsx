@@ -419,8 +419,6 @@ export function SeaNowBento({
   eventItems: UpdateItem[];
 }) {
   const [tab, setTab] = useState<"news" | "notices" | "events">("news");
-  const [idx, setIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   const pool =
     tab === "news"
@@ -428,35 +426,15 @@ export function SeaNowBento({
       : tab === "notices"
         ? noticeItems
         : eventItems;
-  const total = pool.length;
 
-  useEffect(() => {
-    setIdx(0);
-  }, [tab]);
-
-  useEffect(() => {
-    if (paused || total <= 1) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const t = window.setInterval(() => {
-      setIdx((i) => (i + 1) % total);
-    }, 4000);
-    return () => window.clearInterval(t);
-  }, [paused, total]);
-
-  const currentFeatured = pool[idx % total];
-  const sideCards = Array.from(
-    { length: Math.min(3, Math.max(0, total - 1)) },
-    (_, offset) => pool[(idx + 1 + offset) % total],
-  );
+  const currentFeatured = pool[0];
+  const sideCards = pool.slice(1, 4);
 
   return (
     <section
       id="sea-now"
       className="home-now-sec home-now-brand"
       data-scout-section="sea-now"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
     >
       <div className="home-wrap">
         <div className="home-sec-head">
@@ -514,8 +492,8 @@ export function SeaNowBento({
         <div className="now-bento">
           <a
             href={url(currentFeatured.slug)}
-            key={currentFeatured.slug + idx}
-            className="now-feature-card now-feature-swap"
+            key={currentFeatured.slug}
+            className="now-feature-card"
           >
             <Photo
               id={currentFeatured.img}
@@ -536,8 +514,8 @@ export function SeaNowBento({
             {sideCards.map((item) => (
               <a
                 href={url(item.slug)}
-                key={item.slug + idx}
-                className="now-mini-card now-mini-swap"
+                key={item.slug}
+                className="now-mini-card"
               >
                 <div className="now-mini-thumb">
                   <Photo id={item.img} alt={item.title} sizes="120px" />
