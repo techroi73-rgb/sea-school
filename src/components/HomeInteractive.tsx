@@ -142,10 +142,11 @@ export function HomeHeroSlider() {
       <div className="home-wrap home-hero-grid">
         <div>
           <span
-            className="home-eyebrow"
-            style={{ color: "rgba(255,255,255,0.88)" }}
+            className="home-eyebrow hero-eyebrow-gold"
+            style={{ color: "rgba(255,255,255,0.9)" }}
           >
-            {slide.eyebrow}
+            <i aria-hidden="true" />
+            S.E.A. PRIMARY &amp; HIGHER SECONDARY SCHOOL
           </span>
           <h1>
             {slide.titleTop}
@@ -238,8 +239,8 @@ export function HomeHeroSlider() {
             <div className="hero-polaroid hero-polaroid-2">
               <div className="hero-polaroid-img">
                 <Photo
-                  id={368}
-                  alt="Students experimenting in the science laboratory"
+                  id={173}
+                  alt="Students working on a hands-on learning project"
                   eager
                   quality={95}
                   sizes="(max-width: 960px) 40vw, 18vw"

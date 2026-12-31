@@ -276,50 +276,91 @@
   background: rgba(255, 255, 255, 0.2);
 }
 .hero-polaroid {
-  position: relative;
+  position: absolute;
   border-radius: 16px;
   background: #ffffff;
-  padding: 6px 6px 26px;
-  box-shadow: 0 18px 40px rgba(7, 17, 46, 0.42);
+  padding: 7px 7px 28px;
+  box-shadow: 0 20px 44px rgba(7, 17, 46, 0.44);
 }
 .hero-polaroid-img {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 11px;
+  border-radius: 10px;
   overflow: hidden;
   background: #0e1a2f;
 }
 .hero-polaroid-cap {
   position: absolute;
-  left: 10px;
-  bottom: 5px;
+  left: 12px;
+  bottom: 6px;
   color: var(--home-navy);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
 }
+.hero-polaroid-1 {
+  top: 0;
+  left: 2%;
+  width: 53%;
+  height: 222px;
+  transform: rotate(-2.2deg);
+  z-index: 2;
+}
+.hero-polaroid-2 {
+  top: 8px;
+  right: 0;
+  width: 38%;
+  height: 205px;
+  transform: rotate(2.8deg);
+  z-index: 2;
+}
+.hero-polaroid-3 {
+  top: 244px;
+  right: 2%;
+  width: 37%;
+  height: 176px;
+  transform: rotate(-1.8deg);
+  z-index: 2;
+}
 .hero-welcome-pill {
-  grid-column: 1 / 5;
-  grid-row: 5 / 6;
+  position: absolute;
+  top: 238px;
+  left: 9%;
   z-index: 5;
-  justify-self: start;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
   background: #ffffff;
   color: var(--home-navy);
   font-size: 12px;
   font-weight: 800;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+}
+.hero-mascot-wrap {
+  position: absolute;
+  bottom: -6px;
+  left: 2%;
+  width: 54%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.hero-mascot-img {
+  width: clamp(220px, 24vw, 290px);
+  height: auto;
+  filter: drop-shadow(0 18px 24px rgba(8, 18, 48, 0.45));
+  animation: floatMascot 4.5s ease-in-out infinite;
 }
 .hero-scout-badge {
-  grid-column: 7 / 13;
-  grid-row: 8 / 9;
+  position: absolute;
+  bottom: 10px;
+  right: 0;
   z-index: 5;
-  justify-self: end;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 8px 18px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -426,12 +467,22 @@
 .home-hero h1 {
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: clamp(44px, 5vw, 72px);
-  line-height: 1.02;
+  font-size: clamp(50px, 5.6vw, 82px);
+  line-height: 1;
   letter-spacing: -0.035em;
   color: #ffffff;
   margin-bottom: 18px;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+.hero-eyebrow-gold {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+}
+.hero-eyebrow-gold i {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--home-gold);
 }
 .home-hero h1 em {
   font-family: var(--font-serif);
@@ -440,12 +491,11 @@
   color: var(--home-gold);
 }
 .home-hero-sub {
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(235, 242, 255, 0.9);
   font-size: clamp(15px, 1.15vw, 17.5px);
   line-height: 1.6;
   max-width: 470px;
   margin-bottom: 28px;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
 }
 .home-hero-ctas {
   display: flex;
@@ -457,6 +507,10 @@
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
+}
+.home-hero-ctas .home-btn {
+  min-width: 196px;
+  padding: 13px 24px;
 }
 .home-btn {
   display: inline-flex;
@@ -516,48 +570,12 @@
 /* Hero Visual Collage */
 .home-hero-visual {
   position: relative;
-  min-height: 360px;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: repeat(8, 42px);
-  align-items: center;
+  height: 510px;
 }
-.hero-polaroid-1 {
-  grid-column: 1 / 8;
-  grid-row: 1 / 5;
-  height: 190px;
-  transform: rotate(-2.5deg);
-  z-index: 2;
-}
-.hero-polaroid-2 {
-  grid-column: 8 / 13;
-  grid-row: 1 / 4;
-  height: 146px;
-  transform: rotate(3deg);
-  z-index: 1;
-}
-.hero-polaroid-3 {
-  grid-column: 8 / 13;
-  grid-row: 5 / 8;
-  height: 138px;
-  transform: rotate(-2deg);
-  z-index: 2;
-}
-.hero-mascot-wrap {
-  grid-column: 2 / 9;
-  grid-row: 4 / 9;
-  position: relative;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-.hero-mascot-img {
-  width: clamp(190px, 24vw, 275px);
-  height: auto;
-  filter: drop-shadow(0 18px 24px rgba(8, 18, 48, 0.45));
-  animation: floatMascot 4.5s ease-in-out infinite;
+@media (max-width: 959px) {
+  .home-hero-visual {
+    height: 440px;
+  }
 }
 @keyframes floatMascot {
   0%, 100% {
