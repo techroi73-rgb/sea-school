@@ -371,12 +371,20 @@
 }
 .inner-page-root .ip-split-img {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 280px;
   aspect-ratio: 4 / 3;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: var(--ip-shadow);
   border: 3px solid #ffffff;
   background: var(--ip-slate);
+}
+@media (min-width: 880px) {
+  .inner-page-root .ip-split-col .ip-split-img {
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
 }
 .inner-page-root .ip-split-img img {
   object-fit: cover;
