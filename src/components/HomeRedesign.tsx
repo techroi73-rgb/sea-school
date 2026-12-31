@@ -477,11 +477,43 @@ export function HomeCampusDiscovery() {
             quality={95}
             sizes="92vw"
           />
-          <div className="campus-float-tags" aria-hidden="true">
-            <span className="campus-tag campus-tag-1">• Take a campus journey</span>
-            <span className="campus-tag campus-tag-2">• Green surroundings</span>
-            <span className="campus-tag campus-tag-3">• Discovery &amp; learning</span>
-            <span className="campus-tag campus-tag-4">• Play &amp; movement</span>
+          <div className="campus-float-tags">
+            <a
+              href={url("infrastructure")}
+              className="campus-tag campus-tag-1"
+            >
+              <span className="campus-tag-dot" aria-hidden="true" />
+              <span>Take a campus journey</span>
+            </a>
+            <a
+              href={url("infrastructure")}
+              className="campus-tag campus-tag-hotspot campus-tag-2"
+            >
+              <span className="campus-hotspot-plus" aria-hidden="true">
+                +
+              </span>
+              <span className="campus-hotspot-label">Green surroundings</span>
+            </a>
+            <a
+              href={url("atal")}
+              className="campus-tag campus-tag-hotspot campus-tag-3"
+            >
+              <span className="campus-hotspot-plus" aria-hidden="true">
+                +
+              </span>
+              <span className="campus-hotspot-label">
+                Discovery &amp; learning
+              </span>
+            </a>
+            <a
+              href={url("sports")}
+              className="campus-tag campus-tag-hotspot campus-tag-4"
+            >
+              <span className="campus-hotspot-label">Play &amp; movement</span>
+              <span className="campus-hotspot-plus" aria-hidden="true">
+                +
+              </span>
+            </a>
           </div>
           <div className="campus-overlay-cards">
             {spots.map((spot) => (
