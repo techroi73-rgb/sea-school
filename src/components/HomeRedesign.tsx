@@ -365,7 +365,10 @@ export function HomeVisionAndTeachers() {
 
   return (
     <>
-      <section className="home-people-sec" data-scout-section="leadership">
+      <section
+        className="home-people-sec leadership-branded"
+        data-scout-section="leadership"
+      >
         <div className="home-wrap">
           <div className="home-sec-head">
             <div>
