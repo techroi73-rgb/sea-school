@@ -19,7 +19,6 @@ import { pages } from "@/lib/content";
 import { address, email, url } from "@/lib/identity";
 import { Application, Office, Privacy, Rules, Table, Terms } from "@/components/Admissions";
 import { Contacts } from "@/components/Shell";
-import { Visit } from "@/components/Sections";
 import { Enquiry } from "@/components/Enquiry";
 import {
   InnerFeatureGrid,
@@ -311,7 +310,58 @@ export function ContactUsPage() {
           title="Find us in"
           accent="K.R. Puram, Bengaluru"
         />
-        <Visit compact />
+        <div className="ip-split">
+          <div className="ip-card" style={{ padding: 26 }}>
+            <span className="ip-eyebrow">• Campus location</span>
+            <h3
+              className="text-xl font-extrabold mb-2"
+              style={{ color: "var(--ip-navy)" }}
+            >
+              S.E.A. Primary &amp; Higher Secondary School
+            </h3>
+            <p className="text-sm mb-3" style={{ color: "var(--ip-body)" }}>
+              {address}
+            </p>
+            <p className="text-sm mb-4" style={{ color: "var(--ip-muted)" }}>
+              Monday to Friday: 8:30 AM – 4:00 PM
+              <br />
+              Saturday: 8:30 AM – 1:00 PM
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=S.E.A+Primary+and+Higher+Secondary+School+KR+Puram+Bengaluru"
+                target="_blank"
+                rel="noopener"
+                className="ip-btn ip-btn-blue"
+              >
+                Open in Google Maps
+              </a>
+              <a href={url("admission-enquiry")} className="ip-btn ip-btn-outline">
+                Admission Enquiry
+              </a>
+            </div>
+          </div>
+          <div
+            style={{
+              borderRadius: 20,
+              overflow: "hidden",
+              border: "3px solid #ffffff",
+              boxShadow: "var(--ip-shadow)",
+              background: "#e2e8f0",
+              minHeight: 300,
+            }}
+          >
+            <iframe
+              title="S.E.A. School K.R. Puram Map"
+              src="https://www.google.com/maps?q=S.E.A+Primary+and+Higher+Secondary+School+KR+Puram+Bengaluru&output=embed"
+              width="100%"
+              height="320"
+              style={{ border: 0, display: "block" }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
       </InnerSection>
     </>
   );
