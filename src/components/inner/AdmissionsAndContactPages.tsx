@@ -25,6 +25,7 @@ import {
   InnerHero,
   InnerSection,
   InnerSectionHead,
+  InnerSplit,
   InnerTimeline,
 } from "./InnerKit";
 
@@ -47,6 +48,32 @@ export function AdmissionProcedurePage() {
       />
 
       <InnerSection tone="white">
+        <InnerSplit
+          photoId={325}
+          photoAlt="S.E.A. School lush green campus"
+          badge="Admissions Open · Academic Year 2027–28"
+          eyebrow="Admission Procedure"
+          title="Welcome to the"
+          accent="SEA family"
+          paragraphs={[
+            "SEA Group of Institution provides a lush green environment which fosters capabilities in youngsters to empower them for the twenty-first century. Our endeavour has been to make sure Quality in Education and offer a platform in which gaining knowledge is experiential, sequential and a lifelong memory.",
+            "Just as getting to know is child's play at SEA Group of Institution, the admission method too is straightforward and parent friendly. Follow these easy steps to be a part of the SEA family.",
+          ]}
+          bullets={[
+            "Copy of the Birth Certificate",
+            "Copy of Report Card of previous year (Class 1 onwards)",
+            "Caste Certificate & Income Certificate",
+            "Bank Passbook Copy, AADHAR Card Copy, TC & Two Passport Size Photographs",
+          ]}
+          action={{
+            label: "Apply online now",
+            href: url("admission-enquiry"),
+            style: "blue",
+          }}
+        />
+      </InnerSection>
+
+      <InnerSection tone="sky">
         <InnerSectionHead
           eyebrow="Why S.E.A. School"
           title="Why families choose"
@@ -83,38 +110,38 @@ export function AdmissionProcedurePage() {
         />
       </InnerSection>
 
-      <InnerSection tone="sky">
+      <InnerSection tone="white">
         <InnerSectionHead
-          eyebrow="Step-by-step"
-          title="Three simple steps"
-          accent="to apply"
+          eyebrow="Follow these easy steps"
+          title="Three steps"
+          accent="to join the SEA family"
         />
         <InnerTimeline
           steps={[
             {
-              tag: "Step 01",
-              title: "Make an enquiry",
-              text: "Submit the online enquiry form or visit our K.R. Puram office to speak with an admissions counsellor.",
+              tag: "Step 1",
+              title: "Submit Enquiry",
+              text: "Submit the web Enquiry Form from this Enquiry Page or go to the school admissions office. Our counsellors will be happy to assist you and provide specific information for all your questions.",
             },
             {
-              tag: "Step 02",
-              title: "Register at school",
-              text: "Collect the prospectus and submit the registration form with photographs and birth certificate.",
+              tag: "Step 2",
+              title: "Register at School",
+              text: "Parents are requested to visit the school Admission Office, fill the registration form and purchase the school prospectus. Kindly carry one latest coloured passport size photograph of the child and the parent along with self-attested Date of Birth certificate. Once the form is filled, submit it to the school.",
             },
             {
-              tag: "Step 03",
-              title: "Visit & confirm",
-              text: "Meet the Principal by appointment and complete fee payment within the notified date.",
+              tag: "Step 3",
+              title: "Visit Campus & Confirm",
+              text: "Parents / Guardians are invited to visit the school campus to understand the culture and ethos of the Institution. A meeting can be scheduled with the Principal by fixing a prior appointment. Admission to be made on or before the date notified, on payment of the prescribed fee.",
             },
           ]}
         />
       </InnerSection>
 
-      <InnerSection tone="white">
+      <InnerSection tone="sky">
         <InnerSectionHead
           eyebrow="Eligibility & documentation"
-          title="Age criteria &"
-          accent="application checklist"
+          title="The following documents"
+          accent="need to be submitted along with the Application Form"
         />
         <Application />
       </InnerSection>
