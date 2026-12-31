@@ -182,28 +182,24 @@ export function HomePrincipal() {
       <div className="principal-bg-rings" aria-hidden="true">
         <svg viewBox="0 0 460 460" fill="none" aria-hidden="true">
           <circle
-            className="principal-spin-ring"
             cx="230"
             cy="230"
             r="212"
-            stroke="rgba(248, 198, 48, 0.28)"
-            strokeWidth="1.5"
-            strokeDasharray="6 10"
+            stroke="rgba(255, 255, 255, 0.14)"
+            strokeWidth="1.2"
           />
           <circle
             cx="230"
             cy="230"
-            r="186"
-            stroke="rgba(255,255,255,0.12)"
-            strokeWidth="1.2"
+            r="182"
+            stroke="rgba(255, 255, 255, 0.08)"
+            strokeWidth="1"
           />
           <path
-            className="principal-sparkle-1"
             d="M390 62 L395 77 L410 82 L395 87 L390 102 L385 87 L370 82 L385 77 Z"
             fill="#f8c630"
           />
           <path
-            className="principal-sparkle-2"
             d="M418 352 L421 361 L430 364 L421 367 L418 376 L415 367 L406 364 L415 361 Z"
             fill="#93c5fd"
           />
@@ -211,13 +207,14 @@ export function HomePrincipal() {
       </div>
       <div className="home-wrap home-principal-grid">
         <div className="principal-arch-wrap">
-          <div className="principal-arch-glow" aria-hidden="true" />
           <div className="principal-arch-img">
-            <Photo
-              id={principal.image}
+            <Image
+              src="/principal-asha.jpg"
               alt={principal.name}
+              fill
               quality={95}
               sizes="(max-width: 860px) 80vw, 340px"
+              className="object-cover"
             />
           </div>
           <div className="principal-name-tag">Mrs. Asha A · Principal</div>
@@ -239,23 +236,13 @@ export function HomePrincipal() {
               support are essential for student success.
             </blockquote>
           </div>
-          <p className="principal-body-text">
-            Our school is a part of a larger community that values kindness,
-            empathy, social-emotional learning, character development and
-            academic achievement.
-          </p>
-          <p className="principal-body-text">
-            As the Principal, I am committed to being approachable and
-            responsive to our school community — working together through
-            teamwork and mutual respect for many more years of inspiring minds
-            and shaping futures.
-          </p>
           <div className="principal-footer-row">
             <p className="principal-meta">
-              <strong>{principal.name}</strong>
+              <strong>Mrs. Asha A · M.A., M.Ed.</strong>
               <br />
-              Golden Educationist of India Award 2013 · Indo International
-              Shikshan Rathan Award 2018
+              Golden Educationist of India Award 2013
+              <br />
+              Indo International Shikshan Rathan Award 2018
             </p>
             <a
               href={url("principals-message")}

@@ -1511,17 +1511,17 @@
 .home-principal-sec {
   position: relative;
   overflow: hidden;
-  background: #102a72 url("/principal-bg.webp") center/cover no-repeat;
+  background: linear-gradient(115deg, #0b2369 0%, #1039a0 52%, #0d47b8 100%);
   color: #ffffff;
-  padding-block: clamp(60px, 6.5vw, 92px);
+  padding-block: clamp(30px, 3.2vw, 42px);
 }
 .principal-bg-rings {
   position: absolute;
-  left: 2%;
+  left: 1%;
   top: 50%;
   transform: translateY(-50%);
-  width: 440px;
-  height: 440px;
+  width: 420px;
+  height: 420px;
   pointer-events: none;
   z-index: 0;
 }
@@ -1530,44 +1530,43 @@
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
+  gap: 28px;
   align-items: center;
 }
 @media (min-width: 860px) {
   .home-principal-grid {
-    grid-template-columns: 0.92fr 1.28fr;
-    gap: 52px;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 48px;
   }
 }
 /* Principal Royal Blue Arch Portrait */
 .principal-arch-wrap {
   position: relative;
-  width: min(390px, 100%);
+  width: min(330px, 100%);
   margin-inline: auto;
 }
 .principal-arch-img {
   position: relative;
   width: 100%;
-  height: 440px;
-  border-radius: 200px 200px 28px 28px;
+  height: 350px;
+  border-radius: 175px 175px 24px 24px;
   overflow: hidden;
-  border: 6px solid var(--home-gold);
+  border: 5px solid var(--home-gold);
   background: #ffffff;
-  box-shadow: 0 22px 48px rgba(7, 17, 46, 0.44);
+  box-shadow: 0 18px 40px rgba(7, 17, 46, 0.35);
 }
 .principal-arch-img img {
-  object-position: center 15%;
-  transform: scale(1.1);
+  object-position: center 12%;
 }
 .principal-name-tag {
   position: relative;
   z-index: 2;
-  margin: -34px auto 0;
-  width: 82%;
+  margin: -26px auto 0;
+  width: 84%;
   text-align: center;
   background: #ffffff;
   color: var(--home-navy);
-  padding: 8px 18px;
+  padding: 7px 16px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 800;
@@ -1812,13 +1811,10 @@
 }
 .principal-footer-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 14px;
 }
 .principal-meta {
   font-size: 13px;
