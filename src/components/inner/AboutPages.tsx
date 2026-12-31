@@ -429,11 +429,6 @@ export function LeadershipProfilePage({
                     ))}
                   </ul>
                   <div className="ip-prose-stack">
-                    {paragraphs.map((p, idx) => (
-                      <div key={idx} className="ip-prose-card">
-                        <p>{p}</p>
-                      </div>
-                    ))}
                     <div className="ip-prose-card">
                       <p>
                         It is the founder Chairman Shri A Krishnappa, Keen in
