@@ -937,7 +937,6 @@ export function FacilityAndLifePage({ slug }: { slug: keyof typeof learning.faci
           <Album
             title={page.title}
             ids={details.photos.slice(1)}
-            posters={slug === "atal"}
           />
         </InnerSection>
       )}

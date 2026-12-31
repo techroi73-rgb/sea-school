@@ -863,3 +863,8 @@
   font-size: 13px;
   font-weight: 700;
 }
+.inner-page-root .photos button {
+  background: transparent;
+  border-radius: 14px;
+  overflow: hidden;
+}
