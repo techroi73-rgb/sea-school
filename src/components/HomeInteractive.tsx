@@ -410,36 +410,66 @@ type UpdateItem = {
 };
 
 export function SeaNowBento({
-  featured,
   newsItems,
   noticeItems,
   eventItems,
 }: {
-  featured: UpdateItem;
   newsItems: UpdateItem[];
   noticeItems: UpdateItem[];
   eventItems: UpdateItem[];
 }) {
   const [tab, setTab] = useState<"news" | "notices" | "events">("news");
-  const activeList =
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const pool =
     tab === "news"
       ? newsItems
       : tab === "notices"
         ? noticeItems
         : eventItems;
+  const total = pool.length;
+
+  useEffect(() => {
+    setIdx(0);
+  }, [tab]);
+
+  useEffect(() => {
+    if (paused || total <= 1) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const t = window.setInterval(() => {
+      setIdx((i) => (i + 1) % total);
+    }, 4000);
+    return () => window.clearInterval(t);
+  }, [paused, total]);
+
+  const currentFeatured = pool[idx % total];
+  const sideCards = Array.from(
+    { length: Math.min(3, Math.max(0, total - 1)) },
+    (_, offset) => pool[(idx + 1 + offset) % total],
+  );
 
   return (
-    <section id="sea-now" className="home-now-sec" data-scout-section="sea-now">
+    <section
+      id="sea-now"
+      className="home-now-sec home-now-brand"
+      data-scout-section="sea-now"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <div className="home-wrap">
         <div className="home-sec-head">
           <div>
-            <span className="home-eyebrow" style={{ color: "var(--home-coral)" }}>
+            <span className="home-eyebrow" style={{ color: "#e31e24" }}>
               • News &amp; updates
             </span>
-            <h2 className="home-sec-title">SEA Now.</h2>
+            <h2 className="home-sec-title" style={{ color: "#0b58a8" }}>
+              SEA Now.
+            </h2>
             <p
               style={{
-                color: "var(--home-coral)",
+                color: "#e31e24",
                 fontFamily: "var(--font-serif)",
                 fontStyle: "italic",
                 fontWeight: 500,
@@ -482,16 +512,20 @@ export function SeaNowBento({
         </div>
 
         <div className="now-bento">
-          <a href={url(featured.slug)} className="now-feature-card">
+          <a
+            href={url(currentFeatured.slug)}
+            key={currentFeatured.slug + idx}
+            className="now-feature-card now-feature-swap"
+          >
             <Photo
-              id={featured.img}
-              alt={featured.title}
+              id={currentFeatured.img}
+              alt={currentFeatured.title}
               sizes="(max-width: 960px) 100vw, 40vw"
             />
             <div className="now-feature-content">
-              <span className="now-date-pill">{featured.date}</span>
-              <h3>{featured.title}</h3>
-              {featured.excerpt && <p>{featured.excerpt}</p>}
+              <span className="now-date-pill">{currentFeatured.date}</span>
+              <h3>{currentFeatured.title}</h3>
+              {currentFeatured.excerpt && <p>{currentFeatured.excerpt}</p>}
               <span className="now-read-link">
                 Read story <ArrowRight className="w-3.5 h-3.5" />
               </span>
@@ -499,11 +533,11 @@ export function SeaNowBento({
           </a>
 
           <div className="now-list-stack">
-            {activeList.map((item) => (
+            {sideCards.map((item) => (
               <a
                 href={url(item.slug)}
-                key={item.slug + item.title}
-                className="now-mini-card"
+                key={item.slug + idx}
+                className="now-mini-card now-mini-swap"
               >
                 <div className="now-mini-thumb">
                   <Photo id={item.img} alt={item.title} sizes="120px" />

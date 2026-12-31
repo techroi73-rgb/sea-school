@@ -140,28 +140,20 @@ export function HomeSeaLetters() {
 }
 
 export function HomeSeaNow() {
-  const featured = {
-    title: news[0].title,
-    date: news[0].date,
-    img: news[0].img,
-    slug: news[0].slug,
-    excerpt:
-      "A Silver Jubilee celebration of student talent and the SEA community.",
-  };
-  const newsItems = news.slice(1, 4).map((n) => ({
+  const newsItems = news.slice(0, 8).map((n) => ({
     title: n.title,
     date: n.date,
     img: n.img,
     slug: n.slug,
     excerpt: n.text.split(". ")[0],
   }));
-  const noticeItems = announcements.slice(0, 3).map((a, idx) => ({
+  const noticeItems = announcements.map((a, idx) => ({
     title: a.title,
     date: "Notice · 2027–28",
-    img: [183, 184, 73][idx] ?? 183,
+    img: [183, 184, 185, 73, 74][idx] ?? 183,
     slug: a.slug,
   }));
-  const eventItems = news.slice(4, 7).map((n) => ({
+  const eventItems = news.slice(4, 12).map((n) => ({
     title: n.title,
     date: n.date,
     img: n.img,
@@ -171,7 +163,6 @@ export function HomeSeaNow() {
 
   return (
     <SeaNowBento
-      featured={featured}
       newsItems={newsItems}
       noticeItems={noticeItems}
       eventItems={eventItems}

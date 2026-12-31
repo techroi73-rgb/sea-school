@@ -1065,6 +1065,83 @@
   text-decoration: none;
 }
 
+.home-now-brand .now-tab-btn.active {
+  background: #0b58a8;
+  border-color: #0b58a8;
+  color: #ffffff;
+}
+.home-now-brand .now-date-pill {
+  background: #e31e24;
+  color: #ffffff;
+}
+.home-now-brand .now-read-link {
+  color: #ffffff;
+}
+.home-now-brand .now-mini-card small {
+  color: #e31e24;
+}
+.home-now-brand .now-mini-card:hover {
+  border-color: #0b58a8;
+}
+.home-now-brand .now-admissions-box {
+  background: linear-gradient(155deg, #0b58a8 0%, #083d78 100%);
+  color: #ffffff;
+}
+.home-now-brand .now-admissions-badge {
+  color: #ffffff;
+  background: #e31e24;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.home-now-brand .now-admissions-box h3,
+.home-now-brand .now-admissions-box p,
+.home-now-brand .now-timings strong,
+.home-now-brand .now-events-link {
+  color: #ffffff;
+}
+.home-now-brand .now-timings {
+  border-top-color: rgba(255, 255, 255, 0.22);
+}
+.home-now-brand .now-apply-btn {
+  background: #e31e24;
+  color: #ffffff;
+}
+.home-now-brand .now-apply-btn:hover {
+  background: #c5161b;
+}
+.now-feature-swap {
+  animation: nowPromote 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.now-mini-swap {
+  animation: nowShiftUp 0.48s ease;
+}
+@keyframes nowPromote {
+  from {
+    opacity: 0.65;
+    transform: translateX(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+@keyframes nowShiftUp {
+  from {
+    opacity: 0.65;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .now-feature-swap,
+  .now-mini-swap {
+    animation: none;
+  }
+}
+
 /* Additional Social News Marquee Section with Moving Robots */
 .home-social-sec {
   position: relative;
