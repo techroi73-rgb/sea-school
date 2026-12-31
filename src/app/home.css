@@ -1591,16 +1591,19 @@
   pointer-events: none;
   z-index: 0;
 }
-.principal-quote-card {
+.home-principal-copy .home-eyebrow {
+  background: transparent;
+  padding: 0;
+  color: var(--home-gold);
+}
+.home-principal-copy h2 em::after {
+  display: none;
+}
+.principal-quote-row {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 18px;
-  padding: 18px 22px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(8px);
+  gap: 12px;
+  margin-bottom: 14px;
 }
 .principal-quote-mark {
   font-family: var(--font-serif);
@@ -1618,24 +1621,6 @@
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
-}
-.principal-awards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-.principal-award-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(248, 198, 48, 0.16);
-  border: 1px solid rgba(248, 198, 48, 0.38);
-  color: #ffe270;
-  font-size: 12px;
-  font-weight: 700;
 }
 @media (prefers-reduced-motion: reduce) {
   .principal-spin-ring,

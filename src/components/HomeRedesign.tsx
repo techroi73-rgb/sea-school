@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, Award, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { news, school } from "@/lib/content";
 import announcements from "@/lib/announcements.json";
 import { url } from "@/lib/identity";
@@ -332,7 +332,7 @@ export function HomePrincipal() {
             <br />
             <em>Shaping futures.</em>
           </h2>
-          <div className="principal-quote-card">
+          <div className="principal-quote-row">
             <span className="principal-quote-mark" aria-hidden="true">
               “
             </span>
@@ -341,19 +341,13 @@ export function HomePrincipal() {
               support are essential for student success.
             </blockquote>
           </div>
-          <div className="principal-meta">
+          <p className="principal-meta">
             <strong>{principal.name}</strong>
-            <div className="principal-awards">
-              <span className="principal-award-chip">
-                <Award className="w-3.5 h-3.5" /> Golden Educationist of India
-                Award 2013
-              </span>
-              <span className="principal-award-chip">
-                <Award className="w-3.5 h-3.5" /> Indo International Shikshan
-                Rathan Award 2018
-              </span>
-            </div>
-          </div>
+            <br />
+            Golden Educationist of India Award 2013
+            <br />
+            Indo International Shikshan Rathan Award 2018
+          </p>
           <a href={url("principals-message")} className="home-btn home-btn-gold">
             Read principal&apos;s message <ArrowRight className="w-4 h-4" />
           </a>
