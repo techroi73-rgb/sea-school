@@ -245,6 +245,67 @@ export function HomeMotionScope({ children }: { children: ReactNode }) {
             },
           });
         }
+
+        // 9. Ready for the Next Adventure CTA: Flying mascot + staggered buttons
+        const admissionsSec = scopeRef.current?.querySelector(
+          "[data-scout-section='admissions']",
+        );
+        if (admissionsSec) {
+          const flyer = admissionsSec.querySelector(".adventure-mascot img");
+          const btns = admissionsSec.querySelectorAll(
+            ".adventure-actions .home-btn",
+          );
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: admissionsSec,
+              start: "top 82%",
+              once: true,
+            },
+          });
+
+          if (flyer) {
+            tl.fromTo(
+              flyer,
+              { x: 150, y: 70, scale: 0.72, rotation: 10, opacity: 0 },
+              {
+                x: 0,
+                y: 0,
+                scale: 1,
+                rotation: 0,
+                opacity: 1,
+                duration: 1.05,
+                ease: "power3.out",
+                onComplete: () => {
+                  gsap.to(flyer, {
+                    y: -10,
+                    rotation: -2,
+                    duration: 2.2,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut",
+                  });
+                },
+              },
+              0,
+            );
+          }
+
+          if (btns.length) {
+            tl.from(
+              btns,
+              {
+                x: 34,
+                opacity: 0,
+                scale: 0.94,
+                duration: 0.45,
+                stagger: 0.18,
+                ease: "back.out(1.4)",
+                clearProps: "transform,opacity",
+              },
+              0.15,
+            );
+          }
+        }
       });
 
       return () => mm.revert();
