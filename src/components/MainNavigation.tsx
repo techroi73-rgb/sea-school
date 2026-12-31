@@ -313,9 +313,9 @@ export function MainNavigation({}: Props) {
                   © sea primary and higher secondary school · k.r. puram,
                   bengaluru ·{" "}
                 </span>
-                <a href="/privacy.html">privacy policy</a>
+                <a href="/privacy">privacy policy</a>
                 <span> · </span>
-                <a href="/terms-conditions.html">terms &amp; conditions</a>
+                <a href="/terms-conditions">terms &amp; conditions</a>
               </div>
             </nav>
           </div>

@@ -87,7 +87,7 @@ export function Enquiry({ admissions = false }: { admissions?: boolean }) {
       <input type="hidden" name="form_botcheck" />
       <small>
         Details are sent to the school.{" "}
-        <a href="/privacy.html">Privacy policy</a>
+        <a href="/privacy">Privacy policy</a>
       </small>
       <button className="action primary" disabled={busy}>
         Send {admissions ? "enquiry" : "message"} <ArrowUpRight />

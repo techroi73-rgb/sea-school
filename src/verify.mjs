@@ -26,9 +26,9 @@ function get(path, expected = 200, host = hosts[0]) {
 }
 for (const host of hosts) await get("/", 200, host);
 await get("/", 403, "unlisted.invalid");
-for (const path of ["/index.html", "/toppers.html", "/toppers1.html"])
+for (const path of ["/index.html", "/toppers.html", "/toppers1.html", "/about-us.html"])
   await get(path, 308);
-await get("/missing-page.html", 404);
+await get("/missing-page", 404);
 const sitemap = await get("/sitemap.xml");
 assert.match(await get("/robots.txt"), /sitemap\.xml/);
 const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(

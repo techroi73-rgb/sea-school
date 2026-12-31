@@ -27,7 +27,7 @@ function Brand() {
 export function Contacts() {
   return (
     <div className="contacts">
-      <a href="/contact-us.html">
+      <a href="/contact-us">
         <MapPin />
         {address}
       </a>
@@ -88,7 +88,7 @@ export function Footer() {
 
             <div className="home-footer-contact">
               <h4>Contact &amp; visiting hours</h4>
-              <a href="/contact-us.html">{address}</a>
+              <a href="/contact-us">{address}</a>
               <a href="tel:+917975365727">+91 79753 65727</a>
               <a href="tel:+917829934560">+91 78299 34560</a>
               <a href={"mailto:" + email}>{email}</a>
@@ -101,8 +101,8 @@ export function Footer() {
               © {new Date().getFullYear()} {name}
             </span>
             <div className="flex gap-5">
-              <a href="/privacy.html">Privacy policy</a>
-              <a href="/terms-conditions.html">Terms &amp; conditions</a>
+              <a href="/privacy">Privacy policy</a>
+              <a href="/terms-conditions">Terms &amp; conditions</a>
             </div>
           </div>
         </div>
@@ -169,8 +169,8 @@ export function Footer() {
           <span className="mr-auto">
             © {new Date().getFullYear()} {name}
           </span>
-          <a href="/privacy.html">Privacy policy</a>
-          <a href="/terms-conditions.html">Terms &amp; conditions</a>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms-conditions">Terms &amp; conditions</a>
         </div>
       </div>
     </footer>
