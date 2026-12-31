@@ -56,11 +56,13 @@ export function CurriculumPage() {
           paragraphs={[
             "Students move progressively from remembering and understanding to applying, analysing, evaluating, and creating.",
             "Multilingual learning, sport, hands-on models, and collaborative projects connect classroom lessons to everyday life while nurturing citizenship and respect for heritage.",
+            "Teachers guide every student through structured NCERT texts, regular assessments, and practical lab sessions from Nursery to Class 10.",
           ]}
           bullets={[
             "Strong foundation in languages and mathematics",
             "Activity-led science and environmental studies",
             "Continuous assessment and individual teacher feedback",
+            "STEM, arts, and life skills integrated weekly",
           ]}
           action={{
             label: "Meet our teachers",
@@ -230,8 +232,12 @@ export function StagePage({
           paragraphs={[
             stage.description,
             "Our teachers combine Karnataka State Board standards with NCERT textbooks and continuous assessment so every learner progresses with confidence.",
+            "Balanced daily routines bring together classroom inquiry, reading, physical education, and creative expression.",
           ]}
-          bullets={info.pillars.map((p) => p.title)}
+          bullets={[
+            ...info.pillars.map((p) => p.title),
+            "Supportive mentoring & regular parent updates",
+          ]}
           action={{
             label: "View school policies & age criteria",
             href: url("school-policies"),
@@ -481,8 +487,17 @@ export function FacilityAndLifePage({ slug }: { slug: keyof typeof learning.faci
           paragraphs={[
             details.description,
             "Every facility at our K.R. Puram campus is thoughtfully maintained so students learn safely, actively, and with curiosity.",
+            "Guided by experienced staff, students use these spaces regularly as part of their weekly academic and co-curricular timetable.",
           ]}
-          bullets={meta.features.map((f) => f.title)}
+          bullets={[
+            ...meta.features.map((f) => f.title),
+            "Integrated into weekly student learning",
+          ]}
+          action={{
+            label: "Enquire for admission",
+            href: url("admission-enquiry"),
+            style: "blue",
+          }}
         />
       </InnerSection>
 

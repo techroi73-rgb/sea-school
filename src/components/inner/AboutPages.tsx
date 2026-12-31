@@ -64,11 +64,13 @@ export function AboutUsPage() {
           paragraphs={[
             `Shri A. Krishnappa founded ${name} in K.R. Puram, Bengaluru in 2001 with a clear conviction: children from every economic background deserve access to quality education.`,
             "Over two decades later, our campus brings together NCERT-aligned academics, Atal Tinkering Lab innovation, sports, NCC, Scouts & Guides, and caring educators who know every learner personally.",
+            "Every classroom, laboratory, and outdoor space is designed to encourage curiosity, mutual respect, and confident expression from Nursery through Class 10.",
           ]}
           bullets={[
             "Affiliated to the Karnataka State Board (Nursery to Class 10)",
             "Individual attention through continuous assessment",
             "Balanced focus on academics, sports, arts, and service",
+            "Safe K.R. Puram campus with 65+ dedicated educators",
           ]}
           action={{
             label: "Read Founder's message",
@@ -361,6 +363,34 @@ export function LeadershipProfilePage({
                   </div>
                 ))}
               </div>
+              {paragraphs.length < 6 && (
+                <ul className="ip-checklist">
+                  <li>
+                    <BookOpen />
+                    <span>Strong NCERT &amp; Karnataka State Board foundation</span>
+                  </li>
+                  <li>
+                    <Users />
+                    <span>Close parent-teacher-student partnership</span>
+                  </li>
+                  <li>
+                    <Lightbulb />
+                    <span>Innovation through Atal Tinkering Lab &amp; science</span>
+                  </li>
+                  <li>
+                    <HeartHandshake />
+                    <span>Holistic growth in sports, arts, and service</span>
+                  </li>
+                </ul>
+              )}
+              <div className="pt-2 flex flex-wrap gap-3">
+                <a href={url("about-us")} className="ip-btn ip-btn-blue">
+                  About S.E.A. School
+                </a>
+                <a href={url("core-team")} className="ip-btn ip-btn-outline">
+                  Meet leadership team
+                </a>
+              </div>
             </div>
           </InnerReveal>
         </div>
@@ -449,12 +479,34 @@ export function PeopleDirectoryPage({ teachers }: { teachers: boolean }) {
               ? [
                   "Our faculty combines subject mastery with patient, individual attention so every student feels encouraged to ask questions and grow.",
                   "Through continuous assessment and close parent communication, teachers support both academic progress and character formation.",
+                  "From Early Years foundational play to Class 10 Board preparation, our educators mentor students across classrooms, labs, and co-curricular clubs.",
                 ]
               : [
                   "Led by our Chairperson, Secretary, CEO, and governing board, S.E.A. School carries forward Shri A. Krishnappa's founding mission from 2001.",
                   "Our management team works closely with the Principal and faculty to maintain strong academic standards and student-friendly facilities.",
+                  "Guided by transparent governance and long-term educational commitment, the team ensures every learner receives supportive resources.",
                 ]
           }
+          bullets={
+            teachers
+              ? [
+                  "Qualified & experienced faculty across Nursery–Class 10",
+                  "Continuous assessment and personalised feedback",
+                  "Active mentoring in ATL, Science Labs & Sports",
+                  "Regular parent-teacher partnership & guidance",
+                ]
+              : [
+                  "Carrying forward Shri A. Krishnappa's 2001 vision",
+                  "Dedicated investment in smart classrooms & labs",
+                  "Student-centred policies and safe campus culture",
+                  "Close collaboration with Principal and 65+ educators",
+                ]
+          }
+          action={{
+            label: teachers ? "Explore curriculum" : "Read Founder's message",
+            href: url(teachers ? "curriculam" : "founders-message"),
+            style: "blue",
+          }}
         />
       </InnerSection>
 
