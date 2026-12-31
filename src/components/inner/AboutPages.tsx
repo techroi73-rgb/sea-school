@@ -459,6 +459,24 @@ export function LeadershipProfilePage({
                     </div>
                   </div>
                 </>
+              ) : slug === "principals-message" ? (
+                <div className="ip-prose-stack ip-scroll-prose">
+                  {[
+                    "Mrs. Asha A M.A., M.Ed. — Principal, S.E.A Primary & Higher Secondary School",
+                    "Golden Educationist of India Award 2013",
+                    "Indo International Shikshan Rathan Award 2018",
+                    "S.E.A Primary & Higher Secondary School is commemorating Silver Jubilee in 2025. On this special year we reflect on the countless memories, achievements and successes that have made our school the vibrant community.",
+                    "Our school is a part of the larger community that values kindness, empathy, social-emotional learning, character development and academic achievement.",
+                    "As the Principal, I am committed to being approachable and responsive to the needs of our school community.",
+                    "I believe that parent-teacher-student partnership and management support are essential for student success.",
+                    "As we work together to achieve success let us remember that team work, communication and mutual respect are also very much essential.",
+                    "We work together and witness many more years of inspiring minds and shaping futures !",
+                  ].map((p, idx) => (
+                    <div key={idx} className="ip-prose-card">
+                      <p>{p}</p>
+                    </div>
+                  ))}
+                </div>
               ) : (
                 <div className="ip-prose-stack">
                   {paragraphs.map((p, idx) => (

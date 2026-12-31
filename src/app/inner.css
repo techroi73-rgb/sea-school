@@ -402,6 +402,24 @@
   display: grid;
   gap: 12px;
 }
+.inner-page-root .ip-scroll-prose {
+  max-height: 470px;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ip-blue) #e2e8f0;
+}
+.inner-page-root .ip-scroll-prose::-webkit-scrollbar {
+  width: 6px;
+}
+.inner-page-root .ip-scroll-prose::-webkit-scrollbar-track {
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+.inner-page-root .ip-scroll-prose::-webkit-scrollbar-thumb {
+  background: var(--ip-blue);
+  border-radius: 999px;
+}
 .inner-page-root .ip-prose-card {
   background: #ffffff;
   border: 1px solid var(--ip-border);
