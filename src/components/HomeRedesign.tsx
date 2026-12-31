@@ -190,34 +190,50 @@ export function HomePrincipal() {
   const principal = school.profiles["principals-message"];
   return (
     <section className="home-principal-sec" data-scout-section="principal">
-      <div className="principal-bg-rings" aria-hidden="true">
-        <svg viewBox="0 0 460 460" fill="none" aria-hidden="true">
-          <circle
-            cx="230"
-            cy="230"
-            r="212"
-            stroke="rgba(255, 255, 255, 0.14)"
-            strokeWidth="1.2"
-          />
-          <circle
-            cx="230"
-            cy="230"
-            r="182"
-            stroke="rgba(255, 255, 255, 0.08)"
-            strokeWidth="1"
-          />
-          <path
-            d="M390 62 L395 77 L410 82 L395 87 L390 102 L385 87 L370 82 L385 77 Z"
-            fill="#f8c630"
-          />
-          <path
-            d="M418 352 L421 361 L430 364 L421 367 L418 376 L415 367 L406 364 L415 361 Z"
-            fill="#93c5fd"
-          />
-        </svg>
-      </div>
       <div className="home-wrap home-principal-grid">
         <div className="principal-arch-wrap">
+          <div className="principal-bg-rings" aria-hidden="true">
+            <svg viewBox="0 0 520 520" fill="none" aria-hidden="true">
+              <circle
+                className="principal-spin-ring"
+                cx="245"
+                cy="250"
+                r="232"
+                stroke="rgba(255, 255, 255, 0.26)"
+                strokeWidth="1.2"
+              />
+              <circle
+                className="principal-spin-ring-rev"
+                cx="275"
+                cy="272"
+                r="212"
+                stroke="rgba(255, 255, 255, 0.16)"
+                strokeWidth="1"
+              />
+            </svg>
+          </div>
+          <svg
+            className="principal-sparkle-1"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M16 0 L19.5 12.5 L32 16 L19.5 19.5 L16 32 L12.5 19.5 L0 16 L12.5 12.5 Z"
+              fill="#f8c630"
+            />
+          </svg>
+          <svg
+            className="principal-sparkle-2"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"
+              fill="#7dd3fc"
+            />
+          </svg>
           <div className="principal-arch-img">
             <Image
               src="/principal-asha.jpg"
@@ -227,9 +243,9 @@ export function HomePrincipal() {
               sizes="(max-width: 860px) 80vw, 340px"
               className="object-cover"
             />
-          </div>
-          <div className="principal-name-tag">
-            <span className="principal-name-big">Mrs. Asha A</span> · Principal
+            <div className="principal-name-tag">
+              <span className="principal-name-big">Mrs. Asha A</span> · Principal
+            </div>
           </div>
         </div>
 
