@@ -85,7 +85,7 @@ export function MainNavigation({}: Props) {
   const [opened, setOpened] = useState(false);
   const reduce = useReducedMotion();
   const isCurrent = (slug: string) => url(slug) === path;
-  const latestNews = news.slice(0, 2);
+  const latestNews = news.slice(0, 4);
 
   function show() {
     window.dispatchEvent(new CustomEvent("sea:stop-narration"));
