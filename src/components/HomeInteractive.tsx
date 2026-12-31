@@ -744,11 +744,32 @@ export function VisualTourSection() {
 }
 
 export function NewsSocialGridSection({ items }: { items: UpdateItem[] }) {
+  const [offset, setOffset] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const total = items.length;
+
+  useEffect(() => {
+    if (paused || total <= 5) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const t = window.setInterval(() => {
+      setOffset((o) => (o + 1) % total);
+    }, 3200);
+    return () => window.clearInterval(t);
+  }, [paused, total]);
+
+  const visible = Array.from(
+    { length: Math.min(5, total) },
+    (_, i) => items[(offset + i) % total],
+  );
+
   return (
     <section
       id="events"
       className="home-social-sec"
       data-scout-section="events"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
       <div className="social-bg-actors" aria-hidden="true">
         <Image
@@ -784,48 +805,37 @@ export function NewsSocialGridSection({ items }: { items: UpdateItem[] }) {
             <span>School</span> Events &amp; News
           </h2>
         </div>
-      </div>
 
-      <div className="now-social-marquee relative z-10">
-        <div className="now-social-track">
-          {[0, 1].map((copy) => (
-            <div
-              key={copy}
-              className="now-social-group"
-              aria-hidden={copy === 1}
+        <div className="now-social-grid">
+          {visible.map((item, idx) => (
+            <a
+              href={url(item.slug)}
+              key={item.slug}
+              className={`now-social-card now-social-step ${idx === 2 ? "is-staggered" : ""}`}
             >
-              {items.map((item, idx) => (
-                <a
-                  href={url(item.slug)}
-                  key={`${copy}-${item.slug}`}
-                  tabIndex={copy === 1 ? -1 : 0}
-                  className={`now-social-card ${idx % 3 === 1 ? "is-staggered" : ""}`}
-                >
-                  <div className="now-social-img">
-                    <Photo
-                      id={item.img}
-                      alt={item.title}
-                      sizes="260px"
-                    />
-                  </div>
-                  <div className="now-social-icons" aria-hidden="true">
-                    <Heart className="w-3.5 h-3.5 fill-current" />
-                    <ThumbsUp className="w-3.5 h-3.5" />
-                    <Bookmark className="w-3.5 h-3.5 fill-current" />
-                  </div>
-                  <div className="now-social-body">
-                    <div className="now-social-meta">
-                      <span className="now-social-avatar">S</span>
-                      <span className="now-social-date">{item.date}</span>
-                    </div>
-                    <p className="now-social-text">
-                      <strong>{item.title}</strong>
-                      {item.excerpt ? ` — ${item.excerpt}` : ""}
-                    </p>
-                  </div>
-                </a>
-              ))}
-            </div>
+              <div className="now-social-img">
+                <Photo
+                  id={item.img}
+                  alt={item.title}
+                  sizes="(max-width: 768px) 90vw, 20vw"
+                />
+              </div>
+              <div className="now-social-icons" aria-hidden="true">
+                <Heart className="w-3.5 h-3.5 fill-current" />
+                <ThumbsUp className="w-3.5 h-3.5" />
+                <Bookmark className="w-3.5 h-3.5 fill-current" />
+              </div>
+              <div className="now-social-body">
+                <div className="now-social-meta">
+                  <span className="now-social-avatar">S</span>
+                  <span className="now-social-date">{item.date}</span>
+                </div>
+                <p className="now-social-text">
+                  <strong>{item.title}</strong>
+                  {item.excerpt ? ` — ${item.excerpt}` : ""}
+                </p>
+              </div>
+            </a>
           ))}
         </div>
       </div>
