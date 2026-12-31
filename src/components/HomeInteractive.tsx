@@ -6,6 +6,7 @@ import gsap from "gsap";
 import {
   ArrowRight,
   Bookmark,
+  Briefcase,
   ChevronLeft,
   ChevronRight,
   Heart,
@@ -561,6 +562,16 @@ type TeacherItem = {
   description: string;
 };
 
+function parseTeacherMeta(description: string) {
+  const parts = description.split(/\s*·\s*Experience\s*-\s*/i);
+  const qualification = parts[0]?.trim() || description;
+  const experienceRaw = parts[1]?.trim() || "";
+  const experience = experienceRaw
+    .replace(/\s*Years/i, " Yrs")
+    .replace(/\s*Year/i, " Yr");
+  return { qualification, experience };
+}
+
 export function TeachersCarouselSection({
   teachers,
 }: {
@@ -592,23 +603,39 @@ export function TeachersCarouselSection({
         </div>
 
         <div className="people-7-grid">
-          {visible.map((teacher) => (
-            <a
-              href={url("our-teachers")}
-              key={teacher.name}
-              className="person-mini-card"
-            >
-              <div className="person-mini-photo">
-                <Photo
-                  id={teacher.image}
-                  alt={teacher.name}
-                  sizes="(max-width: 768px) 45vw, 14vw"
-                />
-              </div>
-              <h3>{teacher.name}</h3>
-              <span>{teacher.description}</span>
-            </a>
-          ))}
+          {visible.map((teacher) => {
+            const { qualification, experience } = parseTeacherMeta(
+              teacher.description,
+            );
+            return (
+              <a
+                href={url("our-teachers")}
+                key={teacher.name}
+                className="person-mini-card"
+              >
+                <div className="person-mini-photo">
+                  <Photo
+                    id={teacher.image}
+                    alt={teacher.name}
+                    sizes="(max-width: 768px) 45vw, 14vw"
+                  />
+                </div>
+                <h3>{teacher.name}</h3>
+                <div className="teacher-meta-row">
+                  <span className="teacher-qual">{qualification}</span>
+                  {experience && (
+                    <span
+                      className="teacher-exp"
+                      title={`Experience: ${experience}`}
+                    >
+                      <Briefcase className="w-3 h-3 shrink-0" />
+                      {experience}
+                    </span>
+                  )}
+                </div>
+              </a>
+            );
+          })}
         </div>
 
         <div className="flex justify-end gap-2 mt-5">
