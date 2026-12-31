@@ -28,7 +28,7 @@ const DIRECTORY_COLS = [
     {
       heading: "ABOUT US",
       links: [
-        { label: "about our school", slug: "about-us" },
+        { label: "overview", slug: "about-us" },
         { label: "principal's message", slug: "principals-message" },
         { label: "founder's message", slug: "founders-message" },
         { label: "core team", slug: "core-team" },
@@ -36,18 +36,18 @@ const DIRECTORY_COLS = [
       ],
     },
     {
-      heading: "FACILITIES",
+      heading: "ADMISSIONS",
       links: [
-        { label: "infrastructure", slug: "infrastructure" },
-        { label: "library", slug: "library" },
-        { label: "science lab", slug: "science-Lab" },
-        { label: "transportation", slug: "transportation" },
+        { label: "admission procedure", slug: "admission-procedure" },
+        { label: "apply online", slug: "admission-enquiry" },
+        { label: "school policies", slug: "school-policies" },
+        { label: "terms & conditions", slug: "terms-conditions" },
+        { label: "privacy policy", slug: "privacy" },
       ],
     },
     {
-      heading: "ACHIEVEMENTS",
+      heading: "TOPPERS",
       links: [
-        { label: "achievements", slug: "achievements" },
         { label: "2024–25 results", slug: "2024-25-results" },
         { label: "2023–24 results", slug: "2023-24-results" },
         { label: "2022–23 results", slug: "2022-23-results" },
@@ -56,52 +56,47 @@ const DIRECTORY_COLS = [
   ],
   [
     {
-      heading: "ACADEMICS",
+      heading: "ACADEMICS & ATAL",
       links: [
         { label: "curriculum", slug: "curriculam" },
+        { label: "atal", slug: "atal" },
         { label: "early years", slug: "early-years" },
         { label: "primary school", slug: "primary" },
         { label: "secondary school", slug: "secondary" },
-        { label: "atal tinkering lab", slug: "atal" },
       ],
     },
     {
-      heading: "ADMISSIONS",
+      heading: "LIFE@SEA",
       links: [
-        { label: "admission enquiry", slug: "admission-enquiry" },
-        { label: "admission procedure", slug: "admission-procedure" },
-        { label: "school policies", slug: "school-policies" },
-        { label: "terms & conditions", slug: "terms-conditions" },
-        { label: "privacy policy", slug: "privacy" },
-      ],
-    },
-    {
-      heading: "GALLERY",
-      links: [
-        { label: "photo gallery", slug: "photo-gallery" },
-        { label: "video gallery", slug: "video-gallery" },
+        { label: "achievements", slug: "achievements" },
+        { label: "activities", slug: "activities" },
+        { label: "alumni talks", slug: "alumni-talks" },
+        { label: "infrastructure", slug: "infrastructure" },
+        { label: "library", slug: "library" },
+        { label: "magazine", slug: "magazine" },
+        { label: "ncc", slug: "ncc" },
       ],
     },
   ],
   [
     {
-      heading: "STUDENT LIFE",
-      links: [
-        { label: "activities", slug: "activities" },
-        { label: "sports", slug: "sports" },
-        { label: "ncc", slug: "ncc" },
-        { label: "scouts & guides", slug: "scouts-guides" },
-        { label: "student testimonials", slug: "students-testimonials" },
-        { label: "alumni talks", slug: "alumni-talks" },
-      ],
-    },
-    {
       heading: "NEWS & EVENTS",
       links: [
         { label: "latest news", slug: "latest-news" },
-        { label: "school events", slug: "events" },
-        { label: "school magazine", slug: "magazine" },
+        { label: "events", slug: "events" },
         { label: "contact us", slug: "contact-us" },
+      ],
+    },
+    {
+      heading: "CAMPUS & GALLERY",
+      links: [
+        { label: "photo gallery", slug: "photo-gallery" },
+        { label: "science lab", slug: "science-Lab" },
+        { label: "scouts & guides", slug: "scouts-guides" },
+        { label: "sports", slug: "sports" },
+        { label: "students testimonials", slug: "students-testimonials" },
+        { label: "transportation", slug: "transportation" },
+        { label: "video gallery", slug: "video-gallery" },
       ],
     },
   ],
