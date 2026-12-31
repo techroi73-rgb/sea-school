@@ -15,6 +15,29 @@ export function HomeMotionScope({ children }: { children: ReactNode }) {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // 0. Section Titles & Eyebrows Entrance
+        scopeRef.current
+          ?.querySelectorAll(".home-sec-head, .now-social-header")
+          .forEach((head) => {
+            const items = head.querySelectorAll(
+              ".home-eyebrow, .home-sec-title, .now-social-kicker, .now-social-title",
+            );
+            if (!items.length) return;
+            gsap.from(items, {
+              y: 22,
+              opacity: 0,
+              duration: 0.65,
+              stagger: 0.08,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: head,
+                start: "top 86%",
+                once: true,
+              },
+            });
+          });
+
         // 1. Gold Stats Strip subtle count-up for "25" & item stagger
         const stat25 = scopeRef.current?.querySelector(
           "[data-count-target='25']",

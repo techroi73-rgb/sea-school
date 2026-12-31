@@ -674,20 +674,54 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 8px;
-  display: block;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 88, 168, 0.08);
+}
+.home-sea-dark .home-eyebrow,
+.home-principal-sec .home-eyebrow,
+.home-adventure-cta .home-eyebrow {
+  background: rgba(255, 255, 255, 0.12);
 }
 .home-sec-title {
+  position: relative;
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: clamp(30px, 3.2vw, 46px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(32px, 3.5vw, 50px);
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  margin: 0;
 }
 .home-sec-title em {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
+  display: inline-block;
+  position: relative;
+}
+.home-sec-title em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.35;
+}
+.now-social-title::after {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0b58a8 0%, #e31e24 100%);
 }
 .home-sec-right {
   max-width: 390px;
