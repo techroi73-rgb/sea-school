@@ -3,6 +3,7 @@ import { SchoolBrandHeader } from "@/components/SchoolBrandHeader";
 import "./header.css";
 import "./home.css";
 import { Footer } from "@/components/Shell";
+import { BackToTop } from "@/components/BackToTop";
 import { MotionProvider } from "@/components/Motion";
 import { origin, name, email, address, affiliation } from "@/lib/identity";
 import type { ReactNode } from "react";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SchoolBrandHeader />
           <main id="main">{children}</main>
           <Footer />
+          <BackToTop />
         </MotionProvider>
       </body>
     </html>
