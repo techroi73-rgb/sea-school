@@ -1521,38 +1521,8 @@
   padding-block: clamp(52px, 5.5vw, 76px);
 }
 .home-people-sec.tinted {
-  background: #f6f8fb;
-}
-.home-people-sec.leadership-branded {
-  background:
-    radial-gradient(circle at 90% 15%, rgba(227, 30, 36, 0.32) 0%, transparent 44%),
-    radial-gradient(circle at 10% 85%, rgba(56, 189, 248, 0.22) 0%, transparent 48%),
-    linear-gradient(135deg, #0b58a8 0%, #102a68 58%, #171e45 100%);
-  color: #ffffff;
-}
-.home-people-sec.leadership-branded .home-eyebrow {
-  color: #ffdf5d !important;
-}
-.home-people-sec.leadership-branded .home-sec-title,
-.home-people-sec.leadership-branded .person-mini-card h3 {
-  color: #ffffff;
-}
-.home-people-sec.leadership-branded .home-sec-right p,
-.home-people-sec.leadership-branded .person-mini-card span {
-  color: rgba(235, 242, 255, 0.82);
-}
-.home-people-sec.leadership-branded .home-outline-btn {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.38);
-}
-.home-people-sec.leadership-branded .home-outline-btn:hover {
-  background: #e31e24;
-  border-color: #e31e24;
-}
-.home-people-sec.leadership-branded .person-mini-photo {
-  border: 2.5px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 10px 24px rgba(7, 17, 46, 0.35);
+  background: #ffffff;
+  border-top: 1px solid #eef2f6;
 }
 .people-7-grid {
   display: grid;
@@ -1580,7 +1550,7 @@
   aspect-ratio: 1 / 1.05;
   border-radius: 16px;
   overflow: hidden;
-  background: #e2e8f0;
+  background: #ffffff;
   margin-bottom: 10px;
   border: 2px solid #ffffff;
   box-shadow: 0 6px 16px rgba(14, 26, 47, 0.08);
