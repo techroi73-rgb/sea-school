@@ -434,6 +434,7 @@ export function HomeCampusDiscovery() {
           <Photo
             id={324}
             alt="SEA School green campus walkway"
+            quality={95}
             sizes="92vw"
           />
           <div className="campus-float-tags" aria-hidden="true">
