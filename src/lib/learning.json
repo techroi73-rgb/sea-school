@@ -1,0 +1,128 @@
+{
+  "stages": [
+    {
+      "slug": "early-years",
+      "title": "Early years",
+      "image": 622,
+      "summary": "Nursery, LKG and UKG",
+      "description": "Children explore movement in the pre-primary play area and express themselves through arts and activities. Check the minimum entry age for each class before registering.",
+      "photos": [
+        29,
+        36,
+        622
+      ]
+    },
+    {
+      "slug": "primary",
+      "title": "Primary school",
+      "image": 327,
+      "summary": "Languages, numbers and the world around us",
+      "description": "The Karnataka State syllabus brings together languages, mathematics, environmental studies and the arts. The library gives children a place to read together and look for answers beyond their textbooks.",
+      "photos": [
+        326,
+        327,
+        328
+      ]
+    },
+    {
+      "slug": "secondary",
+      "title": "Secondary school",
+      "image": 612,
+      "summary": "Learning towards the SSLC examination",
+      "description": "Students bring classroom ideas into the science lab, build models in the Atal Tinkering Lab and practise with previous examination papers from the library.",
+      "photos": [
+        365,
+        173,
+        611
+      ]
+    }
+  ],
+  "facilities": {
+    "atal": {
+      "description": "SEA opened its Atal Tinkering Lab in October 2019 as part of NITI Aayog’s Atal Innovation Mission. Students use tools and machines to design solutions to problems in their communities and participate in ATL events and competitions. The laboratory was inaugurated by Prof. V. N. Rao, Smt. Poornima, Sri Srinivasa and Smt. Asha.",
+      "photos": [
+        171,
+        172,
+        173,
+        174,
+        175,
+        176
+      ]
+    },
+    "infrastructure": {
+      "description": "Garden paths connect spacious, ventilated classrooms with computer and science labs, a library with internet access and an auditorium. Younger children have their own play area, while older students can train with coaches on the grounds. The school also has an on-site medical facility.",
+      "photos": [
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325
+      ]
+    },
+    "library": {
+      "description": "Browse journals, periodicals, newspapers and reference material, or study with ten years of past examination papers. The library also hosts educational film screenings.",
+      "photos": [
+        326,
+        327,
+        328
+      ]
+    },
+    "science-Lab": {
+      "description": "Students test ideas, observe what happens and analyse their results. Practical work with laboratory equipment gives them a chance to connect theory to what they can see and measure.",
+      "photos": [
+        611,
+        612,
+        613
+      ]
+    },
+    "transportation": {
+      "description": "Transport manager Mr. Subramani oversees 35 buses and five mini vehicles, with 40 drivers and 40 helpers. Staff attend safe-driving workshops. On Workers’ Day, 14 February, drivers take part in games and hear from road transport officers. Fares vary with distance and are collected in June and November.",
+      "photos": [
+        626,
+        627,
+        628
+      ]
+    },
+    "sports": {
+      "description": "Students play badminton, basketball, cricket and football on campus. The 2,000-seat multipurpose auditorium accommodates indoor basketball, table tennis, chess, carrom and snooker. The campus also has a gym.",
+      "photos": [
+        617,
+        618,
+        619,
+        620,
+        621,
+        622
+      ]
+    },
+    "ncc": {
+      "description": "The unit was inaugurated by Col. Benz K. Jacob, Cdr. U. K. K. Pandit and founder chairman Shri A. Krishnappa. Cadets train under Associate NCC Officer Mr. Alphonse Nathan.",
+      "photos": [
+        350,
+        351,
+        352
+      ]
+    },
+    "scouts-guides": {
+      "description": "SEA Scouts and Guides learn to work together through outdoor activities and service. On Founder’s Day, students commemorate the birthday of Lord Baden-Powell.",
+      "photos": [
+        614,
+        615,
+        616
+      ]
+    },
+    "activities": {
+      "description": "Students can practise Bharatanatyam, western dance, yoga and karate. Other activities include tabla, keyboard, abacus, robotics workshops, general knowledge and personality development. NCC, Scouts and Guides offer opportunities for service.",
+      "photos": [
+        309,
+        310,
+        311,
+        312,
+        9,
+        27
+      ]
+    }
+  }
+}

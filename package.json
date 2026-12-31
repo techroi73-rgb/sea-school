@@ -1,0 +1,31 @@
+{
+  "name": "sea-school",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "next build",
+    "start": "node --env-file=.env server.mjs",
+    "test": "node --env-file=.env src/verify.mjs",
+    "dev": "node --env-file=.env server.mjs --dev"
+  },
+  "dependencies": {
+    "lucide-react": "^1.97.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}

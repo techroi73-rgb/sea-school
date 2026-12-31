@@ -1,0 +1,207 @@
+{
+  "contact-us": {
+    "title": "Contact us",
+    "photo": 325,
+    "summary": "Visit the school in K.R. Puram or get in touch with the office."
+  },
+  "admission-enquiry": {
+    "title": "Admission enquiry",
+    "photo": 327,
+    "summary": "Admissions are open for 2027–28, from Nursery to Class 10."
+  },
+  "admission-procedure": {
+    "title": "Admission procedure",
+    "photo": 321,
+    "summary": "Applications for 2027–28 are open from Nursery to Class 10."
+  },
+  "school-policies": {
+    "title": "School policies",
+    "photo": 326,
+    "summary": "Entry ages, attendance requirements and payment dates for families."
+  },
+  "terms-conditions": {
+    "title": "Terms & conditions",
+    "photo": 350,
+    "summary": "School rules, uniforms and guidance for families."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "photo": 318,
+    "summary": "How this site handles enquiries and third-party media."
+  },
+  "about-us": {
+    "title": "School overview",
+    "photo": 81,
+    "summary": "SEA Primary and Higher Secondary School has served K.R. Puram since 2001."
+  },
+  "principals-message": {
+    "title": "Principal’s message",
+    "photo": 321,
+    "summary": "Principal"
+  },
+  "founders-message": {
+    "title": "Founder’s message",
+    "photo": 321,
+    "summary": "Founder chairman"
+  },
+  "secretary": {
+    "title": "Mr. D.T. Srinivas",
+    "photo": 321,
+    "summary": "Secretary, S.E.A.E.T., B.E.(Civil) M.Tech., M.A., M.B.A., LLB., Ex Police Officer, Ex K.A.S. Officer"
+  },
+  "jt-secretary": {
+    "title": "Mrs K. ANUPAMA",
+    "photo": 321,
+    "summary": "Treasurer & Jt. Secretary S.E.A.E.T.,"
+  },
+  "director": {
+    "title": "Prof(Dr) K VIYYANNA RAO",
+    "photo": 321,
+    "summary": "Director SEA Group of Institutions"
+  },
+  "vice-president": {
+    "title": "Vinisha Yadav",
+    "photo": 321,
+    "summary": "Vice President SEA Group of Institutions"
+  },
+  "ceo": {
+    "title": "Mrs. POORNIMA K SRINIVAS",
+    "photo": 321,
+    "summary": "C.E.O, S.E.A.E.T., MLA-Hiriyur"
+  },
+  "chairman": {
+    "title": "Mrs. MANJULA KRISHNAPPA",
+    "photo": 321,
+    "summary": "Chairperson S.E.A Group of Institutions"
+  },
+  "our-teachers": {
+    "title": "Our teachers",
+    "photo": 611,
+    "summary": "Meet the people behind SEA School."
+  },
+  "core-team": {
+    "title": "Core team",
+    "photo": 323,
+    "summary": "Meet the people behind SEA School."
+  },
+  "alumni-talks": {
+    "title": "Alumni talks",
+    "photo": 324,
+    "summary": "In their own words, students reflect on life at SEA."
+  },
+  "students-testimonials": {
+    "title": "Student testimonials",
+    "photo": 364,
+    "summary": "In their own words, students reflect on life at SEA."
+  },
+  "early-years": {
+    "title": "Early years",
+    "photo": 622,
+    "summary": "Nursery, LKG and UKG"
+  },
+  "primary": {
+    "title": "Primary school",
+    "photo": 327,
+    "summary": "Languages, numbers and the world around us"
+  },
+  "secondary": {
+    "title": "Secondary school",
+    "photo": 612,
+    "summary": "Learning towards the SSLC examination"
+  },
+  "curriculam": {
+    "title": "Curriculum",
+    "photo": 364,
+    "summary": "Karnataka State syllabus with NCERT texts for core subjects and languages."
+  },
+  "atal": {
+    "title": "Atal Tinkering Lab",
+    "photo": 170,
+    "summary": "Innovation through hands-on STEM projects."
+  },
+  "infrastructure": {
+    "title": "Campus & facilities",
+    "photo": 324,
+    "summary": "A green campus with space for play, study and performance."
+  },
+  "library": {
+    "title": "Library",
+    "photo": 328,
+    "summary": "A collection of 10,000 items for study and discovery."
+  },
+  "science-Lab": {
+    "title": "Science lab",
+    "photo": 365,
+    "summary": "Science through experimentation and observation."
+  },
+  "transportation": {
+    "title": "Transportation",
+    "photo": 626,
+    "summary": "School bus pick-up and drop-off services."
+  },
+  "sports": {
+    "title": "Sports",
+    "photo": 619,
+    "summary": "Indoor games, outdoor courts and team sports."
+  },
+  "ncc": {
+    "title": "National Cadet Corps",
+    "photo": 351,
+    "summary": "The National Cadet Corps unit at SEA began on 21 August 2006."
+  },
+  "scouts-guides": {
+    "title": "Scouts & Guides",
+    "photo": 616,
+    "summary": "Serving the community since 2005."
+  },
+  "activities": {
+    "title": "Student activities",
+    "photo": 310,
+    "summary": "Dance, music, movement and creative projects."
+  },
+  "achievements": {
+    "title": "Achievements",
+    "photo": 75,
+    "summary": "SSLC results, student awards and competition highlights."
+  },
+  "2024-25-results": {
+    "title": "SSLC toppers 2024-25",
+    "photo": 327,
+    "summary": "Class 10 results and student recognition. Select the results sheet to enlarge it."
+  },
+  "2023-24-results": {
+    "title": "SSLC toppers 2023-24",
+    "photo": 327,
+    "summary": "Class 10 results and student recognition. Select the results sheet to enlarge it."
+  },
+  "2022-23-results": {
+    "title": "SSLC toppers 2022-23",
+    "photo": 327,
+    "summary": "Class 10 results and student recognition. Select the results sheet to enlarge it."
+  },
+  "photo-gallery": {
+    "title": "Photo gallery",
+    "photo": 361,
+    "summary": "Browse school activities, celebrations and campus life."
+  },
+  "video-gallery": {
+    "title": "Video gallery",
+    "photo": 183,
+    "summary": "Watch school performances and campus highlights."
+  },
+  "magazine": {
+    "title": "School magazine",
+    "photo": 326,
+    "summary": "Browse the school magazine archive. Each issue opens as a PDF."
+  },
+  "events": {
+    "title": "Events",
+    "photo": 76,
+    "summary": "School announcements and calendar archive."
+  },
+  "latest-news": {
+    "title": "Latest news",
+    "photo": 183,
+    "summary": "Reports, celebrations and announcements from across SEA School."
+  }
+}

@@ -1,0 +1,29 @@
+import type { NextConfig } from "next";
+const config: NextConfig = {
+  poweredByHeader: false,
+  devIndicators: false,
+  images: {
+    localPatterns: [
+      { pathname: "/media/**" },
+      { pathname: "/crest.png" },
+      { pathname: "/astronaut.png" },
+    ],
+    minimumCacheTTL: 86400,
+  },
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      {
+        source: "/toppers.html",
+        destination: "/2022-23-results.html",
+        permanent: true,
+      },
+      {
+        source: "/toppers1.html",
+        destination: "/2023-24-results.html",
+        permanent: true,
+      },
+    ];
+  },
+};
+export default config;
