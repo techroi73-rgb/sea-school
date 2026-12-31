@@ -909,42 +909,44 @@ const ADVENTURE_ACTIONS = [
 ] as const;
 
 export function AdventureInteractiveCTA() {
-  const [activeIdx, setActiveIdx] = useState<number>(-1);
+  const [activeIdx, setActiveIdx] = useState<number>(0);
   const [hoverPaused, setHoverPaused] = useState(false);
   const mascotRef = useRef<HTMLDivElement>(null);
 
-  // Slow continuous loop flight following the drawn loop path
+  // Smooth, clean figure-8 / banking flight inside its own clear right-side space
   useEffect(() => {
     const node = mascotRef.current;
     if (!node) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
-    const tl = gsap.timeline({ repeat: -1 });
-    tl.to(node, {
-      keyframes: [
-        { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.2, ease: "sine.inOut" },
-        { x: -120, y: -42, rotation: -8, scale: 0.96, duration: 2.4, ease: "sine.inOut" },
-        { x: -340, y: -54, rotation: -12, scale: 0.92, duration: 2.6, ease: "sine.inOut" },
-        { x: -420, y: 18, rotation: 8, scale: 0.95, duration: 2.2, ease: "sine.inOut" },
-        { x: -240, y: 54, rotation: 14, scale: 0.98, duration: 2.6, ease: "sine.inOut" },
-        { x: 0, y: 0, rotation: 0, scale: 1, duration: 2.4, ease: "sine.inOut" },
-      ],
-    });
+    const tl = gsap.timeline({ repeat: -1, yoyo: true });
+    tl.fromTo(
+      node,
+      { x: 10, y: 10, rotation: 3 },
+      {
+        x: -14,
+        y: -16,
+        rotation: -4,
+        duration: 3.4,
+        ease: "sine.inOut",
+      },
+    );
     return () => {
       tl.kill();
     };
   }, []);
 
-  // Show all 4 buttons first, then spotlight each one with its explanation
+  // Spotlight each button one after another without resizing/jumping the pills
   useEffect(() => {
     if (hoverPaused) return;
-    const delay = activeIdx === -1 ? 1400 : 2800;
-    const t = window.setTimeout(() => {
+    const t = window.setInterval(() => {
       setActiveIdx((i) => (i + 1) % ADVENTURE_ACTIONS.length);
-    }, delay);
-    return () => window.clearTimeout(t);
-  }, [activeIdx, hoverPaused]);
+    }, 2800);
+    return () => window.clearInterval(t);
+  }, [hoverPaused]);
+
+  const activeBtn = ADVENTURE_ACTIONS[activeIdx];
 
   return (
     <section className="home-adventure-cta" data-scout-section="admissions">
@@ -972,6 +974,7 @@ export function AdventureInteractiveCTA() {
               <a
                 key={btn.label}
                 href={btn.href}
+                onMouseEnter={() => setActiveIdx(idx)}
                 onFocus={() => {
                   setHoverPaused(true);
                   setActiveIdx(idx);
@@ -984,12 +987,12 @@ export function AdventureInteractiveCTA() {
                   {btn.icon === "phone" && <Phone className="w-4 h-4" />}
                   <span>{btn.label}</span>
                 </span>
-                {isSpotlight && (
-                  <span className="adventure-btn-desc">{btn.desc}</span>
-                )}
               </a>
             );
           })}
+          <p className="adventure-info-bar" aria-live="polite">
+            {activeBtn.desc}
+          </p>
         </div>
 
         <div className="adventure-mascot" ref={mascotRef}>
