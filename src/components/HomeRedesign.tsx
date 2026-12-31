@@ -239,16 +239,31 @@ export function HomePrincipal() {
               support are essential for student success.
             </blockquote>
           </div>
-          <p className="principal-meta">
-            <strong>{principal.name}</strong>
-            <br />
-            Golden Educationist of India Award 2013
-            <br />
-            Indo International Shikshan Rathan Award 2018
+          <p className="principal-body-text">
+            Our school is a part of a larger community that values kindness,
+            empathy, social-emotional learning, character development and
+            academic achievement.
           </p>
-          <a href={url("principals-message")} className="home-btn home-btn-gold">
-            Read principal&apos;s message <ArrowRight className="w-4 h-4" />
-          </a>
+          <p className="principal-body-text">
+            As the Principal, I am committed to being approachable and
+            responsive to our school community — working together through
+            teamwork and mutual respect for many more years of inspiring minds
+            and shaping futures.
+          </p>
+          <div className="principal-footer-row">
+            <p className="principal-meta">
+              <strong>{principal.name}</strong>
+              <br />
+              Golden Educationist of India Award 2013 · Indo International
+              Shikshan Rathan Award 2018
+            </p>
+            <a
+              href={url("principals-message")}
+              className="home-btn home-btn-gold"
+            >
+              Read principal&apos;s message <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
