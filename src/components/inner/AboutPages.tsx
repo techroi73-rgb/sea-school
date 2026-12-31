@@ -198,6 +198,38 @@ export function AboutUsPage() {
 
       <InnerSection tone="white">
         <InnerSectionHead
+          eyebrow="Co-curricular subjects"
+          title="14 co-curricular"
+          accent="disciplines"
+          subtitle="Alongside NCERT academics, S.E.A. School offers structured co-curricular training across arts, fitness, technology, and values."
+        />
+        <ul className="ip-checklist">
+          {[
+            "NCC Training (since 2006)",
+            "Scouts & Guides (since 2005)",
+            "Value Education",
+            "Health Education (Address Health)",
+            "General Knowledge (All India GK HRD)",
+            "Personality Development",
+            "Robotic Workshop (Atal Tinkering Lab)",
+            "Bharatanatyam",
+            "Western Dance",
+            "Yoga",
+            "Karate",
+            "Abacus",
+            "Tabala",
+            "Keyboard",
+          ].map((subj) => (
+            <li key={subj}>
+              <Sparkles />
+              <span>{subj}</span>
+            </li>
+          ))}
+        </ul>
+      </InnerSection>
+
+      <InnerSection tone="cream">
+        <InnerSectionHead
           eyebrow="Academic pathways"
           title="Learning stages"
           accent="at S.E.A."

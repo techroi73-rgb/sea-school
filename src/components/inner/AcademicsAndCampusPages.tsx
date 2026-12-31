@@ -55,8 +55,8 @@ export function CurriculumPage() {
           accent="step by step."
           paragraphs={[
             "Students move progressively from remembering and understanding to applying, analysing, evaluating, and creating.",
-            "Multilingual learning, sport, hands-on models, and collaborative projects connect classroom lessons to everyday life while nurturing citizenship and respect for heritage.",
-            "Teachers guide every student through structured NCERT texts, regular assessments, and practical lab sessions from Nursery to Class 10.",
+            "Multilingual learning, sport, toys, and internship-style work with artisans connect lessons to daily life while nurturing citizenship, respect for elders, care for public property, and appreciation of Indian heritage.",
+            "Teachers guide every student through structured NCERT texts for all core subjects and languages, with flexibility in subject choice in secondary classes and curriculum focused on core essentials.",
           ]}
           bullets={[
             "Strong foundation in languages and mathematics",
@@ -440,138 +440,204 @@ const FACILITY_META: Record<
   {
     eyebrow: string;
     badges: string[];
+    extraParagraph: string;
+    facts: { value: string; label: string }[];
     features: { title: string; text: string }[];
   }
 > = {
   atal: {
-    eyebrow: "STEM & Robotics",
-    badges: ["Hands-On Innovation", "3D & Electronics", "Working Models"],
+    eyebrow: "STEM & Robotics · Est. Oct 2019",
+    badges: ["NITI Aayog ATL", "Inaugurated Oct 2019", "STEM Methodology"],
+    extraParagraph:
+      "Set up under NITI Aayog's Atal Innovation Mission (launched 2016 across 8,706 labs in India with collaborators like Dell, ISRO, and Business Sweden), S.E.A.'s exclusive Atal Tinkering Lab was inaugurated in October 2019. Students enthusiastically build projects with machines, tools, and sensors and compete in ATAL events.",
+    facts: [
+      { value: "Oct 2019", label: "S.E.A. ATL Lab Inaugurated" },
+      { value: "STEM", label: "Science, Tech, Engg & Math" },
+      { value: "8,706 Labs", label: "NITI Aayog National Network" },
+      { value: "Dell · ISRO", label: "Program Collaborators" },
+    ],
     features: [
       {
         title: "Design Thinking",
-        text: "Students identify real-world problems and prototype practical solutions.",
+        text: "Students identify real-world societal problems and prototype practical solutions.",
       },
       {
         title: "Robotics & Electronics",
         text: "Sensors, circuits, and beginner robotics kits build engineering intuition.",
       },
       {
-        title: "Guided Workshops",
-        text: "Dedicated mentors support science exhibitions and team innovation projects.",
+        title: "ATAL Events & Competitions",
+        text: "Mentors guide students in science exhibitions and national ATAL challenges.",
       },
     ],
   },
   infrastructure: {
     eyebrow: "Campus & Classrooms",
-    badges: ["K.R. Puram Campus", "Smart Classrooms", "Green Grounds"],
+    badges: ["K.R. Puram Campus", "2,000-Seat Auditorium", "Computer & Science Labs"],
+    extraParagraph:
+      "Our campus features a lush green garden, large well-ventilated classrooms, modernized computer lab with internet facilities, well-equipped science laboratories, a stocked library with browsing sections, a huge playground with a dedicated Pre-Primary play area, and a sophisticated 2,000-seat multipurpose auditorium.",
+    facts: [
+      { value: "2,000 Seats", label: "Multipurpose Auditorium" },
+      { value: "Internet Lab", label: "Modernized Computer Lab" },
+      { value: "Pre-Primary", label: "Dedicated Play Area" },
+      { value: "Lush Green", label: "Garden & Campus Grounds" },
+    ],
     features: [
       {
-        title: "Bright Classrooms",
-        text: "Well-ventilated, spacious classrooms equipped for interactive teaching.",
+        title: "Spacious Classrooms & Labs",
+        text: "Large, well-ventilated classrooms paired with modernized computer and science labs.",
       },
       {
-        title: "Dedicated Learning Spaces",
-        text: "Purpose-built laboratories, library, auditorium, and activity zones.",
+        title: "Library & Auditorium",
+        text: "Stocked library with internet browsing and a sophisticated auditorium for school events.",
       },
       {
-        title: "Clean & Safe Environment",
-        text: "Maintained green surroundings designed for focused learning and play.",
+        title: "Playground & Pre-Primary Zone",
+        text: "Lush green gardens, full-fledged sports grounds, and a dedicated play area for young learners.",
       },
     ],
   },
   library: {
     eyebrow: "Reading & Research",
-    badges: ["Reference Collection", "Quiet Study", "Reading Culture"],
+    badges: ["10,000+ Collections", "10 Yrs Question Papers", "Educational Films"],
+    extraParagraph:
+      "Our library is a storehouse of 10,000 collections including periodicals, journals, newspapers, reference materials, and 10 previous years' question papers. We also screen educational films for students in the library to enrich classroom learning.",
+    facts: [
+      { value: "10,000+", label: "Books, Journals & Periodicals" },
+      { value: "10 Years", label: "Previous Question Papers" },
+      { value: "Internet", label: "Browsing & Reference Section" },
+      { value: "Edu Films", label: "Student Film Screenings" },
+    ],
     features: [
       {
-        title: "Curated Books & Periodicals",
-        text: "Storybooks, reference encyclopaedias, and subject guides across all grades.",
+        title: "10,000+ Books & Periodicals",
+        text: "Storybooks, journals, newspapers, and reference materials across all grades.",
       },
       {
-        title: "Guided Reading Hours",
-        text: "Regular library periods encourage curiosity and independent reading habits.",
+        title: "10 Years Question Papers",
+        text: "Archived previous years' question papers and quiet study tables for exam prep.",
       },
       {
-        title: "Academic Support",
-        text: "Quiet tables for project research and exam preparation.",
+        title: "Educational Film Screenings",
+        text: "Visual learning sessions and internet browsing to support project research.",
       },
     ],
   },
   "science-Lab": {
     eyebrow: "Practical Science",
-    badges: ["Physics · Chemistry · Biology", "Hands-On Experiments", "Safety First"],
+    badges: ["Experimental Study", "Testing & Research", "Modern Infrastructure"],
+    extraParagraph:
+      "We have a well-equipped laboratory for experimental study in science, supporting testing, analysis, and research. Modern infrastructure gives students hands-on opportunity for experimentation, observation, and practical reinforcement of NCERT science concepts.",
+    facts: [
+      { value: "3 Sciences", label: "Physics, Chemistry & Biology" },
+      { value: "Hands-On", label: "Experimentation & Analysis" },
+      { value: "Modern Gear", label: "Apparatus & Working Models" },
+      { value: "NCERT", label: "Board Practical Readiness" },
+    ],
     features: [
       {
-        title: "Apparatus & Models",
-        text: "Dedicated equipment for physics, chemistry, and biology demonstrations.",
+        title: "Testing & Analysis",
+        text: "Modern apparatus and models for physics, chemistry, and biology demonstrations.",
       },
       {
-        title: "Supervised Practicals",
-        text: "Teachers guide students step-by-step from hypothesis to observation.",
+        title: "Observation & Practice",
+        text: "Teachers guide students step-by-step from hypothesis to experimental observation.",
       },
       {
-        title: "Board Exam Preparation",
-        text: "Practical reinforcement of core NCERT science concepts.",
+        title: "Board Exam Readiness",
+        text: "Practical reinforcement of core NCERT science concepts for secondary classes.",
       },
     ],
   },
   transportation: {
-    eyebrow: "Safe Commute",
-    badges: ["Scheduled Routes", "Trained Staff", "K.R. Puram & Surroundings"],
+    eyebrow: "Safe Commute · 40 Vehicles",
+    badges: ["35 Buses + 5 Mini Vehicles", "40 Drivers & 40 Lady Helpers", "Workers Day · Feb 14"],
+    extraParagraph:
+      "S.E.A.'s transport fleet comprises 35 buses and 5 mini vehicles staffed by 40 drivers and 40 lady helpers to assist children. Managed by Transport Manager Mr. Subramani, the team attends periodic 'Safe Driving' workshops, and celebrates Workers Day every 14th February with Road Transport Officers, games, and prizes.",
+    facts: [
+      { value: "35 + 5", label: "Buses & Mini Vehicles" },
+      { value: "40 + 40", label: "Drivers & Lady Helpers" },
+      { value: "Mr. Subramani", label: "Transport Manager" },
+      { value: "14th Feb", label: "Annual Workers Day & RTO Meet" },
+    ],
     features: [
       {
-        title: "Planned Bus Routes",
-        text: "Structured pick-up and drop-off points serving surrounding Bengaluru neighbourhoods.",
+        title: "35 Buses & 5 Mini Vehicles",
+        text: "Safe, punctual pick-up and drop-off across K.R. Puram and surrounding neighbourhoods.",
       },
       {
-        title: "Supervised Travel",
-        text: "Attentive transport staff supporting safe boarding and arrival.",
+        title: "40 Drivers & 40 Lady Helpers",
+        text: "Attentive lady helpers on board to assist young students during travel.",
       },
       {
-        title: "Office Coordination",
-        text: "Route and timing enquiries handled directly through the school office.",
+        title: "Safe Driving Workshops",
+        text: "Periodic orientation workshops led by Transport Manager Mr. Subramani and RTO officers.",
       },
     ],
   },
   sports: {
     eyebrow: "Athletics & Wellbeing",
-    badges: ["Outdoor Grounds", "Team Spirit", "Annual Sports Meet"],
+    badges: ["2,000-Seat Auditorium", "Outdoor Courts & Grounds", "Campus Gym"],
+    extraParagraph:
+      "Designed by Founder Chairman Shri A. Krishnappa, a sportsman himself, our campus provides world-class indoor and outdoor sports facilities: badminton court, basketball court, cricket ground, football ground, a campus gym, and a 2,000-seat multipurpose auditorium for indoor basketball, table tennis, chess, carrom, and snooker.",
+    facts: [
+      { value: "2,000 Seats", label: "Indoor Sports Auditorium" },
+      { value: "4+ Fields", label: "Cricket, Football, Basketball, Badminton" },
+      { value: "Indoor Games", label: "Table Tennis, Chess, Carrom, Snooker" },
+      { value: "Campus Gym", label: "Fitness & Experienced Coaches" },
+    ],
     features: [
       {
-        title: "Track & Field",
-        text: "Spacious outdoor grounds for athletics, relays, and physical fitness.",
+        title: "Outdoor Courts & Grounds",
+        text: "Dedicated badminton court, basketball court, cricket ground, and football ground.",
       },
       {
-        title: "Team Games",
-        text: "Encouraging sportsmanship, resilience, and healthy competition.",
+        title: "2,000-Seat Indoor Auditorium",
+        text: "Indoor basketball, table tennis, chess, carrom, and snooker facilities.",
       },
       {
-        title: "Inter-School Events",
-        text: "Opportunities to represent S.E.A. School in zonal and district meets.",
+        title: "Campus Gym & Coaching",
+        text: "Fitness gym and experienced coaches preparing students for annual and inter-school meets.",
       },
     ],
   },
   ncc: {
-    eyebrow: "National Cadet Corps",
-    badges: ["Discipline & Drill", "Civic Service", "Leadership"],
+    eyebrow: "National Cadet Corps · Est. 21 Aug 2006",
+    badges: ["Inaugurated 21 Aug 2006", "ANO Mr. Alphonse Nathan", "Discipline & Service"],
+    extraParagraph:
+      "NCC at S.E.A. School was inaugurated on 21st August 2006 by Col. Benz K Jacob, Wg. Cdr. UKK Pandit, and Founder Chairman Shri A. Krishnappa. Today, the unit continues to train disciplined, service-minded cadets under the leadership of ANO Mr. Alphonse Nathan.",
+    facts: [
+      { value: "21 Aug 2006", label: "Unit Inaugurated" },
+      { value: "Mr. A. Nathan", label: "Associate NCC Officer (ANO)" },
+      { value: "Annual Camps", label: "Combined Training & Drill" },
+      { value: "Civic Duty", label: "Leadership & Nation Building" },
+    ],
     features: [
       {
         title: "Drill & Parade",
-        text: "Building posture, focus, teamwork, and pride in uniform.",
+        text: "Building posture, focus, teamwork, and pride in uniform since 2006.",
       },
       {
-        title: "Community Outreach",
-        text: "Participating in social awareness and civic service drives.",
+        title: "Leadership under ANO",
+        text: "Guided by ANO Mr. Alphonse Nathan through camps and institutional parades.",
       },
       {
-        title: "Character Formation",
-        text: "Developing self-reliance and leadership among secondary students.",
+        title: "Community & National Service",
+        text: "Participating in social awareness, environmental drives, and civic outreach.",
       },
     ],
   },
   "scouts-guides": {
-    eyebrow: "Service & Character",
-    badges: ["Community Service", "Outdoor Skills", "Teamwork"],
+    eyebrow: "Service & Character · Est. 2005",
+    badges: ["Inaugurated 2005", "Community Service", "Outdoor Skills"],
+    extraParagraph:
+      "S.E.A. Scouts and Guides was inaugurated in 2005. The unit helps children serve the community and nation through practical outdoor skills, campcraft, first aid, and civic responsibility.",
+    facts: [
+      { value: "Est. 2005", label: "Unit Inaugurated" },
+      { value: "Campcraft", label: "Knots, First Aid & Outdoor Skills" },
+      { value: "Service", label: "Community & Campus Duties" },
+      { value: "Every Tuesday", label: "Dedicated Uniform & Training" },
+    ],
     features: [
       {
         title: "Practical Life Skills",
@@ -583,25 +649,33 @@ const FACILITY_META: Record<
       },
       {
         title: "Values in Action",
-        text: "Living honesty, kindness, and responsibility every day.",
+        text: "Living honesty, kindness, and responsibility since 2005.",
       },
     ],
   },
   activities: {
     eyebrow: "Co-Curricular Life",
-    badges: ["Cultural Events", "Clubs & Arts", "Student Expression"],
+    badges: ["Bharathanatyam & Dance", "Yoga & Karate", "Music & Clubs"],
+    extraParagraph:
+      "Beyond academics, S.E.A. School offers structured co-curricular training including Bharathanatyam, Western Dance, Yoga, Karate, Abacus, Tabala, Keyboard, and Robotic Workshops so every student discovers their creative and physical strengths.",
+    facts: [
+      { value: "Dance", label: "Bharathanatyam & Western" },
+      { value: "Wellness", label: "Yoga & Karate Training" },
+      { value: "Music", label: "Tabala & Keyboard" },
+      { value: "Skill Clubs", label: "Abacus & Robotic Workshop" },
+    ],
     features: [
       {
-        title: "Cultural Celebrations",
-        text: "Festivals, annual day performances, and literary competitions.",
+        title: "Bharathanatyam & Western Dance",
+        text: "Classical and contemporary dance training for cultural celebrations and stage confidence.",
       },
       {
-        title: "Creative Workshops",
-        text: "Art, craft, debate, and stage opportunities for every grade.",
+        title: "Yoga & Karate",
+        text: "Mindfulness, flexibility, self-defence, and physical discipline.",
       },
       {
-        title: "Confidence Building",
-        text: "Helping every child discover their voice beyond textbooks.",
+        title: "Music, Abacus & Clubs",
+        text: "Tabala, Keyboard, Abacus, and literary clubs helping every child shine.",
       },
     ],
   },
@@ -647,9 +721,10 @@ export function FacilityAndLifePage({ slug }: { slug: keyof typeof learning.faci
           accent="at S.E.A. School"
           paragraphs={[
             details.description,
-            "Every facility at our K.R. Puram campus is thoughtfully maintained so students learn safely, actively, and with curiosity.",
-            "Guided by experienced staff, students use these spaces regularly as part of their weekly academic and co-curricular timetable.",
+            meta.extraParagraph,
+            "Guided by experienced staff, students use these facilities regularly as part of their weekly academic and co-curricular timetable.",
           ]}
+          facts={meta.facts}
           bullets={[
             ...meta.features.map((f) => f.title),
             "Integrated into weekly student learning",
