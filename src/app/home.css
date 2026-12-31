@@ -1876,6 +1876,10 @@
   border-radius: 100px 100px 16px 16px;
   border: 3px solid #f5dfc4;
 }
+[data-scout-section="leadership"] .person-mini-card h3,
+[data-scout-section="leadership"] .person-mini-card span {
+  text-align: center;
+}
 [data-scout-section="teachers"] .person-mini-photo {
   padding: 0;
   border: 1px solid #e2e8f0;
