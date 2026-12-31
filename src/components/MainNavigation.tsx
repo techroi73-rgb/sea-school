@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, X } from "lucide-react";
 import { useReducedMotion } from "motion/react";
-import { url } from "@/lib/identity";
+import { url, email } from "@/lib/identity";
 import { news } from "@/lib/content";
 import type { Section, Destination } from "@/lib/navigation";
 import { Photo } from "./UI";
@@ -199,22 +199,32 @@ export function MainNavigation({}: Props) {
 
             <nav className="ref-menu-container" aria-label="Main navigation">
               <div className="ref-menu-grid">
-                {/* Column 1: 5 Primary Pillars */}
-                <ul className="ref-menu-pillars">
-                  {PRIMARY_PILLARS.map((item) => (
-                    <li
-                      key={item.slug}
-                      className={
-                        isCurrent(item.slug) ? "current-menu-item" : ""
-                      }
-                    >
-                      <a href={url(item.slug)}>
-                        <span className="ref-pillar-prefix">{item.prefix}</span>
-                        <span className="ref-pillar-main">{item.main}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                {/* Column 1: 5 Primary Pillars + Contact Info */}
+                <div className="ref-menu-col1">
+                  <ul className="ref-menu-pillars">
+                    {PRIMARY_PILLARS.map((item) => (
+                      <li
+                        key={item.slug}
+                        className={
+                          isCurrent(item.slug) ? "current-menu-item" : ""
+                        }
+                      >
+                        <a href={url(item.slug)}>
+                          <span className="ref-pillar-prefix">
+                            {item.prefix}
+                          </span>
+                          <span className="ref-pillar-main">{item.main}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="ref-menu-left-info">
+                    <strong>SEA PRIMARY &amp; HIGHER SECONDARY</strong>
+                    <span>Ayyappa Nagar, K.R. Puram, Bengaluru 560049</span>
+                    <a href="tel:+917975365727">+91 79753 65727</a>
+                    <a href={"mailto:" + email}>{email}</a>
+                  </div>
+                </div>
 
                 {/* Columns 2, 3 & 4: Complete Secondary Link Directory */}
                 <div className="ref-menu-directory">
