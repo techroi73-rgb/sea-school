@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, X } from "lucide-react";
 import { useReducedMotion } from "motion/react";
@@ -85,7 +86,7 @@ export function MainNavigation({}: Props) {
   const [opened, setOpened] = useState(false);
   const reduce = useReducedMotion();
   const isCurrent = (slug: string) => url(slug) === path;
-  const latestNews = news.slice(0, 4);
+  const latestNews = news.slice(0, 3);
 
   function show() {
     window.dispatchEvent(new CustomEvent("sea:stop-narration"));
@@ -280,6 +281,15 @@ export function MainNavigation({}: Props) {
                   <a href={url("latest-news")} className="ref-news-viewall">
                     VIEW ALL
                   </a>
+                  <div className="ref-menu-25badge">
+                    <Image
+                      src="/25-years-logo.png"
+                      alt="25th Years of Celebration — South East Asian Education Trust"
+                      width={520}
+                      height={490}
+                      quality={95}
+                    />
+                  </div>
                 </div>
               </div>
 
