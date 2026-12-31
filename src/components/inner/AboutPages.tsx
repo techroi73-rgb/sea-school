@@ -290,47 +290,77 @@ export function LeadershipProfilePage({
           accent={`· ${meta.role.split(" · ")[0]}`}
         />
         <div className="ip-split ip-split-portrait">
-          <InnerReveal>
-            <div
-              className="ip-split-img"
-              style={{
-                aspectRatio: "4 / 4.6",
-                maxWidth: 380,
-                marginInline: "auto",
-                border: "4px solid var(--ip-gold)",
-              }}
-            >
-              {slug === "principals-message" ? (
-                <Image
-                  src="/principal-asha.jpg"
-                  alt={person.name}
-                  fill
-                  sizes="(max-width: 880px) 85vw, 380px"
-                  quality={95}
-                  className="object-cover"
-                  style={{ objectPosition: "center 12%" }}
-                />
-              ) : (
-                <Photo
-                  id={person.image}
-                  alt={person.name}
-                  sizes="(max-width: 880px) 85vw, 380px"
-                  quality={95}
-                />
-              )}
-              <span className="ip-split-badge">
-                {person.name} · {meta.role.split(" · ")[0]}
-              </span>
+          <InnerReveal className="h-full">
+            <div className="ip-split-col">
+              <div
+                className="ip-split-img"
+                style={{
+                  aspectRatio: "4 / 4.2",
+                  width: "100%",
+                  border: "4px solid var(--ip-gold)",
+                }}
+              >
+                {slug === "principals-message" ? (
+                  <Image
+                    src="/principal-asha.jpg"
+                    alt={person.name}
+                    fill
+                    sizes="(max-width: 880px) 85vw, 380px"
+                    quality={95}
+                    className="object-cover"
+                    style={{ objectPosition: "center 12%" }}
+                  />
+                ) : (
+                  <Photo
+                    id={person.image}
+                    alt={person.name}
+                    sizes="(max-width: 880px) 85vw, 380px"
+                    quality={95}
+                  />
+                )}
+                <span className="ip-split-badge">
+                  {person.name} · {meta.role.split(" · ")[0]}
+                </span>
+              </div>
+
+              <div className="ip-mini-facts">
+                <div className="ip-mini-fact">
+                  <strong>{meta.role.split(" · ")[0]}</strong>
+                  <span>S.E.A. School Leadership</span>
+                </div>
+                <div className="ip-mini-fact">
+                  <strong>Est. 2001</strong>
+                  <span>25th Silver Jubilee Legacy</span>
+                </div>
+                <div className="ip-mini-fact">
+                  <strong>State Board</strong>
+                  <span>Nursery to Class 10</span>
+                </div>
+                <div className="ip-mini-fact">
+                  <strong>K.R. Puram</strong>
+                  <span>Bengaluru 560049</span>
+                </div>
+              </div>
+
+              <div className="ip-prose-card">
+                <p>
+                  <strong>Leadership Focus:</strong> Parent-teacher-student
+                  partnership, approachable mentoring, and balanced academic
+                  and character growth.
+                </p>
+              </div>
             </div>
           </InnerReveal>
 
-          <InnerReveal delay={0.06}>
-            <div className="ip-prose-stack">
-              {paragraphs.map((p, idx) => (
-                <div key={idx} className="ip-prose-card">
-                  <p>{p}</p>
-                </div>
-              ))}
+          <InnerReveal delay={0.06} className="h-full">
+            <div className="ip-split-col">
+              <div className="ip-prose-stack">
+                {paragraphs.map((p, idx) => (
+                  <div key={idx} className="ip-prose-card">
+                    <p>{p}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </InnerReveal>
         </div>

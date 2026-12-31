@@ -178,6 +178,7 @@ export function InnerSplit({
   accent,
   paragraphs,
   bullets,
+  facts,
   action,
 }: {
   photoId: number;
@@ -189,14 +190,22 @@ export function InnerSplit({
   accent?: string;
   paragraphs: string[];
   bullets?: string[];
+  facts?: { label: string; value: string }[];
   action?: { label: string; href: string; style?: "blue" | "gold" | "outline" };
 }) {
+  const defaultFacts = facts ?? [
+    { value: "Est. 2001", label: "K.R. Puram, Bengaluru" },
+    { value: "State Board", label: "NCERT-Aligned Curriculum" },
+    { value: "Nursery – 10", label: "Comprehensive Schooling" },
+    { value: "65+ Educators", label: "Dedicated Faculty" },
+  ];
+
   return (
     <div>
       <InnerSectionHead eyebrow={eyebrow} title={title} accent={accent} />
       <div className={`ip-split ${reverse ? "reverse" : ""}`}>
-        <InnerReveal>
-          <div>
+        <InnerReveal className="h-full">
+          <div className="ip-split-col">
             <div className="ip-prose-stack">
               {paragraphs.map((p, idx) => (
                 <div key={idx} className="ip-prose-card">
@@ -215,7 +224,7 @@ export function InnerSplit({
               </ul>
             )}
             {action && (
-              <div className="mt-5">
+              <div className="mt-auto pt-2">
                 <a
                   href={action.href}
                   className={`ip-btn ip-btn-${action.style ?? "blue"}`}
@@ -227,14 +236,24 @@ export function InnerSplit({
           </div>
         </InnerReveal>
 
-        <InnerReveal delay={0.08}>
-          <div className="ip-split-img">
-            <Photo
-              id={photoId}
-              alt={photoAlt}
-              sizes="(max-width: 880px) 100vw, 45vw"
-            />
-            {badge && <span className="ip-split-badge">{badge}</span>}
+        <InnerReveal delay={0.08} className="h-full">
+          <div className="ip-split-col">
+            <div className="ip-split-img">
+              <Photo
+                id={photoId}
+                alt={photoAlt}
+                sizes="(max-width: 880px) 100vw, 45vw"
+              />
+              {badge && <span className="ip-split-badge">{badge}</span>}
+            </div>
+            <div className="ip-mini-facts">
+              {defaultFacts.map((f) => (
+                <div key={f.label} className="ip-mini-fact">
+                  <strong>{f.value}</strong>
+                  <span>{f.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </InnerReveal>
       </div>
