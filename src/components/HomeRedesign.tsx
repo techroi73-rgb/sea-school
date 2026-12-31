@@ -2,68 +2,18 @@ import Image from "next/image";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { news, school } from "@/lib/content";
 import announcements from "@/lib/announcements.json";
-import { film, url } from "@/lib/identity";
+import { url } from "@/lib/identity";
 import { Photo } from "./UI";
 import {
   GalleryVideoTrigger,
+  HomeHeroSlider,
   NewsSocialGridSection,
   SeaNowBento,
   TeachersCarouselSection,
 } from "./HomeInteractive";
 
 export function HomeHero() {
-  const videoId = film.split("/").pop() || "jjKeeCmD9_E";
-  return (
-    <section aria-label="School highlights" className="home-hero">
-      <div className="home-hero-video-bg" aria-hidden="true">
-        <Photo id={324} alt="SEA School campus" eager sizes="100vw" />
-        <iframe
-          src={`${film}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
-          title="SEA School campus video banner"
-          allow="autoplay; encrypted-media"
-          tabIndex={-1}
-        />
-      </div>
-      <div className="home-wrap home-hero-grid">
-        <div>
-          <h1>
-            Curiosity
-            <br />
-            takes you
-            <br />
-            <em>places.</em>
-          </h1>
-          <p className="home-hero-sub">
-            From the first day at nursery to the last at school. Discover a
-            place where learning, imagination and character grow together.
-          </p>
-          <div className="home-hero-ctas">
-            <div className="home-cta-row">
-              <a href={url("admission-enquiry")} className="home-btn home-btn-gold">
-                Apply for admissions
-              </a>
-              <a href={url("contact-us")} className="home-btn home-btn-ghost">
-                Book a campus visit
-              </a>
-            </div>
-            <div className="home-cta-row">
-              <a
-                href="https://wa.me/917829934560"
-                className="home-btn home-btn-green"
-              >
-                <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
-              </a>
-              <a href="tel:+917975365727" className="home-btn home-btn-dark-blue">
-                <Phone className="w-4 h-4" /> +91 79753 65727
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="home-hero-right-spacer" aria-hidden="true" />
-      </div>
-    </section>
-  );
+  return <HomeHeroSlider />;
 }
 
 export function HomeStatsStrip() {

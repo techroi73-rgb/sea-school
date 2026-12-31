@@ -1,18 +1,403 @@
 "use client";
 
-import { useState, useRef } from "react";
+import Image from "next/image";
+import { useState, useRef, useEffect } from "react";
 import {
   ArrowRight,
   Bookmark,
   ChevronLeft,
   ChevronRight,
   Heart,
+  MessageCircle,
+  Phone,
   Play,
   ThumbsUp,
   X,
 } from "lucide-react";
 import { Photo } from "./UI";
 import { film, url } from "@/lib/identity";
+
+const HERO_SLIDES = [
+  {
+    id: "curiosity",
+    bgClass: "hero-bg-royal",
+    eyebrow: "• S.E.A. PRIMARY & HIGHER SECONDARY SCHOOL",
+    titleTop: "Curiosity",
+    titleMid: "takes you",
+    titleAccent: "places.",
+    subtitle:
+      "From the first day of nursery to the next big dream. Discover a school where learning, imagination and character grow together.",
+  },
+  {
+    id: "innovation",
+    bgClass: "hero-bg-lab",
+    eyebrow: "• ATAL TINKERING LAB & SCIENCE",
+    titleTop: "From an idea",
+    titleMid: "to a",
+    titleAccent: "prototype.",
+    subtitle:
+      "In our NITI Aayog Atal Tinkering Lab and science laboratories, students turn everyday questions into working models.",
+  },
+  {
+    id: "sports",
+    bgClass: "hero-bg-sports",
+    eyebrow: "• SPORTS, NCC & SCOUTS",
+    titleTop: "Finding strength",
+    titleMid: "as a",
+    titleAccent: "team.",
+    subtitle:
+      "From athletics and indoor courts to NCC and Scouts & Guides, students build resilience, discipline and school spirit.",
+  },
+  {
+    id: "culture",
+    bgClass: "hero-bg-culture",
+    eyebrow: "• ARTS, CULTURE & EXPRESSION",
+    titleTop: "Express, lead",
+    titleMid: "and",
+    titleAccent: "inspire.",
+    subtitle:
+      "Classical dance, music, debates, and Silver Jubilee celebrations give every student a stage to shine with confidence.",
+  },
+  {
+    id: "campus",
+    bgClass: "hero-bg-campus",
+    eyebrow: "• K.R. PURAM CAMPUS · EST. 2001",
+    titleTop: "A campus built",
+    titleMid: "for every",
+    titleAccent: "dream.",
+    subtitle:
+      "Spacious classrooms, a 2,000-seat auditorium, library, and green walkways welcoming Nursery to Class 10.",
+  },
+];
+
+export function HomeHeroSlider() {
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = window.setTimeout(
+      () => setSlideIdx((i) => (i + 1) % HERO_SLIDES.length),
+      6500,
+    );
+    return () => window.clearTimeout(t);
+  }, [slideIdx, paused]);
+
+  const slide = HERO_SLIDES[slideIdx];
+
+  return (
+    <section
+      aria-label="School highlights"
+      className={`home-hero ${slide.bgClass}`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="home-hero-rings" aria-hidden="true">
+        <svg
+          className="hero-sparkles-svg"
+          viewBox="0 0 800 560"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M40 310 Q 170 490, 520 500 T 790 450"
+            stroke="rgba(255,255,255,0.45)"
+            strokeWidth="2"
+            strokeDasharray="6 7"
+          />
+          <path
+            d="M110 86 L113 96 L123 99 L113 102 L110 112 L107 102 L97 99 L107 96 Z"
+            fill="#ffffff"
+            opacity="0.85"
+          />
+          <path
+            d="M700 60 L706 78 L724 84 L706 90 L700 108 L694 90 L676 84 L694 78 Z"
+            fill="#f8c630"
+          />
+          <path
+            d="M740 330 L744 342 L756 346 L744 350 L740 362 L736 350 L724 346 L736 342 Z"
+            fill="#f8c630"
+          />
+          <path
+            d="M575 390 L579 402 L591 406 L579 410 L575 422 L571 410 L559 406 L571 402 Z"
+            fill="#ffffff"
+            opacity="0.9"
+          />
+        </svg>
+      </div>
+
+      <div className="hero-side-float" aria-label="Quick contact">
+        <a href="tel:+917829934560" aria-label="Call admissions">
+          <Phone className="w-4 h-4" />
+        </a>
+        <a
+          href="https://wa.me/917829934560"
+          className="wa"
+          aria-label="Chat on WhatsApp"
+        >
+          <MessageCircle className="w-4 h-4" />
+        </a>
+      </div>
+
+      <div className="home-wrap home-hero-grid">
+        <div>
+          <span
+            className="home-eyebrow"
+            style={{ color: "rgba(255,255,255,0.88)" }}
+          >
+            {slide.eyebrow}
+          </span>
+          <h1>
+            {slide.titleTop}
+            <br />
+            {slide.titleMid}
+            <br />
+            <em>{slide.titleAccent}</em>
+          </h1>
+          <p className="home-hero-sub">{slide.subtitle}</p>
+          <div className="home-hero-ctas">
+            <div className="home-cta-row">
+              <a
+                href={url("admission-enquiry")}
+                className="home-btn home-btn-gold"
+              >
+                Apply for admission
+              </a>
+              <a href={url("contact-us")} className="home-btn home-btn-ghost">
+                Book a campus visit
+              </a>
+            </div>
+            <div className="home-cta-row">
+              <a
+                href="https://wa.me/917829934560"
+                className="home-btn home-btn-green"
+              >
+                <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
+              </a>
+              <a href="tel:+917829934560" className="home-btn home-btn-dark-blue">
+                <Phone className="w-4 h-4" /> +91 78299 34560
+              </a>
+            </div>
+          </div>
+
+          <div className="hero-scroll-bar">
+            <span>SCROLL TO DISCOVER</span>
+            <div className="hero-dots" role="tablist" aria-label="Banner slides">
+              {HERO_SLIDES.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === slideIdx}
+                  aria-label={`Banner ${i + 1}: ${s.titleTop} ${s.titleAccent}`}
+                  className={`hero-dot ${i === slideIdx ? "active" : ""}`}
+                  onClick={() => setSlideIdx(i)}
+                />
+              ))}
+            </div>
+            <div className="hero-slide-arrows">
+              <button
+                type="button"
+                aria-label="Previous banner"
+                onClick={() =>
+                  setSlideIdx(
+                    (i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
+                  )
+                }
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next banner"
+                onClick={() =>
+                  setSlideIdx((i) => (i + 1) % HERO_SLIDES.length)
+                }
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Slide-specific Right Visuals */}
+        {slideIdx === 0 && (
+          <div className="home-hero-visual">
+            <div className="hero-polaroid hero-polaroid-1">
+              <div className="hero-polaroid-img">
+                <Photo
+                  id={172}
+                  alt="Students building models in the Atal Tinkering Lab"
+                  eager
+                  quality={95}
+                  sizes="(max-width: 960px) 60vw, 28vw"
+                />
+              </div>
+              <span className="hero-polaroid-cap">Atal Tinkering Lab</span>
+            </div>
+            <div className="hero-polaroid hero-polaroid-2">
+              <div className="hero-polaroid-img">
+                <Photo
+                  id={368}
+                  alt="Students experimenting in the science laboratory"
+                  eager
+                  quality={95}
+                  sizes="(max-width: 960px) 40vw, 18vw"
+                />
+              </div>
+              <span className="hero-polaroid-cap">Hands-on learning</span>
+            </div>
+            <div className="hero-polaroid hero-polaroid-3">
+              <div className="hero-polaroid-img">
+                <Photo
+                  id={324}
+                  alt="Green campus of SEA School"
+                  eager
+                  quality={95}
+                  sizes="(max-width: 960px) 40vw, 18vw"
+                />
+              </div>
+              <span className="hero-polaroid-cap">Our campus</span>
+            </div>
+            <div className="hero-welcome-pill" aria-hidden="true">
+              Let&apos;s explore SEA!
+            </div>
+            <div className="hero-mascot-wrap">
+              <Image
+                src="/robot-scout.png"
+                alt="SEA Scout robot mascot surfing on a paper plane"
+                width={720}
+                height={640}
+                quality={95}
+                priority
+                className="hero-mascot-img"
+              />
+            </div>
+            <div className="hero-scout-badge" aria-hidden="true">
+              <i />
+              <span>SEA Scout · your campus guide</span>
+            </div>
+          </div>
+        )}
+
+        {slideIdx === 1 && (
+          <div className="hero-alt-visual hero-alt-lab">
+            <div className="hero-alt-main">
+              <Photo
+                id={173}
+                alt="Students constructing working models in Atal Tinkering Lab"
+                eager
+                quality={95}
+                sizes="(max-width: 960px) 90vw, 42vw"
+              />
+              <span className="hero-alt-tag">NITI Aayog Atal Tinkering Lab</span>
+            </div>
+            <div className="hero-alt-inset">
+              <Photo
+                id={364}
+                alt="Science laboratory experiments"
+                eager
+                quality={95}
+                sizes="(max-width: 960px) 45vw, 20vw"
+              />
+            </div>
+          </div>
+        )}
+
+        {slideIdx === 2 && (
+          <div className="hero-alt-visual hero-alt-sports">
+            <div className="hero-sports-card hero-sports-1">
+              <Photo
+                id={620}
+                alt="Track and field athletics at SEA School"
+                eager
+                quality={95}
+                sizes="(max-width: 960px) 50vw, 24vw"
+              />
+              <span className="hero-alt-tag">Track &amp; Field</span>
+            </div>
+            <div className="hero-sports-card hero-sports-2">
+              <Photo
+                id={511}
+                alt="Inter-house sports competition"
+                eager
+                quality={95}
+                sizes="(max-width: 960px) 50vw, 24vw"
+              />
+              <span className="hero-alt-tag">Team Sports</span>
+            </div>
+            <div className="hero-sports-card hero-sports-3">
+              <Photo
+                id={351}
+                alt="NCC Cadet training"
+                eager
+                quality={95}
+                sizes="(max-width: 960px) 50vw, 24vw"
+              />
+              <span className="hero-alt-tag">NCC Cadets</span>
+            </div>
+          </div>
+        )}
+
+        {slideIdx === 3 && (
+          <div className="hero-alt-visual hero-alt-strip">
+            <div className="hero-strip-col">
+              <Photo
+                id={309}
+                alt="Bharatanatyam cultural dance"
+                eager
+                quality={95}
+                sizes="(max-width: 960px) 30vw, 15vw"
+              />
+            </div>
+            <div className="hero-strip-col is-mid">
+              <Photo
+                id={183}
+                alt="25th Year Annual Day celebration"
+                eager
+                quality={95}
+                sizes="(max-width: 960px) 30vw, 15vw"
+              />
+            </div>
+            <div className="hero-strip-col">
+              <Photo
+                id={14}
+                alt="Student stage performance"
+                eager
+                quality={95}
+                sizes="(max-width: 960px) 30vw, 15vw"
+              />
+            </div>
+          </div>
+        )}
+
+        {slideIdx === 4 && (
+          <div className="hero-alt-visual hero-alt-campus">
+            <div className="hero-alt-main">
+              <Photo
+                id={325}
+                alt="Palm-lined entrance to SEA School"
+                eager
+                quality={95}
+                sizes="(max-width: 960px) 90vw, 42vw"
+              />
+              <span className="hero-alt-tag">K.R. Puram Campus · Since 2001</span>
+            </div>
+            <div className="hero-alt-inset">
+              <Photo
+                id={326}
+                alt="SEA School Library"
+                eager
+                quality={95}
+                sizes="(max-width: 960px) 45vw, 20vw"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
 
 type UpdateItem = {
   title: string;

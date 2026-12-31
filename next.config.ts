@@ -3,10 +3,12 @@ const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   images: {
+    qualities: [75, 90, 95],
     localPatterns: [
       { pathname: "/media/**" },
       { pathname: "/crest.png" },
       { pathname: "/astronaut.png" },
+      { pathname: "/robot-scout.png" },
     ],
     minimumCacheTTL: 86400,
   },

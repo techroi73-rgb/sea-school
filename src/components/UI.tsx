@@ -7,11 +7,13 @@ export function Photo({
   alt = "",
   sizes = "(max-width: 700px) 100vw, 40vw",
   eager = false,
+  quality = 90,
 }: {
   id: number;
   alt?: string;
   sizes?: string;
   eager?: boolean;
+  quality?: number;
 }) {
   return (
     <Image
@@ -19,6 +21,7 @@ export function Photo({
       fill
       alt={alt}
       sizes={sizes}
+      quality={quality}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
       className="object-cover"
