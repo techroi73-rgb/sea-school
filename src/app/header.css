@@ -439,7 +439,7 @@ body:has(.school-menu[open]) {
   font-weight: 600;
   line-height: 18px;
   letter-spacing: 0.1px;
-  text-transform: lowercase;
+  text-transform: capitalize;
   color: #0b58a8;
   text-decoration: none;
   transition: color 0.22s;
@@ -487,7 +487,7 @@ body:has(.school-menu[open]) {
   .ref-menu-accordion a {
     font-size: 16px;
     font-weight: 600;
-    text-transform: lowercase;
+    text-transform: capitalize;
     color: #d0021b;
     text-decoration: none;
   }

@@ -228,7 +228,7 @@ export function MainNavigation({}: Props) {
                     ))}
                   </ul>
                   <div className="ref-menu-left-info">
-                    <strong>SEA PRIMARY &amp; HIGHER SECONDARY</strong>
+                    <strong>SEA PRIMARY &amp; HIGHER SECONDARY SCHOOL</strong>
                     <span>Ayyappa Nagar, K.R. Puram, Bengaluru 560049</span>
                     <a href="tel:+917975365727">+91 79753 65727</a>
                     <a href={"mailto:" + email}>{email}</a>
