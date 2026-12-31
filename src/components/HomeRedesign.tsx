@@ -283,14 +283,33 @@ export function HomePrincipal() {
   const principal = school.profiles["principals-message"];
   return (
     <section className="home-principal-sec">
+      <div className="principal-bg-rings" aria-hidden="true">
+        <svg viewBox="0 0 420 420" fill="none" aria-hidden="true">
+          <circle
+            cx="190"
+            cy="210"
+            r="190"
+            stroke="rgba(255,255,255,0.12)"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M350 48 L355 63 L370 68 L355 73 L350 88 L345 73 L330 68 L345 63 Z"
+            fill="#f8c630"
+          />
+          <path
+            d="M392 332 L395 341 L404 344 L395 347 L392 356 L389 347 L380 344 L389 341 Z"
+            fill="#93c5fd"
+          />
+        </svg>
+      </div>
       <div className="home-wrap home-principal-grid">
-        <div className="principal-circle-wrap">
-          <div className="principal-circle-ring" aria-hidden="true" />
-          <div className="principal-circle-img">
+        <div className="principal-arch-wrap">
+          <div className="principal-arch-img">
             <Photo
               id={principal.image}
               alt={principal.name}
-              sizes="(max-width: 860px) 80vw, 320px"
+              quality={95}
+              sizes="(max-width: 860px) 80vw, 340px"
             />
           </div>
           <div className="principal-name-tag">Mrs. Asha A · Principal</div>
@@ -303,10 +322,15 @@ export function HomePrincipal() {
             <br />
             <em>Shaping futures.</em>
           </h2>
-          <blockquote>
-            I believe that parent-teacher-student partnership and management
-            support are essential for student success.
-          </blockquote>
+          <div className="principal-quote-row">
+            <span className="principal-quote-mark" aria-hidden="true">
+              “
+            </span>
+            <blockquote>
+              I believe that parent-teacher-student partnership and management
+              support are essential for student success.
+            </blockquote>
+          </div>
           <p className="principal-meta">
             <strong>{principal.name}</strong>
             <br />
