@@ -624,7 +624,11 @@ export function TeachersCarouselSection({
                 <h3>{teacher.name}</h3>
                 <div className="teacher-meta-row">
                   <span className="teacher-qual">
-                    <GraduationCap className="w-[11px] h-[11px] shrink-0" />
+                    <GraduationCap
+                      size={11}
+                      style={{ width: 11, height: 11 }}
+                      className="shrink-0"
+                    />
                     <span>{qualification}</span>
                   </span>
                   {experience && (
@@ -632,7 +636,11 @@ export function TeachersCarouselSection({
                       className="teacher-exp"
                       title={`Experience: ${experience}`}
                     >
-                      <Briefcase className="w-[10px] h-[10px] shrink-0" />
+                      <Briefcase
+                        size={10}
+                        style={{ width: 10, height: 10 }}
+                        className="shrink-0"
+                      />
                       <span>{experience}</span>
                     </span>
                   )}
