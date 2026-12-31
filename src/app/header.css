@@ -205,8 +205,7 @@
 .menu-open:hover svg {
   transform: translateX(-3px);
 }
-.school-menu {
-  scrollbar-color: #ffffff55 var(--navy);
+.school-menu.ref-menu {
   position: fixed;
   inset: 0;
   margin: 0;
@@ -216,23 +215,309 @@
   max-height: none;
   width: 100%;
   height: 100dvh;
-  background: var(--navy);
-  color: white;
+  background: #ffffff;
+  color: #1e1e1e;
   overscroll-behavior: contain;
-  overflow: auto;
-  scrollbar-width: thin;
+  overflow-y: auto;
+  z-index: 999;
+  font-family: var(--font-sans);
 }
-.school-menu[open] {
-  animation: menu-in 0.3s ease-out;
+.school-menu.ref-menu[open] {
+  animation: ref-menu-in 0.36s ease forwards;
 }
-@keyframes menu-in {
+@keyframes ref-menu-in {
   from {
     opacity: 0;
-    transform: translateY(-9px);
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 body:has(.school-menu[open]) {
   overflow: hidden;
+}
+.ref-menu-shell {
+  width: 100%;
+  min-height: 100%;
+  padding: 22px 24px 40px;
+}
+.ref-menu-topbar {
+  width: min(100%, 1230px);
+  margin: 0 auto 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ref-menu-home {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 31px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1e1e1e;
+  text-decoration: none;
+}
+.ref-menu-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #1e1e1e;
+  border: 0;
+  padding: 0;
+}
+.ref-menu-close-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 31px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+@media (max-width: 1023px) {
+  .ref-menu-close-label {
+    display: none;
+  }
+}
+.ref-menu-container {
+  width: min(100%, 1230px);
+  margin: 0 auto;
+}
+.ref-menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .ref-menu-grid {
+    grid-template-columns: 3fr 5fr 4fr;
+    gap: 36px;
+  }
+}
+.ref-menu-pillars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ref-menu-pillars li {
+  margin-bottom: 34px;
+}
+.ref-menu-pillars a {
+  display: inline-block;
+  text-decoration: none;
+  padding-bottom: 6px;
+}
+.ref-pillar-prefix {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #e5e5e5;
+}
+.ref-pillar-main {
+  display: block;
+  font-size: clamp(32px, 2.8vw, 40px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #d0021b;
+}
+@media (max-width: 768px) {
+  .ref-menu-pillars li {
+    margin-bottom: 18px;
+  }
+  .ref-pillar-prefix,
+  .ref-pillar-main {
+    display: inline-block;
+    font-size: 28px;
+    line-height: 1.15;
+    margin-right: 8px;
+  }
+}
+.ref-menu-pillars a::after,
+.ref-menu-group > ul a::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  background: #d0021b;
+  transition: width 0.3s ease;
+}
+.ref-menu-pillars a::after {
+  margin-top: 10px;
+}
+.ref-menu-group > ul a::after {
+  margin-top: 5px;
+}
+.ref-menu-pillars a:hover::after,
+.ref-menu-pillars li.current-menu-item a::after,
+.ref-menu-group > ul a:hover::after,
+.ref-menu-group > ul li.current-menu-item a::after {
+  width: 100%;
+}
+.ref-menu-directory {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 769px) {
+  .ref-menu-directory {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+.ref-menu-group {
+  margin-bottom: 36px;
+}
+.ref-menu-subhead {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #1e1e1e;
+  margin: 0 0 14px;
+}
+.ref-menu-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ref-menu-group > ul li {
+  margin-bottom: 10px;
+}
+.ref-menu-group > ul a {
+  display: inline-block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.2px;
+  text-transform: lowercase;
+  color: #d0021b;
+  text-decoration: none;
+}
+.ref-menu-accordion {
+  display: none;
+}
+@media (max-width: 768px) {
+  .ref-menu-group {
+    margin-bottom: 0;
+  }
+  .ref-menu-subhead,
+  .ref-menu-group > ul {
+    display: none;
+  }
+  .ref-menu-accordion {
+    display: block;
+    border-top: 2px solid #e7e7e7;
+    padding: 16px 0;
+  }
+  .ref-menu-subcol .ref-menu-group:last-child .ref-menu-accordion {
+    border-bottom: 2px solid #e7e7e7;
+  }
+  .ref-menu-accordion summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #1e1e1e;
+    list-style: none;
+    cursor: pointer;
+  }
+  .ref-menu-accordion ul {
+    padding-top: 12px;
+  }
+  .ref-menu-accordion li {
+    margin-bottom: 8px;
+  }
+  .ref-menu-accordion a {
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: lowercase;
+    color: #d0021b;
+    text-decoration: none;
+  }
+}
+.ref-menu-news {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .ref-menu-news {
+    display: block;
+  }
+}
+.ref-news-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+.ref-news-card {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 14px;
+  align-items: start;
+  text-decoration: none;
+}
+.ref-news-thumb {
+  position: relative;
+  width: 140px;
+  height: 92px;
+  overflow: hidden;
+  border-radius: 0;
+  background: #f1f5f9;
+}
+.ref-news-meta {
+  display: flex;
+  flex-direction: column;
+}
+.ref-news-date {
+  font-size: 12px;
+  font-weight: 400;
+  color: #898989;
+  margin-bottom: 6px;
+}
+.ref-news-title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+  letter-spacing: -0.1px;
+  color: #1e1e1e;
+}
+.ref-news-card:hover .ref-news-title {
+  color: #d0021b;
+}
+.ref-news-viewall {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #d0021b;
+  text-decoration: none;
+}
+.ref-menu-credits {
+  margin-top: 44px;
+  font-size: 10px;
+  line-height: 13px;
+  text-transform: lowercase;
+  color: #1e1e1e;
+}
+.ref-menu-credits a {
+  color: #1e1e1e;
+  text-decoration: none;
+}
+.ref-menu-credits a:hover {
+  color: #d0021b;
 }
 .menu-layout {
   display: grid;

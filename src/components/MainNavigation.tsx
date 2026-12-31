@@ -1,77 +1,120 @@
 "use client";
+
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import {
-  ChevronRight,
-  GraduationCap,
-  CalendarDays,
-  X,
-  ChevronDown,
-} from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { ChevronDown, X } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import { url } from "@/lib/identity";
+import { news } from "@/lib/content";
 import type { Section, Destination } from "@/lib/navigation";
-import { MobileNavigation } from "./MobileNavigation";
+import { Photo } from "./UI";
 
 type Props = {
   sections: Section[];
   direct: { home: Destination; contact: Destination };
 };
-export function MainNavigation({ sections, direct }: Props) {
+
+const PRIMARY_PILLARS = [
+  { prefix: "OUR", main: "SCHOOL", slug: "about-us" },
+  { prefix: "ACADEMIC", main: "LEARNING", slug: "curriculam" },
+  { prefix: "JOIN", main: "ADMISSIONS", slug: "admission-enquiry" },
+  { prefix: "STUDENT", main: "LIFE", slug: "activities" },
+  { prefix: "GET IN", main: "TOUCH", slug: "contact-us" },
+];
+
+const DIRECTORY_LEFT = [
+  {
+    heading: "ABOUT US",
+    links: [
+      { label: "about our school", slug: "about-us" },
+      { label: "principal's message", slug: "principals-message" },
+      { label: "founder's message", slug: "founders-message" },
+      { label: "core team", slug: "core-team" },
+      { label: "our teachers", slug: "our-teachers" },
+    ],
+  },
+  {
+    heading: "FACILITIES",
+    links: [
+      { label: "infrastructure", slug: "infrastructure" },
+      { label: "library", slug: "library" },
+      { label: "science lab", slug: "science-Lab" },
+      { label: "transportation", slug: "transportation" },
+    ],
+  },
+  {
+    heading: "ACHIEVEMENTS",
+    links: [
+      { label: "achievements", slug: "achievements" },
+      { label: "2024–25 results", slug: "2024-25-results" },
+      { label: "2023–24 results", slug: "2023-24-results" },
+      { label: "2022–23 results", slug: "2022-23-results" },
+    ],
+  },
+];
+
+const DIRECTORY_RIGHT = [
+  {
+    heading: "ACADEMICS & ADMISSIONS",
+    links: [
+      { label: "curriculum", slug: "curriculam" },
+      { label: "early years", slug: "early-years" },
+      { label: "primary school", slug: "primary" },
+      { label: "secondary school", slug: "secondary" },
+      { label: "atal tinkering lab", slug: "atal" },
+      { label: "admission procedure", slug: "admission-procedure" },
+      { label: "school policies", slug: "school-policies" },
+    ],
+  },
+  {
+    heading: "STUDENT LIFE & GALLERY",
+    links: [
+      { label: "sports", slug: "sports" },
+      { label: "ncc", slug: "ncc" },
+      { label: "scouts & guides", slug: "scouts-guides" },
+      { label: "photo gallery", slug: "photo-gallery" },
+      { label: "video gallery", slug: "video-gallery" },
+      { label: "school magazine", slug: "magazine" },
+    ],
+  },
+];
+
+export function MainNavigation({}: Props) {
   const path = usePathname();
   const modal = useRef<HTMLDialogElement>(null);
-  const sub = useRef<HTMLDivElement>(null);
   const [opened, setOpened] = useState(false);
-  const [selected, setSelected] = useState("");
   const reduce = useReducedMotion();
-  const active = (d: Destination) => url(d.slug) === path;
-  const current = sections.find(
-    (g) =>
-      g.links.some(active) || g.collections.some((c) => c.links.some(active)),
-  );
-  const group = sections.find((g) => g.label === selected);
-  const destination = (link: Destination) => (
-    <a
-      key={link.slug}
-      href={url(link.slug)}
-      aria-current={active(link) ? "page" : undefined}
-    >
-      {link.title}
-    </a>
-  );
+  const isCurrent = (slug: string) => url(slug) === path;
+  const latestNews = news.slice(0, 2);
+
   function show() {
     window.dispatchEvent(new CustomEvent("sea:stop-narration"));
-    setSelected(current?.label ?? "");
     setOpened(true);
     modal.current?.showModal();
     modal.current?.scrollTo({ top: 0, behavior: "instant" });
   }
+
   function close() {
     const node = modal.current;
     if (!node) return;
     if (!reduce && node.open) {
       const animation = node.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 180,
+        duration: 200,
         easing: "ease-out",
       });
       animation.onfinish = () => node.close();
-    } else node.close();
-  }
-  useEffect(() => {
-    if (!selected || !opened) return;
-    const content = sub.current;
-    if (content && matchMedia("(max-width:1023px)").matches) {
-      const timer = setTimeout(
-        () =>
-          content.scrollIntoView({
-            block: "nearest",
-            behavior: reduce ? "instant" : "smooth",
-          }),
-        80,
-      );
-      return () => clearTimeout(timer);
+    } else {
+      node.close();
     }
-  }, [selected, opened, reduce]);
+  }
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && opened) close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [opened]);
 
   return (
     <>
@@ -96,8 +139,9 @@ export function MainNavigation({ sections, direct }: Props) {
           </svg>
         </i>
       </button>
+
       <dialog
-        className="school-menu"
+        className="school-menu ref-menu"
         id="school-menu"
         ref={modal}
         aria-label="School navigation"
@@ -108,73 +152,148 @@ export function MainNavigation({ sections, direct }: Props) {
         onClose={() => setOpened(false)}
       >
         {opened && (
-          <MobileNavigation>
-            <div className="menu-tools flex items-center">
-              <a href={url("admission-enquiry")}>
-                <GraduationCap />
-                Admission Enquiry
-              </a>
-              <a href={url("events")}>
-                <CalendarDays />
-                School Events
+          <div className="ref-menu-shell">
+            <div className="ref-menu-topbar">
+              <a href="/" className="ref-menu-home" onClick={close}>
+                HOME
               </a>
               <button
                 type="button"
+                className="ref-menu-close"
                 aria-label="Close menu"
                 onClick={close}
                 autoFocus
               >
-                <X />
+                <span className="ref-menu-close-label">MENU</span>
+                <X className="w-5 h-5" />
               </button>
             </div>
-            <nav className="menu-pages" aria-label="Main navigation">
-              <div className="menu-level">
-                {destination(direct.home)}
-                {sections.map((section) => (
-                  <button
-                    type="button"
-                    key={section.label}
-                    className={current === section ? "active-section" : ""}
-                    aria-controls="section-choices"
-                    aria-expanded={section === group}
-                    onClick={(e) => {
-                      setSelected(section === group ? "" : section.label);
-                      if (e.detail === 0 && section !== group)
-                        requestAnimationFrame(() =>
-                          sub.current?.querySelector("a")?.focus(),
-                        );
-                    }}
-                  >
-                    <ChevronRight aria-hidden="true" />
-                    {section.label}
-                  </button>
-                ))}
-                {destination(direct.contact)}
-              </div>
-              <div id="section-choices" ref={sub} hidden={!group}>
-                {group && (
-                  <motion.div
-                    className="menu-choices"
-                    key={group.label}
-                    initial={reduce ? false : { opacity: 0, x: 12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.23, ease: "easeOut" }}
-                  >
-                    {group.links.map(destination)}
-                    {group.collections.map((c) => (
-                      <details key={c.label} open={c.links.some(active)}>
-                        <summary>
-                          {c.label}
-                          <ChevronDown />
-                        </summary>
-                        {c.links.map(destination)}
-                      </details>
+
+            <nav className="ref-menu-container" aria-label="Main navigation">
+              <div className="ref-menu-grid">
+                {/* Column 1: 5 Primary Pillars */}
+                <ul className="ref-menu-pillars">
+                  {PRIMARY_PILLARS.map((item) => (
+                    <li
+                      key={item.slug}
+                      className={
+                        isCurrent(item.slug) ? "current-menu-item" : ""
+                      }
+                    >
+                      <a href={url(item.slug)}>
+                        <span className="ref-pillar-prefix">{item.prefix}</span>
+                        <span className="ref-pillar-main">{item.main}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Columns 2 & 3: Secondary Link Directory */}
+                <div className="ref-menu-directory">
+                  <div className="ref-menu-subcol">
+                    {DIRECTORY_LEFT.map((grp) => (
+                      <div key={grp.heading} className="ref-menu-group">
+                        <h3 className="ref-menu-subhead">{grp.heading}</h3>
+                        <ul>
+                          {grp.links.map((l) => (
+                            <li
+                              key={l.slug}
+                              className={
+                                isCurrent(l.slug) ? "current-menu-item" : ""
+                              }
+                            >
+                              <a href={url(l.slug)}>{l.label}</a>
+                            </li>
+                          ))}
+                        </ul>
+                        <details className="ref-menu-accordion">
+                          <summary>
+                            <span>{grp.heading}</span>
+                            <ChevronDown className="w-4 h-4" />
+                          </summary>
+                          <ul>
+                            {grp.links.map((l) => (
+                              <li key={l.slug}>
+                                <a href={url(l.slug)}>{l.label}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      </div>
                     ))}
-                  </motion.div>
-                )}
+                  </div>
+
+                  <div className="ref-menu-subcol">
+                    {DIRECTORY_RIGHT.map((grp) => (
+                      <div key={grp.heading} className="ref-menu-group">
+                        <h3 className="ref-menu-subhead">{grp.heading}</h3>
+                        <ul>
+                          {grp.links.map((l) => (
+                            <li
+                              key={l.slug}
+                              className={
+                                isCurrent(l.slug) ? "current-menu-item" : ""
+                              }
+                            >
+                              <a href={url(l.slug)}>{l.label}</a>
+                            </li>
+                          ))}
+                        </ul>
+                        <details className="ref-menu-accordion">
+                          <summary>
+                            <span>{grp.heading}</span>
+                            <ChevronDown className="w-4 h-4" />
+                          </summary>
+                          <ul>
+                            {grp.links.map((l) => (
+                              <li key={l.slug}>
+                                <a href={url(l.slug)}>{l.label}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Column 4: Latest News Feed (Desktop) */}
+                <div className="ref-menu-news">
+                  <h3 className="ref-menu-subhead">LATEST NEWS</h3>
+                  <div className="ref-news-stack">
+                    {latestNews.map((n) => (
+                      <a
+                        href={url(n.slug)}
+                        key={n.slug}
+                        className="ref-news-card"
+                      >
+                        <div className="ref-news-thumb">
+                          <Photo id={n.img} alt={n.title} sizes="160px" />
+                        </div>
+                        <div className="ref-news-meta">
+                          <span className="ref-news-date">{n.date}</span>
+                          <span className="ref-news-title">{n.title}</span>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                  <a href={url("latest-news")} className="ref-news-viewall">
+                    VIEW ALL
+                  </a>
+                </div>
+              </div>
+
+              <div className="ref-menu-credits">
+                <span>
+                  © sea primary and higher secondary school · k.r. puram,
+                  bengaluru ·{" "}
+                </span>
+                <a href="/privacy.html">privacy policy</a>
+                <span> · </span>
+                <a href="/terms-conditions.html">terms &amp; conditions</a>
               </div>
             </nav>
-          </MobileNavigation>
+          </div>
         )}
       </dialog>
     </>
