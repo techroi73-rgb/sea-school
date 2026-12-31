@@ -200,6 +200,8 @@ export function InnerSplit({
     { value: "65+ Educators", label: "Dedicated Faculty" },
   ];
 
+  const placeBulletsOnRight = paragraphs.length >= 4 && bullets && bullets.length > 0;
+
   return (
     <div>
       <InnerSectionHead eyebrow={eyebrow} title={title} accent={accent} />
@@ -213,7 +215,7 @@ export function InnerSplit({
                 </div>
               ))}
             </div>
-            {bullets && bullets.length > 0 && (
+            {!placeBulletsOnRight && bullets && bullets.length > 0 && (
               <ul className="ip-checklist">
                 {bullets.map((b) => (
                   <li key={b}>
@@ -246,6 +248,16 @@ export function InnerSplit({
               />
               {badge && <span className="ip-split-badge">{badge}</span>}
             </div>
+            {placeBulletsOnRight && bullets && (
+              <ul className="ip-checklist" style={{ marginTop: 0 }}>
+                {bullets.map((b) => (
+                  <li key={b}>
+                    <CheckCircle2 />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="ip-mini-facts">
               {defaultFacts.map((f) => (
                 <div key={f.label} className="ip-mini-fact">
