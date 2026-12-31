@@ -388,32 +388,88 @@ export function LeadershipProfilePage({
 
           <InnerReveal delay={0.06} className="h-full">
             <div className="ip-split-col">
-              <div className="ip-prose-stack">
-                {paragraphs.map((p, idx) => (
-                  <div key={idx} className="ip-prose-card">
-                    <p>{p}</p>
+              {slug === "founders-message" ? (
+                <>
+                  <ul className="ip-checklist" style={{ marginTop: 0 }}>
+                    {[
+                      ["K", "Keen in Determination"],
+                      ["R", "Resourceful"],
+                      ["I", "Intelligent"],
+                      ["S", "Sports Man"],
+                      ["H", "Highly Honored"],
+                      ["N", "Notable and Novel"],
+                      ["A", "Admirable"],
+                      ["P", "Powerful"],
+                      ["P", "Philanthropist"],
+                      ["A", "Aesthetic"],
+                    ].map(([letter, word], idx) => (
+                      <li key={letter + idx}>
+                        <span
+                          style={{
+                            width: 24,
+                            height: 24,
+                            borderRadius: 6,
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontSize: 12,
+                            fontWeight: 800,
+                            background:
+                              idx % 2 === 0 ? "var(--ip-blue)" : "var(--ip-red)",
+                            color: "#ffffff",
+                            flexShrink: 0,
+                          }}
+                        >
+                          {letter}
+                        </span>
+                        <span>{word}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="ip-prose-stack">
+                    {paragraphs.map((p, idx) => (
+                      <div key={idx} className="ip-prose-card">
+                        <p>{p}</p>
+                      </div>
+                    ))}
+                    <div className="ip-prose-card">
+                      <p>
+                        It is the founder Chairman Shri A Krishnappa, Keen in
+                        determination of establishing an educational institution
+                        and his Resourcefulness and Intelligent gave rise to the
+                        SEA Group of Institution in the year 2001. He being a
+                        Sportsman himself gave much importance to Sports by
+                        providing the best infrastructure to Sports like
+                        developing badminton courts, basketball court, Indoor
+                        Stadium, multipurpose auditorium etc. He is a highly
+                        honored person in the society and Notable Nobel
+                        personality in politics who was continuously elected as
+                        a Minister and served in the Government of Karnataka for
+                        more than twenty years enjoying different portfolios. He
+                        is a very admirable person with Powerful commands. His
+                        simple way is that he will make everyone obey his
+                        order. SEA Primary and Higher Secondary School is a
+                        testimony to prove that he was a philanthropist, where
+                        the fees less facility and quality of education are in
+                        par with International Schools. The Gardens and the
+                        Greens in the campus will prove that he was a
+                        Aesthetic. A single man with multi qualities established
+                        this institution through which thousands of students are
+                        receiving quality education. Thanks and honor to this
+                        great personality our beloved Chairman Shri A
+                        KRISHNAPPA.
+                      </p>
+                    </div>
                   </div>
-                ))}
-              </div>
-              {paragraphs.length < 6 && (
-                <ul className="ip-checklist">
-                  <li>
-                    <BookOpen />
-                    <span>Strong NCERT &amp; Karnataka State Board foundation</span>
-                  </li>
-                  <li>
-                    <Users />
-                    <span>Close parent-teacher-student partnership</span>
-                  </li>
-                  <li>
-                    <Lightbulb />
-                    <span>Innovation through Atal Tinkering Lab &amp; science</span>
-                  </li>
-                  <li>
-                    <HeartHandshake />
-                    <span>Holistic growth in sports, arts, and service</span>
-                  </li>
-                </ul>
+                </>
+              ) : (
+                <div className="ip-prose-stack">
+                  {paragraphs.map((p, idx) => (
+                    <div key={idx} className="ip-prose-card">
+                      <p>{p}</p>
+                    </div>
+                  ))}
+                </div>
               )}
               <div className="pt-2 flex flex-wrap gap-3">
                 <a href={url("about-us")} className="ip-btn ip-btn-blue">
