@@ -999,8 +999,8 @@ export function AdventureInteractiveCTA() {
           <Image
             src="/astronaut.png"
             alt="SEA School flying mascot"
-            width={240}
-            height={212}
+            width={290}
+            height={256}
           />
         </div>
       </div>

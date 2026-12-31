@@ -2025,11 +2025,11 @@
   transform: scale(1.05);
 }
 
-/* Red Adventure CTA Banner */
+/* Adventure CTA Banner (Logo Royal Blue & Crimson Red) */
 .home-adventure-cta {
-  background: var(--home-coral);
+  background: linear-gradient(120deg, #0b58a8 0%, #0d4485 52%, #e31e24 100%);
   color: #ffffff;
-  padding-block: clamp(44px, 5vw, 68px);
+  padding-block: clamp(52px, 5.8vw, 80px);
   overflow: hidden;
 }
 .adventure-grid {
@@ -2040,16 +2040,16 @@
 }
 @media (min-width: 900px) {
   .adventure-grid {
-    grid-template-columns: 1.35fr 0.85fr 0.7fr;
+    grid-template-columns: 1.35fr 0.85fr 0.8fr;
   }
 }
 .adventure-grid h2 {
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: clamp(32px, 3.4vw, 48px);
-  line-height: 1.06;
+  font-size: clamp(38px, 4.4vw, 62px);
+  line-height: 1.04;
   color: #ffffff;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .adventure-grid h2 em {
   font-family: var(--font-serif);
@@ -2057,8 +2057,8 @@
   color: #ffe270;
 }
 .adventure-grid p {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 15px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(16px, 1.3vw, 19px);
   margin: 0;
 }
 .adventure-actions {
@@ -2102,9 +2102,9 @@
   pointer-events: none;
 }
 .adventure-mascot img {
-  width: 175px;
+  width: clamp(230px, 22vw, 290px);
   height: auto;
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.32));
 }
 
 /* Home Footer */
