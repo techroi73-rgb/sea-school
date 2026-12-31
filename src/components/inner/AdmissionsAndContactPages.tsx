@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { pages } from "@/lib/content";
 import { address, email, url } from "@/lib/identity";
-import { Application, Office, Privacy, Rules, Table, Terms } from "@/components/Admissions";
+import { Application, Office, Table } from "@/components/Admissions";
 import { Contacts } from "@/components/Shell";
 import { Enquiry } from "@/components/Enquiry";
 import {
@@ -410,13 +410,161 @@ export function PoliciesPage({
         />
       </InnerSection>
 
-      <InnerSection tone="white">
-        <div className="ip-card" style={{ padding: "clamp(22px, 3vw, 36px)" }}>
-          {slug === "school-policies" && <Rules />}
-          {slug === "terms-conditions" && <Terms />}
-          {slug === "privacy" && <Privacy />}
-        </div>
-      </InnerSection>
+      {slug === "school-policies" && (
+        <>
+          <InnerSection tone="white">
+            <InnerSectionHead
+              eyebrow="Entry criteria"
+              title="Minimum age"
+              accent="for admission"
+              subtitle="Age is calculated as of 31 May of the admission year."
+            />
+            <div className="ip-split">
+              <div className="ip-split-col">
+                <Table
+                  head={["Class", "Minimum age"]}
+                  rows={[
+                    ["Nursery", "3 years"],
+                    ["LKG", "4 years"],
+                    ["UKG", "5 years"],
+                    ["Class 1", "6 years"],
+                  ]}
+                />
+              </div>
+              <div className="ip-split-col">
+                <div className="ip-prose-stack">
+                  <div className="ip-prose-card">
+                    <p>
+                      <strong>Attendance &amp; Promotion:</strong> Students need
+                      75% attendance to take exams. Promotion is based on
+                      continuous and comprehensive evaluation.
+                    </p>
+                  </div>
+                  <div className="ip-prose-card">
+                    <p>
+                      <strong>Fee Schedule:</strong> First-half fees are due by
+                      the first week of April and second-half fees by 10
+                      September. Return bus fares depend on distance and are
+                      collected in June and November.
+                    </p>
+                  </div>
+                </div>
+                <ul className="ip-checklist">
+                  <li>
+                    <CheckCircle2 />
+                    <span>75% minimum attendance</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 />
+                    <span>Continuous assessment</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </InnerSection>
+        </>
+      )}
+
+      {slug === "terms-conditions" && (
+        <>
+          <InnerSection tone="white">
+            <InnerSectionHead
+              eyebrow="Dress code & routine"
+              title="Uniform schedule &"
+              accent="daily responsibilities"
+            />
+            <div className="ip-split">
+              <div className="ip-split-col">
+                <Table
+                  head={["Day", "Uniform"]}
+                  rows={[
+                    ["Monday, Thursday & Friday", "Regular blue"],
+                    ["Tuesday & Wednesday", "Tracksuit"],
+                    ["Saturday", "White"],
+                  ]}
+                />
+                <div className="ip-prose-stack">
+                  <div className="ip-prose-card">
+                    <p>
+                      Activity groups, NCC, Scouts and Guides wear their
+                      respective uniforms on Tuesdays only.
+                    </p>
+                  </div>
+                  <div className="ip-prose-card">
+                    <p>
+                      Girls wear two plaits with black ribbons, switching to
+                      white ribbons for tracksuits and white uniforms. Boys
+                      must have short, regular haircuts and may not wear
+                      earrings. Keep nails trimmed; watches, bangles, gold
+                      ornaments, expensive jewellery and fancy costumes are not
+                      allowed.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="ip-split-col">
+                <div className="ip-prose-stack">
+                  <div className="ip-prose-card">
+                    <p>
+                      <strong>Daily Responsibilities:</strong> Bring the school
+                      diary signed by a parent each day, keep classrooms and
+                      grounds clean, and handle school equipment carefully.
+                    </p>
+                  </div>
+                  <div className="ip-prose-card">
+                    <p>
+                      Mobile phones and riding motor vehicles are prohibited for
+                      students. Stay home during contagious illness.
+                    </p>
+                  </div>
+                  <div className="ip-prose-card">
+                    <p>
+                      Late arrival and early departure are not permitted; only
+                      parents may collect children in an emergency during school
+                      hours. Make payments only when notified by school diary or
+                      circular.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </InnerSection>
+        </>
+      )}
+
+      {slug === "privacy" && (
+        <InnerSection tone="white">
+          <InnerSectionHead
+            eyebrow="Data & forms"
+            title="Privacy &"
+            accent="information handling"
+          />
+          <InnerFeatureGrid
+            cols={3}
+            items={[
+              {
+                icon: FileText,
+                title: "Contact & admission forms",
+                text: "When you submit a form, the website forwards your contact details and message to the school's enquiry service without keeping a separate public database of submissions.",
+                tone: "blue",
+              },
+              {
+                icon: ShieldCheck,
+                title: "External services",
+                text: "Embedded maps and videos connect to Google Maps and YouTube. WhatsApp links open that service under their respective privacy policies.",
+                tone: "red",
+              },
+              {
+                icon: Mail,
+                title: "Questions about your info",
+                text: `For any questions about parent or student records, contact the school office directly at ${email}.`,
+                href: `mailto:${email}`,
+                tone: "gold",
+              },
+            ]}
+          />
+        </InnerSection>
+      )}
     </>
   );
 }

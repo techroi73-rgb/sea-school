@@ -121,6 +121,107 @@ export function CurriculumPage() {
 
       <InnerSection tone="white">
         <InnerSectionHead
+          eyebrow="Pedagogy & methods"
+          title="How students learn"
+          accent="at S.E.A. School"
+          subtitle="A structured, student-centred approach from foundational literacy to Class 10 board readiness."
+        />
+        <InnerTimeline
+          steps={[
+            {
+              tag: "01 · Concept",
+              title: "Concept Clarity",
+              text: "Lessons begin with clear explanations, visual aids, and real-world examples so every learner grasps the why.",
+            },
+            {
+              tag: "02 · Practice",
+              title: "Hands-On Inquiry",
+              text: "Science experiments, Atal Tinkering Lab models, and classroom activities turn theory into practical understanding.",
+            },
+            {
+              tag: "03 · Feedback",
+              title: "Continuous Assessment",
+              text: "Regular classwork checks, unit reviews, and supportive teacher feedback keep progress steady all year.",
+            },
+            {
+              tag: "04 · Growth",
+              title: "Holistic Balance",
+              text: "Sports, reading hours, arts, NCC, and Scouts & Guides nurture confidence, discipline, and teamwork.",
+            },
+          ]}
+        />
+      </InnerSection>
+
+      <InnerSection tone="cream">
+        <InnerSplit
+          reverse
+          photoId={328}
+          photoAlt="Students reading in the school library"
+          badge="Continuous Mentoring"
+          eyebrow="Assessment & support"
+          title="Supporting every"
+          accent="learner's pace."
+          paragraphs={[
+            "Assessment at S.E.A. School goes beyond term-end marks. Teachers observe classroom participation, notebooks, project models, and oral comprehension to identify strengths early.",
+            "Through regular parent-teacher interactions, families receive clear updates on academic progress, attendance, and areas where extra encouragement helps.",
+            "Reading periods in the library, practical demonstrations in the Science Lab, and guided STEM workshops reinforce classroom learning every week.",
+          ]}
+          bullets={[
+            "Regular parent-teacher progress reviews",
+            "Guided remedial & doubt-clearing support",
+            "Library reading & project research hours",
+            "Balanced co-curricular & sports timetable",
+          ]}
+          facts={[
+            { value: "75% Min.", label: "Exam Attendance Standard" },
+            { value: "NCERT", label: "Core Textbook Framework" },
+            { value: "ATL + Labs", label: "Weekly Practical Sessions" },
+            { value: "3 Stages", label: "Early Years to Class 10" },
+          ]}
+          action={{
+            label: "View school policies",
+            href: url("school-policies"),
+            style: "outline",
+          }}
+        />
+      </InnerSection>
+
+      <InnerSection tone="sky">
+        <InnerSectionHead
+          eyebrow="Academic enrichment"
+          title="Beyond textbooks:"
+          accent="labs, reading & mentoring"
+        />
+        <InnerFeatureGrid
+          cols={3}
+          items={[
+            {
+              icon: Library,
+              title: "Library & Reading Culture",
+              text: "Curated storybooks, reference volumes, and quiet study periods build strong language and comprehension skills.",
+              href: url("library"),
+              tone: "blue",
+            },
+            {
+              icon: FlaskConical,
+              title: "Practical Science & ATL",
+              text: "Hands-on experiments and Atal Tinkering Lab robotics help students test ideas and build working models.",
+              href: url("atal"),
+              tone: "red",
+            },
+            {
+              icon: GraduationCap,
+              title: "SSLC Board Preparation",
+              text: "Structured revision, model papers, and individual teacher mentoring prepare Class 10 students with confidence.",
+              href: url("achievements"),
+              tone: "gold",
+            },
+          ]}
+        />
+      </InnerSection>
+
+      <InnerSection tone="white">
+        <InnerSectionHead
           eyebrow="Academic progression"
           title="Stages of"
           accent="schooling"
@@ -259,6 +360,66 @@ export function StagePage({
             { icon: Lightbulb, ...info.pillars[1], tone: "red" },
             { icon: Users, ...info.pillars[2], tone: "gold" },
           ]}
+        />
+      </InnerSection>
+
+      <InnerSection tone="white">
+        <InnerSectionHead
+          eyebrow="Learning rhythm"
+          title="Inside the"
+          accent={`${stage.title} classroom`}
+        />
+        <InnerTimeline
+          steps={[
+            {
+              tag: "01 · Morning",
+              title: "Core Languages & Maths",
+              text: "Focused interactive sessions building reading fluency, writing clarity, and numerical reasoning.",
+            },
+            {
+              tag: "02 · Inquiry",
+              title: "Science & Discovery",
+              text: "Activity-led exploration, models, and guided observation matched to the age group.",
+            },
+            {
+              tag: "03 · Expression",
+              title: "Library, Arts & Play",
+              text: "Storytelling, library reading, creative arts, and outdoor sports for balanced daily energy.",
+            },
+            {
+              tag: "04 · Review",
+              title: "Continuous Mentoring",
+              text: "Caring teacher check-ins and regular parent updates to celebrate growth and support every child.",
+            },
+          ]}
+        />
+      </InnerSection>
+
+      <InnerSection tone="cream">
+        <InnerSplit
+          reverse
+          photoId={172}
+          photoAlt={`${stage.title} classroom mentoring`}
+          badge="Personalised Attention"
+          eyebrow="Support & assessment"
+          title="Growing with"
+          accent="confidence every term."
+          paragraphs={[
+            `In ${stage.title}, teachers pace lessons thoughtfully so every student builds genuine understanding rather than rote memorisation.`,
+            "Regular class activities, notebook feedback, and parent-teacher meetings keep families closely involved in their child's progress.",
+            "Access to our K.R. Puram library, laboratories, Atal Tinkering Lab, and sports grounds enriches every week of the academic calendar.",
+          ]}
+          bullets={[
+            "Continuous & comprehensive evaluation",
+            "Regular parent-teacher communication",
+            "Hands-on activities & reading hours",
+            "Safe, encouraging classroom culture",
+          ]}
+          action={{
+            label: "Explore full curriculum",
+            href: url("curriculam"),
+            style: "blue",
+          }}
         />
       </InnerSection>
 
