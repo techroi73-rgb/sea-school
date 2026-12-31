@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef } from "react";
-import { ArrowLeft, ArrowRight, X, Expand, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, X, Expand } from "lucide-react";
 import { motion } from "motion/react";
 import { Photo } from "./UI";
 import { media } from "@/lib/identity";
@@ -15,7 +15,6 @@ export function Gallery({
   posters?: boolean;
 }) {
   const [category, select] = useState("All"),
-    [count, setCount] = useState(24),
     [active, setActive] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const categories = ["All", ...new Set(items.map((s) => s.category))];
@@ -36,7 +35,6 @@ export function Gallery({
               aria-pressed={category === c}
               onClick={() => {
                 select(c);
-                setCount(24);
               }}
             >
               {c}
@@ -47,7 +45,7 @@ export function Gallery({
       <div
         className={`photos ${editorial && category === "All" ? "editorial" : ""} ${posters ? "posters" : ""} ${visible.length < 4 ? "few" : ""}`}
       >
-        {visible.slice(0, count).map(({ id, alt }, i) => (
+        {visible.map(({ id, alt }, i) => (
           <motion.button
             key={category + id}
             initial={false}
@@ -70,14 +68,6 @@ export function Gallery({
           </motion.button>
         ))}
       </div>
-      {visible.length > count && (
-        <button
-          className="action light mx-auto mt-6"
-          onClick={() => setCount((n) => n + 24)}
-        >
-          More photos <Plus />
-        </button>
-      )}
       <dialog
         className="viewer"
         ref={dialog}
