@@ -193,22 +193,33 @@ export function HomePrincipal() {
       <div className="home-wrap home-principal-grid">
         <div className="principal-arch-wrap">
           <div className="principal-bg-rings" aria-hidden="true">
-            <svg viewBox="0 0 520 520" fill="none" aria-hidden="true">
-              <circle
+            <svg viewBox="0 0 700 580" fill="none" aria-hidden="true">
+              <ellipse
                 className="principal-spin-ring"
-                cx="245"
-                cy="250"
-                r="232"
+                cx="330"
+                cy="290"
+                rx="300"
+                ry="230"
+                transform="rotate(-14 330 290)"
+                stroke="rgba(255, 255, 255, 0.34)"
+                strokeWidth="1.4"
+              />
+              <ellipse
+                className="principal-spin-ring-rev"
+                cx="370"
+                cy="275"
+                rx="285"
+                ry="245"
+                transform="rotate(18 370 275)"
                 stroke="rgba(255, 255, 255, 0.26)"
-                strokeWidth="1.2"
+                strokeWidth="1.3"
               />
               <circle
-                className="principal-spin-ring-rev"
-                cx="275"
-                cy="272"
-                r="212"
-                stroke="rgba(255, 255, 255, 0.16)"
-                strokeWidth="1"
+                cx="340"
+                cy="300"
+                r="258"
+                stroke="rgba(255, 255, 255, 0.22)"
+                strokeWidth="1.2"
               />
             </svg>
           </div>
