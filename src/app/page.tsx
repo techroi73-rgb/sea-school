@@ -11,14 +11,18 @@ import {
   HomeNewsSocialGrid,
   HomeAdventureCTA,
 } from "@/components/HomeRedesign";
+import { HomeMotionScope } from "@/components/motion/HomeMotionScope";
+import { ScoutGuide } from "@/components/scout/ScoutGuide";
 import { seo } from "@/lib/content";
 
 export const metadata = seo("index");
 
 export default function Home() {
   return (
-    <div className="home-page">
-      <Hero />
+    <HomeMotionScope>
+      <div data-scout-section="hero">
+        <Hero />
+      </div>
       <HomeStatsStrip />
       <HomeSeaLetters />
       <HomeSeaNow />
@@ -29,6 +33,7 @@ export default function Home() {
       <HomeMemoriesGallery />
       <HomeNewsSocialGrid />
       <HomeAdventureCTA />
-    </div>
+      <ScoutGuide />
+    </HomeMotionScope>
   );
 }

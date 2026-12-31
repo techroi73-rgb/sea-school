@@ -18,10 +18,16 @@ export function HomeHero() {
 
 export function HomeStatsStrip() {
   return (
-    <section aria-label="Key highlights" className="home-stats-strip">
+    <section
+      aria-label="Key highlights"
+      className="home-stats-strip"
+      data-scout-section="stats"
+    >
       <div className="home-wrap home-stats-grid">
         <div className="home-stat-item">
-          <span className="home-stat-num">25</span>
+          <span className="home-stat-num" data-count-target="25">
+            25
+          </span>
           <div className="home-stat-label">
             <strong>Years of excellence</strong>
             <span>Serving families since 2001</span>
@@ -73,7 +79,7 @@ export function HomeSeaLetters() {
   ];
 
   return (
-    <section className="home-sea-dark">
+    <section className="home-sea-dark" data-scout-section="sea-pillars">
       <div className="home-wrap">
         <div className="home-sec-head">
           <div>
@@ -201,7 +207,7 @@ export function HomeLittleSteps() {
   ];
 
   return (
-    <section className="home-stages-sec">
+    <section className="home-stages-sec" data-scout-section="learning-journey">
       <div className="home-wrap">
         <div className="home-sec-head">
           <div>
@@ -282,7 +288,7 @@ export function HomeLittleSteps() {
 export function HomePrincipal() {
   const principal = school.profiles["principals-message"];
   return (
-    <section className="home-principal-sec">
+    <section className="home-principal-sec" data-scout-section="principal">
       <div className="principal-bg-rings" aria-hidden="true">
         <svg viewBox="0 0 420 420" fill="none" aria-hidden="true">
           <circle
@@ -359,7 +365,7 @@ export function HomeVisionAndTeachers() {
 
   return (
     <>
-      <section className="home-people-sec">
+      <section className="home-people-sec" data-scout-section="leadership">
         <div className="home-wrap">
           <div className="home-sec-head">
             <div>
@@ -429,7 +435,7 @@ export function HomeCampusDiscovery() {
   ];
 
   return (
-    <section className="home-campus-sec">
+    <section className="home-campus-sec" data-scout-section="campus">
       <div className="home-wrap">
         <div className="home-sec-head">
           <div>
@@ -501,7 +507,7 @@ export function HomeMemoriesGallery() {
   ];
 
   return (
-    <section className="home-gallery-sec">
+    <section className="home-gallery-sec" data-scout-section="gallery">
       <div className="home-wrap">
         <div className="home-sec-head">
           <div>
@@ -556,7 +562,7 @@ export function HomeNewsSocialGrid() {
 
 export function HomeAdventureCTA() {
   return (
-    <section className="home-adventure-cta">
+    <section className="home-adventure-cta" data-scout-section="admissions">
       <div className="home-wrap adventure-grid">
         <div>
           <span className="home-eyebrow" style={{ color: "#ffe270" }}>

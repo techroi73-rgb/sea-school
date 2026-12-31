@@ -428,7 +428,7 @@ export function SeaNowBento({
         : eventItems;
 
   return (
-    <section id="sea-now" className="home-now-sec">
+    <section id="sea-now" className="home-now-sec" data-scout-section="sea-now">
       <div className="home-wrap">
         <div className="home-sec-head">
           <div>
@@ -561,7 +561,7 @@ export function TeachersCarouselSection({
   );
 
   return (
-    <section className="home-people-sec tinted">
+    <section className="home-people-sec tinted" data-scout-section="teachers">
       <div className="home-wrap">
         <div className="home-sec-head">
           <div>
@@ -631,6 +631,7 @@ export function GalleryVideoTrigger() {
         type="button"
         className="gallery-video-card"
         onClick={() => {
+          window.dispatchEvent(new CustomEvent("sea:stop-narration"));
           setPlaying(true);
           dialog.current?.showModal();
         }}
@@ -743,7 +744,7 @@ export function VisualTourSection() {
 
 export function NewsSocialGridSection({ items }: { items: UpdateItem[] }) {
   return (
-    <section id="events" className="home-social-sec">
+    <section id="events" className="home-social-sec" data-scout-section="events">
       <div className="home-wrap">
         <div className="now-social-header">
           <span className="now-social-kicker">Campus</span>

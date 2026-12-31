@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hero",
+    "label": "Welcome",
+    "text": "Welcome to S E A Primary and Higher Secondary School. I'm SEA Scout, your campus guide. Let's explore a world of curiosity, learning and discovery together."
+  },
+  {
+    "id": "stats",
+    "label": "Milestones",
+    "text": "Celebrating 25 years of excellence in K.R. Puram, Bengaluru, with admissions open for 2027–28 from Nursery to Class 10."
+  },
+  {
+    "id": "sea-pillars",
+    "label": "Three Letters",
+    "text": "Three letters describe our approach: Super sports, Excellent education, and Amazing activities. Explore how these come together in school life."
+  },
+  {
+    "id": "sea-now",
+    "label": "SEA Now",
+    "text": "Stay connected with life at SEA. Discover the latest school news, notices and admission updates for parents and students."
+  },
+  {
+    "id": "learning-journey",
+    "label": "Learning Journey",
+    "text": "Big dreams begin with little steps. Explore the journey from play and discovery to creative thinking and confident leadership."
+  },
+  {
+    "id": "principal",
+    "label": "Principal's Message",
+    "text": "Meet our principal, Mrs. Asha A, and discover the educational vision and parent-teacher partnership that guides the school."
+  },
+  {
+    "id": "leadership",
+    "label": "Leadership",
+    "text": "Meet the leadership team behind SEA School, guided by founder Shri A. Krishnappa's commitment to accessible education."
+  },
+  {
+    "id": "teachers",
+    "label": "Teachers",
+    "text": "Get to know the dedicated teachers who guide and support every student throughout their learning journey."
+  },
+  {
+    "id": "campus",
+    "label": "Campus Explorer",
+    "text": "Let's take a closer look at our campus, including the Atal Tinkering Lab, the library and our sports grounds."
+  },
+  {
+    "id": "gallery",
+    "label": "Gallery & Film",
+    "text": "Experience life at SEA through our school film and photo gallery, showcasing celebrations, sports and memorable moments."
+  },
+  {
+    "id": "events",
+    "label": "School Events",
+    "text": "Browse upcoming and recent campus events, workshops and student celebrations across the school year."
+  },
+  {
+    "id": "admissions",
+    "label": "Admissions",
+    "text": "Ready for the next adventure? Apply online, book a campus visit or chat with our admissions team on WhatsApp."
+  }
+]

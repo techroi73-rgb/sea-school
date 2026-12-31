@@ -40,6 +40,7 @@ export function MainNavigation({ sections, direct }: Props) {
     </a>
   );
   function show() {
+    window.dispatchEvent(new CustomEvent("sea:stop-narration"));
     setSelected(current?.label ?? "");
     setOpened(true);
     modal.current?.showModal();
