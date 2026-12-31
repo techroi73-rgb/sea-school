@@ -63,8 +63,10 @@ export function AboutUsPage() {
           accent="Growing with purpose."
           paragraphs={[
             `Shri A. Krishnappa founded ${name} in K.R. Puram, Bengaluru in 2001 with a clear conviction: children from every economic background deserve access to quality education.`,
+            "SEA Primary and Higher Secondary School was established in the year 2001 by the Founder Chairman Shri A. Krishnappaji with the great vision and mission of creating world-class citizens by giving the best education at a nominal fee so that people of all economic levels can receive excellent education. The name SEA defines: S — Smart Education, E — Excellent Infrastructure, A — Amazing Activities.",
+            "Accordingly, SEA Primary and Higher Secondary School, which follows the Karnataka State Government syllabus, provides quality education to students with well-qualified, dedicated, and trained teaching faculty who give individual care and motherly affection.",
+            "Every year we achieve strong results in the SSLC board examination with top marks. Our alumni lead successful lives around the world as Efficacious Engineers, Dynamic Doctors, Philanthropic Politicians, Bodacious Businessmen, Tranquil Teachers, and Charismatic Citizens of India. NCERT textbooks are used for all core subjects and languages.",
             "Over two decades later, our campus brings together NCERT-aligned academics, Atal Tinkering Lab innovation, sports, NCC, Scouts & Guides, and caring educators who know every learner personally.",
-            "Every classroom, laboratory, and outdoor space is designed to encourage curiosity, mutual respect, and confident expression from Nursery through Class 10.",
           ]}
           bullets={[
             "Affiliated to the Karnataka State Board (Nursery to Class 10)",
