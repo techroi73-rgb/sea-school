@@ -632,7 +632,7 @@ export function TeachersCarouselSection({
                       className="teacher-exp"
                       title={`Experience: ${experience}`}
                     >
-                      <Briefcase className="w-[11px] h-[11px] shrink-0" />
+                      <Briefcase className="w-[10px] h-[10px] shrink-0" />
                       <span>{experience}</span>
                     </span>
                   )}
