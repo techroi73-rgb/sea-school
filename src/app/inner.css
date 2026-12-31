@@ -321,6 +321,9 @@
     grid-template-columns: 1.08fr 0.92fr;
     gap: 32px;
   }
+  .inner-page-root .ip-split.ip-split-portrait {
+    grid-template-columns: 0.78fr 1.22fr;
+  }
   .inner-page-root .ip-split.reverse > :first-child {
     order: 2;
   }

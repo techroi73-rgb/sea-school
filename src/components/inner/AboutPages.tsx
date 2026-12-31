@@ -12,6 +12,7 @@ import {
   Target,
   Users,
 } from "lucide-react";
+import Image from "next/image";
 import { school } from "@/lib/content";
 import { affiliation, name, url } from "@/lib/identity";
 import { Academics } from "@/components/Sections";
@@ -283,66 +284,60 @@ export function LeadershipProfilePage({
       />
 
       <InnerSection tone="white">
-        <div className="ip-split">
+        <InnerSectionHead
+          eyebrow="Message from leadership"
+          title={person.name}
+          accent={`· ${meta.role.split(" · ")[0]}`}
+        />
+        <div className="ip-split ip-split-portrait">
           <InnerReveal>
             <div
               className="ip-split-img"
               style={{
-                aspectRatio: "4 / 4.4",
-                maxWidth: 410,
+                aspectRatio: "4 / 4.6",
+                maxWidth: 380,
                 marginInline: "auto",
-                borderRadius: "200px 200px 24px 24px",
-                border: "5px solid var(--ip-gold)",
+                border: "4px solid var(--ip-gold)",
               }}
             >
-              <Photo
-                id={person.image}
-                alt={person.name}
-                sizes="(max-width: 880px) 85vw, 380px"
-                quality={95}
-              />
+              {slug === "principals-message" ? (
+                <Image
+                  src="/principal-asha.jpg"
+                  alt={person.name}
+                  fill
+                  sizes="(max-width: 880px) 85vw, 380px"
+                  quality={95}
+                  className="object-cover"
+                  style={{ objectPosition: "center 12%" }}
+                />
+              ) : (
+                <Photo
+                  id={person.image}
+                  alt={person.name}
+                  sizes="(max-width: 880px) 85vw, 380px"
+                  quality={95}
+                />
+              )}
+              <span className="ip-split-badge">
+                {person.name} · {meta.role.split(" · ")[0]}
+              </span>
             </div>
           </InnerReveal>
 
-          <InnerReveal delay={0.08}>
-            <div>
-              <span className="ip-eyebrow">• Message from leadership</span>
-              <h2 className="ip-sec-title mb-4">
-                {person.name}
-              </h2>
-              <p
-                className="text-sm font-bold mb-5"
-                style={{ color: "var(--ip-blue)" }}
-              >
-                {meta.role}
-              </p>
-              <InnerHighlightQuote
-                quote={highlightQuote}
-                author={person.name}
-              />
+          <InnerReveal delay={0.06}>
+            <div className="ip-prose-stack">
+              {paragraphs.map((p, idx) => (
+                <div key={idx} className="ip-prose-card">
+                  <p>{p}</p>
+                </div>
+              ))}
             </div>
           </InnerReveal>
         </div>
       </InnerSection>
 
       <InnerSection tone="sky">
-        <InnerSectionHead
-          eyebrow="Reflections & vision"
-          title="Full message"
-          accent="for our community"
-        />
-        <div
-          className="ip-card"
-          style={{ padding: "clamp(24px, 3.5vw, 40px)" }}
-        >
-          <div className="ip-prose-body">
-            {paragraphs.map((p, idx) => (
-              <p key={idx} style={{ maxWidth: "74ch" }}>
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
+        <InnerHighlightQuote quote={highlightQuote} author={person.name} />
       </InnerSection>
 
       <InnerSection tone="white">
