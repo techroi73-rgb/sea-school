@@ -69,7 +69,7 @@ export function Footer() {
                   sizes="40px"
                 />
                 <span>
-                  <strong>S.E.A</strong>
+                  <strong className="home-brand-sea">S.E.A</strong>
                   <small>Primary &amp; Higher Secondary School</small>
                 </span>
               </a>

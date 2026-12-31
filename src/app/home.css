@@ -56,12 +56,13 @@
   flex-direction: column;
   line-height: 1.12;
 }
+.home-brand-pill strong,
 .home-brand-pill strong.home-brand-sea {
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 900;
   letter-spacing: -0.02em;
-  color: #d93829;
+  color: #d93829 !important;
 }
 .home-brand-pill small {
   font-size: 8.5px;
