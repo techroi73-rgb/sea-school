@@ -66,6 +66,7 @@ export function HomeSeaLetters() {
       letter: "E",
       cls: "sea-card-e",
       img: 324,
+      customSrc: "/excellent-infrastructure.jpg",
       title: "Excellent Infrastructure",
       desc: "Spacious classrooms, science & ATL labs, library and green grounds.",
       slug: "infrastructure",
@@ -113,11 +114,21 @@ export function HomeSeaLetters() {
               <div className="sea-card-top">
                 <span className="sea-big-letter">{item.letter}</span>
                 <div className="sea-card-thumb">
-                  <Photo
-                    id={item.img}
-                    alt={item.title}
-                    sizes="(max-width: 820px) 60vw, 20vw"
-                  />
+                  {"customSrc" in item && item.customSrc ? (
+                    <Image
+                      src={item.customSrc}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 820px) 60vw, 20vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <Photo
+                      id={item.img}
+                      alt={item.title}
+                      sizes="(max-width: 820px) 60vw, 20vw"
+                    />
+                  )}
                 </div>
               </div>
               <div>
