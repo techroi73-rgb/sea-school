@@ -23,61 +23,88 @@ const PRIMARY_PILLARS = [
   { prefix: "GET IN", main: "TOUCH", slug: "contact-us" },
 ];
 
-const DIRECTORY_LEFT = [
-  {
-    heading: "ABOUT US",
-    links: [
-      { label: "about our school", slug: "about-us" },
-      { label: "principal's message", slug: "principals-message" },
-      { label: "founder's message", slug: "founders-message" },
-      { label: "core team", slug: "core-team" },
-      { label: "our teachers", slug: "our-teachers" },
-    ],
-  },
-  {
-    heading: "FACILITIES",
-    links: [
-      { label: "infrastructure", slug: "infrastructure" },
-      { label: "library", slug: "library" },
-      { label: "science lab", slug: "science-Lab" },
-      { label: "transportation", slug: "transportation" },
-    ],
-  },
-  {
-    heading: "ACHIEVEMENTS",
-    links: [
-      { label: "achievements", slug: "achievements" },
-      { label: "2024–25 results", slug: "2024-25-results" },
-      { label: "2023–24 results", slug: "2023-24-results" },
-      { label: "2022–23 results", slug: "2022-23-results" },
-    ],
-  },
-];
-
-const DIRECTORY_RIGHT = [
-  {
-    heading: "ACADEMICS & ADMISSIONS",
-    links: [
-      { label: "curriculum", slug: "curriculam" },
-      { label: "early years", slug: "early-years" },
-      { label: "primary school", slug: "primary" },
-      { label: "secondary school", slug: "secondary" },
-      { label: "atal tinkering lab", slug: "atal" },
-      { label: "admission procedure", slug: "admission-procedure" },
-      { label: "school policies", slug: "school-policies" },
-    ],
-  },
-  {
-    heading: "STUDENT LIFE & GALLERY",
-    links: [
-      { label: "sports", slug: "sports" },
-      { label: "ncc", slug: "ncc" },
-      { label: "scouts & guides", slug: "scouts-guides" },
-      { label: "photo gallery", slug: "photo-gallery" },
-      { label: "video gallery", slug: "video-gallery" },
-      { label: "school magazine", slug: "magazine" },
-    ],
-  },
+const DIRECTORY_COLS = [
+  [
+    {
+      heading: "ABOUT US",
+      links: [
+        { label: "about our school", slug: "about-us" },
+        { label: "principal's message", slug: "principals-message" },
+        { label: "founder's message", slug: "founders-message" },
+        { label: "core team", slug: "core-team" },
+        { label: "our teachers", slug: "our-teachers" },
+      ],
+    },
+    {
+      heading: "FACILITIES",
+      links: [
+        { label: "infrastructure", slug: "infrastructure" },
+        { label: "library", slug: "library" },
+        { label: "science lab", slug: "science-Lab" },
+        { label: "transportation", slug: "transportation" },
+      ],
+    },
+    {
+      heading: "ACHIEVEMENTS",
+      links: [
+        { label: "achievements", slug: "achievements" },
+        { label: "2024–25 results", slug: "2024-25-results" },
+        { label: "2023–24 results", slug: "2023-24-results" },
+        { label: "2022–23 results", slug: "2022-23-results" },
+      ],
+    },
+  ],
+  [
+    {
+      heading: "ACADEMICS",
+      links: [
+        { label: "curriculum", slug: "curriculam" },
+        { label: "early years", slug: "early-years" },
+        { label: "primary school", slug: "primary" },
+        { label: "secondary school", slug: "secondary" },
+        { label: "atal tinkering lab", slug: "atal" },
+      ],
+    },
+    {
+      heading: "ADMISSIONS",
+      links: [
+        { label: "admission enquiry", slug: "admission-enquiry" },
+        { label: "admission procedure", slug: "admission-procedure" },
+        { label: "school policies", slug: "school-policies" },
+        { label: "terms & conditions", slug: "terms-conditions" },
+        { label: "privacy policy", slug: "privacy" },
+      ],
+    },
+    {
+      heading: "GALLERY",
+      links: [
+        { label: "photo gallery", slug: "photo-gallery" },
+        { label: "video gallery", slug: "video-gallery" },
+      ],
+    },
+  ],
+  [
+    {
+      heading: "STUDENT LIFE",
+      links: [
+        { label: "activities", slug: "activities" },
+        { label: "sports", slug: "sports" },
+        { label: "ncc", slug: "ncc" },
+        { label: "scouts & guides", slug: "scouts-guides" },
+        { label: "student testimonials", slug: "students-testimonials" },
+        { label: "alumni talks", slug: "alumni-talks" },
+      ],
+    },
+    {
+      heading: "NEWS & EVENTS",
+      links: [
+        { label: "latest news", slug: "latest-news" },
+        { label: "school events", slug: "events" },
+        { label: "school magazine", slug: "magazine" },
+        { label: "contact us", slug: "contact-us" },
+      ],
+    },
+  ],
 ];
 
 export function MainNavigation({}: Props) {
@@ -189,73 +216,42 @@ export function MainNavigation({}: Props) {
                   ))}
                 </ul>
 
-                {/* Columns 2 & 3: Secondary Link Directory */}
+                {/* Columns 2, 3 & 4: Complete Secondary Link Directory */}
                 <div className="ref-menu-directory">
-                  <div className="ref-menu-subcol">
-                    {DIRECTORY_LEFT.map((grp) => (
-                      <div key={grp.heading} className="ref-menu-group">
-                        <h3 className="ref-menu-subhead">{grp.heading}</h3>
-                        <ul>
-                          {grp.links.map((l) => (
-                            <li
-                              key={l.slug}
-                              className={
-                                isCurrent(l.slug) ? "current-menu-item" : ""
-                              }
-                            >
-                              <a href={url(l.slug)}>{l.label}</a>
-                            </li>
-                          ))}
-                        </ul>
-                        <details className="ref-menu-accordion">
-                          <summary>
-                            <span>{grp.heading}</span>
-                            <ChevronDown className="w-4 h-4" />
-                          </summary>
+                  {DIRECTORY_COLS.map((col, colIdx) => (
+                    <div key={colIdx} className="ref-menu-subcol">
+                      {col.map((grp) => (
+                        <div key={grp.heading} className="ref-menu-group">
+                          <h3 className="ref-menu-subhead">{grp.heading}</h3>
                           <ul>
                             {grp.links.map((l) => (
-                              <li key={l.slug}>
+                              <li
+                                key={l.slug}
+                                className={
+                                  isCurrent(l.slug) ? "current-menu-item" : ""
+                                }
+                              >
                                 <a href={url(l.slug)}>{l.label}</a>
                               </li>
                             ))}
                           </ul>
-                        </details>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="ref-menu-subcol">
-                    {DIRECTORY_RIGHT.map((grp) => (
-                      <div key={grp.heading} className="ref-menu-group">
-                        <h3 className="ref-menu-subhead">{grp.heading}</h3>
-                        <ul>
-                          {grp.links.map((l) => (
-                            <li
-                              key={l.slug}
-                              className={
-                                isCurrent(l.slug) ? "current-menu-item" : ""
-                              }
-                            >
-                              <a href={url(l.slug)}>{l.label}</a>
-                            </li>
-                          ))}
-                        </ul>
-                        <details className="ref-menu-accordion">
-                          <summary>
-                            <span>{grp.heading}</span>
-                            <ChevronDown className="w-4 h-4" />
-                          </summary>
-                          <ul>
-                            {grp.links.map((l) => (
-                              <li key={l.slug}>
-                                <a href={url(l.slug)}>{l.label}</a>
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
-                      </div>
-                    ))}
-                  </div>
+                          <details className="ref-menu-accordion">
+                            <summary>
+                              <span>{grp.heading}</span>
+                              <ChevronDown className="w-4 h-4" />
+                            </summary>
+                            <ul>
+                              {grp.links.map((l) => (
+                                <li key={l.slug}>
+                                  <a href={url(l.slug)}>{l.label}</a>
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
                 </div>
 
                 {/* Column 4: Latest News Feed (Desktop) */}
