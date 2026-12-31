@@ -1,0 +1,372 @@
+import {
+  BookOpen,
+  Calendar,
+  CheckCircle2,
+  ClipboardCheck,
+  Clock,
+  FileCheck2,
+  FileText,
+  GraduationCap,
+  HeartHandshake,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  UserCheck,
+  Users,
+} from "lucide-react";
+import { pages } from "@/lib/content";
+import { address, email, url } from "@/lib/identity";
+import { Application, Office, Privacy, Rules, Table, Terms } from "@/components/Admissions";
+import { Contacts } from "@/components/Shell";
+import { Visit } from "@/components/Sections";
+import { Enquiry } from "@/components/Enquiry";
+import {
+  InnerFeatureGrid,
+  InnerHero,
+  InnerSection,
+  InnerSectionHead,
+  InnerTimeline,
+} from "./InnerKit";
+
+export function AdmissionProcedurePage() {
+  return (
+    <>
+      <InnerHero
+        variant="split"
+        group="Admissions"
+        title={pages["admission-procedure"].title}
+        summary={pages["admission-procedure"].summary}
+        photoId={325}
+        eyebrow="Admissions 2027–28"
+        badges={["Nursery to Class 10", "Karnataka State Board", "Parent-Friendly Process"]}
+        actions={
+          <a href={url("admission-enquiry")} className="ip-btn ip-btn-blue">
+            Apply online now
+          </a>
+        }
+      />
+
+      <InnerSection tone="white">
+        <InnerSectionHead
+          eyebrow="Why S.E.A. School"
+          title="Why families choose"
+          accent="our campus"
+        />
+        <InnerFeatureGrid
+          cols={4}
+          items={[
+            {
+              icon: Users,
+              title: "Personal attention",
+              text: "Caring teachers mentor each student through continuous assessment.",
+              tone: "blue",
+            },
+            {
+              icon: BookOpen,
+              title: "NCERT foundation",
+              text: "Structured learning from Nursery through Class 10 State Board.",
+              tone: "red",
+            },
+            {
+              icon: GraduationCap,
+              title: "Hands-on labs",
+              text: "Atal Tinkering Lab, science labs, and library spark curiosity.",
+              tone: "gold",
+            },
+            {
+              icon: HeartHandshake,
+              title: "Values & service",
+              text: "Sports, NCC, and Scouts & Guides build confidence and character.",
+              tone: "blue",
+            },
+          ]}
+        />
+      </InnerSection>
+
+      <InnerSection tone="sky">
+        <InnerSectionHead
+          eyebrow="Step-by-step"
+          title="Three simple steps"
+          accent="to apply"
+        />
+        <InnerTimeline
+          steps={[
+            {
+              tag: "Step 01",
+              title: "Make an enquiry",
+              text: "Submit the online enquiry form or visit our K.R. Puram office to speak with an admissions counsellor.",
+            },
+            {
+              tag: "Step 02",
+              title: "Register at school",
+              text: "Collect the prospectus and submit the registration form with photographs and birth certificate.",
+            },
+            {
+              tag: "Step 03",
+              title: "Visit & confirm",
+              text: "Meet the Principal by appointment and complete fee payment within the notified date.",
+            },
+          ]}
+        />
+      </InnerSection>
+
+      <InnerSection tone="white">
+        <InnerSectionHead
+          eyebrow="Eligibility & documentation"
+          title="Age criteria &"
+          accent="application checklist"
+        />
+        <Application />
+      </InnerSection>
+
+      <InnerSection tone="cream">
+        <InnerSectionHead
+          eyebrow="Minimum age (as of 31 May)"
+          title="Entry-level"
+          accent="age requirements"
+          action={{ label: "Read all school policies", href: url("school-policies") }}
+        />
+        <div className="ip-card">
+          <Table
+            head={["Class", "Minimum Age as of 31 May"]}
+            rows={[
+              ["Nursery", "3 years"],
+              ["LKG", "4 years"],
+              ["UKG", "5 years"],
+              ["Class 1", "6 years"],
+            ]}
+          />
+        </div>
+      </InnerSection>
+    </>
+  );
+}
+
+export function AdmissionEnquiryPage() {
+  return (
+    <>
+      <InnerHero
+        variant="brand"
+        group="Admissions"
+        title={pages["admission-enquiry"].title}
+        summary={pages["admission-enquiry"].summary}
+        eyebrow="Admissions Open · 2027–28"
+        badges={["Nursery to Class 10", "K.R. Puram, Bengaluru", "Quick Response"]}
+      />
+
+      <InnerSection tone="sky">
+        <InnerFeatureGrid
+          cols={4}
+          items={[
+            {
+              icon: Calendar,
+              title: "Academic Year 2027–28",
+              text: "Enquiries open for Nursery, LKG, UKG, and Classes 1 to 10.",
+              tone: "blue",
+            },
+            {
+              icon: Clock,
+              title: "Office Hours",
+              text: "Mon–Fri: 8:30 AM – 4:00 PM · Saturday: 8:30 AM – 1:00 PM.",
+              tone: "red",
+            },
+            {
+              icon: Phone,
+              title: "Admissions Desk",
+              text: "+91 78299 34560 / +91 79753 65727 for fee & seat guidance.",
+              tone: "gold",
+            },
+            {
+              icon: FileCheck2,
+              title: "Guided Campus Visit",
+              text: "Tour classrooms, labs, library, and grounds with our staff.",
+              tone: "blue",
+            },
+          ]}
+        />
+      </InnerSection>
+
+      <InnerSection tone="white">
+        <InnerSectionHead
+          eyebrow="Online enquiry"
+          title="Submit your"
+          accent="admission enquiry"
+          subtitle="Our admissions team will respond promptly with next steps and campus visit availability."
+        />
+        <Office admission />
+      </InnerSection>
+
+      <InnerSection tone="cream">
+        <InnerSectionHead
+          eyebrow="After you submit"
+          title="What happens"
+          accent="next"
+        />
+        <InnerTimeline
+          steps={[
+            {
+              tag: "1. Review",
+              title: "Counsellor Callback",
+              text: "Our office reviews your child's grade and contacts you with seat availability.",
+            },
+            {
+              tag: "2. Tour",
+              title: "Campus Visit & Meeting",
+              text: "Visit K.R. Puram campus and meet with the Principal by appointment.",
+            },
+            {
+              tag: "3. Enrol",
+              title: "Document Verification",
+              text: "Submit required records and complete admission formalities.",
+            },
+          ]}
+        />
+      </InnerSection>
+    </>
+  );
+}
+
+export function ContactUsPage() {
+  return (
+    <>
+      <InnerHero
+        variant="brand"
+        group="School information"
+        title={pages["contact-us"].title}
+        summary={pages["contact-us"].summary}
+        eyebrow="Get in touch"
+        badges={["K.R. Puram, Bengaluru 560049", "Mon–Sat Office Hours"]}
+      />
+
+      <InnerSection tone="sky">
+        <InnerSectionHead
+          eyebrow="Direct channels"
+          title="Reach our"
+          accent="school office"
+        />
+        <InnerFeatureGrid
+          cols={4}
+          items={[
+            {
+              icon: Phone,
+              title: "Phone",
+              text: "+91 79753 65727 · +91 78299 34560",
+              href: "tel:+917975365727",
+              tone: "blue",
+            },
+            {
+              icon: Mail,
+              title: "Email",
+              text: email,
+              href: `mailto:${email}`,
+              tone: "red",
+            },
+            {
+              icon: MapPin,
+              title: "Campus Address",
+              text: address,
+              tone: "gold",
+            },
+            {
+              icon: Clock,
+              title: "Visiting Hours",
+              text: "Mon–Fri 8:30 AM – 4:00 PM · Sat 8:30 AM – 1:00 PM",
+              tone: "blue",
+            },
+          ]}
+        />
+      </InnerSection>
+
+      <InnerSection tone="white">
+        <InnerSectionHead
+          eyebrow="Send a message"
+          title="Write to"
+          accent="S.E.A. School"
+        />
+        <div className="ip-split" style={{ alignItems: "start" }}>
+          <Enquiry admissions={false} />
+          <div className="ip-card" style={{ padding: 26 }}>
+            <span className="ip-eyebrow">• Office desk</span>
+            <h3 className="text-xl font-extrabold mb-3" style={{ color: "var(--ip-navy)" }}>
+              School Office Contacts
+            </h3>
+            <Contacts />
+            <p className="text-sm mt-4" style={{ color: "var(--ip-muted)" }}>
+              Parents are welcome to schedule a guided tour of our classrooms,
+              science laboratories, Atal Tinkering Lab, library, and sports grounds.
+            </p>
+            <div className="mt-4">
+              <a href={url("admission-enquiry")} className="ip-btn ip-btn-blue">
+                Go to Admissions Enquiry
+              </a>
+            </div>
+          </div>
+        </div>
+      </InnerSection>
+
+      <InnerSection tone="slate">
+        <InnerSectionHead
+          eyebrow="Directions"
+          title="Find us in"
+          accent="K.R. Puram, Bengaluru"
+        />
+        <Visit compact />
+      </InnerSection>
+    </>
+  );
+}
+
+export function PoliciesPage({
+  slug,
+}: {
+  slug: "school-policies" | "terms-conditions" | "privacy";
+}) {
+  const page = pages[slug];
+  return (
+    <>
+      <InnerHero
+        variant="brand"
+        group="Admissions & Governance"
+        title={page.title}
+        summary={page.summary}
+        eyebrow="School Guidelines"
+        badges={["Transparent Policies", "Student Safety & Conduct"]}
+      />
+
+      <InnerSection tone="sky">
+        <InnerFeatureGrid
+          cols={3}
+          items={[
+            {
+              icon: ShieldCheck,
+              title: "Clear Standards",
+              text: "Guidelines designed to keep campus routines fair, safe, and supportive for every family.",
+              tone: "blue",
+            },
+            {
+              icon: ClipboardCheck,
+              title: "Attendance & Conduct",
+              text: "Consistent attendance and respectful behaviour foster steady academic progress.",
+              tone: "red",
+            },
+            {
+              icon: FileText,
+              title: "Parent Partnership",
+              text: "Open communication with the school office ensures smooth resolution of any query.",
+              tone: "gold",
+            },
+          ]}
+        />
+      </InnerSection>
+
+      <InnerSection tone="white">
+        <div className="ip-card" style={{ padding: "clamp(22px, 3vw, 36px)" }}>
+          {slug === "school-policies" && <Rules />}
+          {slug === "terms-conditions" && <Terms />}
+          {slug === "privacy" && <Privacy />}
+        </div>
+      </InnerSection>
+    </>
+  );
+}
