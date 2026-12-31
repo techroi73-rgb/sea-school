@@ -1868,23 +1868,9 @@
   border: 3px solid #f5dfc4;
 }
 [data-scout-section="teachers"] .person-mini-photo {
-  padding: 8px;
-  border: 0;
-}
-[data-scout-section="teachers"] .person-mini-card:nth-child(1) .person-mini-photo,
-[data-scout-section="teachers"] .person-mini-card:nth-child(5) .person-mini-photo {
-  background: #f8d568;
-}
-[data-scout-section="teachers"] .person-mini-card:nth-child(2) .person-mini-photo,
-[data-scout-section="teachers"] .person-mini-card:nth-child(6) .person-mini-photo {
-  background: #c7d7f7;
-}
-[data-scout-section="teachers"] .person-mini-card:nth-child(3) .person-mini-photo,
-[data-scout-section="teachers"] .person-mini-card:nth-child(7) .person-mini-photo {
-  background: #f7c9b6;
-}
-[data-scout-section="teachers"] .person-mini-card:nth-child(4) .person-mini-photo {
-  background: #ddd6fe;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
 }
 .person-mini-photo img {
   object-position: top center;
