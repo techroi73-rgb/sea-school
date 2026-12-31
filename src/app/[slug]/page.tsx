@@ -38,14 +38,13 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Object.keys(pages).map((slug) => ({ slug: slug + ".html" }));
+  return Object.keys(pages).map((slug) => ({ slug }));
 }
 
 async function resolvePage({ params }: Props) {
   const { slug } = await params;
-  const key = slug.slice(0, -5);
-  if (!slug.endsWith(".html") || !Object.hasOwn(pages, key)) notFound();
-  return key;
+  if (!Object.hasOwn(pages, slug)) notFound();
+  return slug;
 }
 
 export async function generateMetadata(props: Props) {

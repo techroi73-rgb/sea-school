@@ -20,12 +20,17 @@ const config: NextConfig = {
       { source: "/index.html", destination: "/", permanent: true },
       {
         source: "/toppers.html",
-        destination: "/2022-23-results.html",
+        destination: "/2022-23-results",
         permanent: true,
       },
       {
         source: "/toppers1.html",
-        destination: "/2023-24-results.html",
+        destination: "/2023-24-results",
+        permanent: true,
+      },
+      {
+        source: "/:slug.html",
+        destination: "/:slug",
         permanent: true,
       },
     ];

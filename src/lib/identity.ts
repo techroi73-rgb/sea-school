@@ -6,7 +6,7 @@ export const address =
   "Ayyappa Nagar, Devasandra Main Road, K.R. Puram, Bengaluru 560049, India";
 export const film = "https://www.youtube.com/embed/jjKeeCmD9_E";
 export const url = (slug: string) =>
-  slug === "index" ? "/" : "/" + slug + ".html";
+  slug === "index" ? "/" : "/" + slug;
 export const media = (id: number) => "/media/" + id + ".webp";
 export const years = ["2024-25-results", "2023-24-results", "2022-23-results"];
 export const groups: Record<string, string[]> = {
