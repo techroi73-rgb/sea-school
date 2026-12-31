@@ -10,6 +10,7 @@ const config: NextConfig = {
       { pathname: "/astronaut.png" },
       { pathname: "/robot-scout.png" },
       { pathname: "/25-years-logo.png" },
+      { pathname: "/principal-asha.jpg" },
     ],
     minimumCacheTTL: 86400,
   },

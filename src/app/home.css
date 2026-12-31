@@ -1569,8 +1569,17 @@
   padding: 7px 16px;
   border-radius: 999px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+.principal-name-big {
+  font-size: 16px;
+  font-weight: 800;
+}
+.principal-meta-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
 }
 .principal-spin-ring {
   transform-origin: center;

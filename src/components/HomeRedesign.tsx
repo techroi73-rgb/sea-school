@@ -217,7 +217,9 @@ export function HomePrincipal() {
               className="object-cover"
             />
           </div>
-          <div className="principal-name-tag">Mrs. Asha A · Principal</div>
+          <div className="principal-name-tag">
+            <span className="principal-name-big">Mrs. Asha A</span> · Principal
+          </div>
         </div>
 
         <div className="home-principal-copy">
@@ -238,7 +240,7 @@ export function HomePrincipal() {
           </div>
           <div className="principal-footer-row">
             <p className="principal-meta">
-              <strong>Mrs. Asha A · M.A., M.Ed.</strong>
+              <strong className="principal-meta-name">Mrs. Asha A</strong> · M.A., M.Ed.
               <br />
               Golden Educationist of India Award 2013
               <br />
