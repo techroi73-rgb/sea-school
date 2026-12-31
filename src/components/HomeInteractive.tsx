@@ -625,8 +625,8 @@ export function TeachersCarouselSection({
                 <div className="teacher-meta-row">
                   <span className="teacher-qual">
                     <GraduationCap
-                      size={11}
-                      style={{ width: 11, height: 11 }}
+                      size={13}
+                      style={{ width: 13, height: 13 }}
                       className="shrink-0"
                     />
                     <span>{qualification}</span>
@@ -637,8 +637,8 @@ export function TeachersCarouselSection({
                       title={`Experience: ${experience}`}
                     >
                       <Briefcase
-                        size={10}
-                        style={{ width: 10, height: 10 }}
+                        size={13}
+                        style={{ width: 13, height: 13 }}
                         className="shrink-0"
                       />
                       <span>{experience}</span>
