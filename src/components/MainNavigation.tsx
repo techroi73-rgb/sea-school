@@ -66,37 +66,51 @@ const DIRECTORY_COLS = [
       ],
     },
     {
+      heading: "LEADERSHIP",
+      links: [
+        { label: "chairman", slug: "chairman" },
+        { label: "secretary", slug: "secretary" },
+        { label: "ceo", slug: "ceo" },
+        { label: "director", slug: "director" },
+      ],
+    },
+    {
       heading: "LIFE@SEA",
       links: [
         { label: "achievements", slug: "achievements" },
         { label: "activities", slug: "activities" },
         { label: "alumni talks", slug: "alumni-talks" },
-        { label: "infrastructure", slug: "infrastructure" },
-        { label: "library", slug: "library" },
         { label: "magazine", slug: "magazine" },
-        { label: "ncc", slug: "ncc" },
       ],
     },
   ],
   [
+    {
+      heading: "CAMPUS & FACILITIES",
+      links: [
+        { label: "infrastructure", slug: "infrastructure" },
+        { label: "library", slug: "library" },
+        { label: "science lab", slug: "science-Lab" },
+        { label: "transportation", slug: "transportation" },
+        { label: "sports", slug: "sports" },
+      ],
+    },
+    {
+      heading: "STUDENT ENGAGEMENT",
+      links: [
+        { label: "ncc", slug: "ncc" },
+        { label: "scouts & guides", slug: "scouts-guides" },
+        { label: "students testimonials", slug: "students-testimonials" },
+        { label: "photo gallery", slug: "photo-gallery" },
+        { label: "video gallery", slug: "video-gallery" },
+      ],
+    },
     {
       heading: "NEWS & EVENTS",
       links: [
         { label: "latest news", slug: "latest-news" },
         { label: "events", slug: "events" },
         { label: "contact us", slug: "contact-us" },
-      ],
-    },
-    {
-      heading: "CAMPUS & GALLERY",
-      links: [
-        { label: "photo gallery", slug: "photo-gallery" },
-        { label: "science lab", slug: "science-Lab" },
-        { label: "scouts & guides", slug: "scouts-guides" },
-        { label: "sports", slug: "sports" },
-        { label: "students testimonials", slug: "students-testimonials" },
-        { label: "transportation", slug: "transportation" },
-        { label: "video gallery", slug: "video-gallery" },
       ],
     },
   ],
