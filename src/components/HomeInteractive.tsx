@@ -744,45 +744,87 @@ export function VisualTourSection() {
 
 export function NewsSocialGridSection({ items }: { items: UpdateItem[] }) {
   return (
-    <section id="events" className="home-social-sec" data-scout-section="events">
-      <div className="home-wrap">
+    <section
+      id="events"
+      className="home-social-sec"
+      data-scout-section="events"
+    >
+      <div className="social-bg-actors" aria-hidden="true">
+        <Image
+          src="/robot-scout.png"
+          alt=""
+          width={140}
+          height={124}
+          className="social-bg-robo social-robo-1"
+        />
+        <Image
+          src="/astronaut.png"
+          alt=""
+          width={130}
+          height={115}
+          className="social-bg-robo social-robo-2"
+        />
+        <Image
+          src="/robot-scout.png"
+          alt=""
+          width={110}
+          height={98}
+          className="social-bg-robo social-robo-3"
+        />
+        <span className="social-bg-star social-star-1">✦</span>
+        <span className="social-bg-star social-star-2">✦</span>
+        <span className="social-bg-star social-star-3">✦</span>
+      </div>
+
+      <div className="home-wrap relative z-10">
         <div className="now-social-header">
-          <span className="now-social-kicker">Campus</span>
+          <span className="now-social-kicker">Latest News &amp; Campus</span>
           <h2 className="now-social-title">
-            <span>School</span> Events
+            <span>School</span> Events &amp; News
           </h2>
         </div>
+      </div>
 
-        <div className="now-social-grid">
-          {items.slice(0, 5).map((item, idx) => (
-            <a
-              href={url(item.slug)}
-              key={item.slug + item.title}
-              className={`now-social-card ${idx === 2 ? "is-staggered" : ""}`}
+      <div className="now-social-marquee relative z-10">
+        <div className="now-social-track">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              className="now-social-group"
+              aria-hidden={copy === 1}
             >
-              <div className="now-social-img">
-                <Photo
-                  id={item.img}
-                  alt={item.title}
-                  sizes="(max-width: 768px) 90vw, 20vw"
-                />
-              </div>
-              <div className="now-social-icons" aria-hidden="true">
-                <Heart className="w-3.5 h-3.5 fill-current" />
-                <ThumbsUp className="w-3.5 h-3.5" />
-                <Bookmark className="w-3.5 h-3.5 fill-current" />
-              </div>
-              <div className="now-social-body">
-                <div className="now-social-meta">
-                  <span className="now-social-avatar">S</span>
-                  <span className="now-social-date">{item.date}</span>
-                </div>
-                <p className="now-social-text">
-                  <strong>{item.title}</strong>
-                  {item.excerpt ? ` — ${item.excerpt}` : ""}
-                </p>
-              </div>
-            </a>
+              {items.map((item, idx) => (
+                <a
+                  href={url(item.slug)}
+                  key={`${copy}-${item.slug}`}
+                  tabIndex={copy === 1 ? -1 : 0}
+                  className={`now-social-card ${idx % 3 === 1 ? "is-staggered" : ""}`}
+                >
+                  <div className="now-social-img">
+                    <Photo
+                      id={item.img}
+                      alt={item.title}
+                      sizes="260px"
+                    />
+                  </div>
+                  <div className="now-social-icons" aria-hidden="true">
+                    <Heart className="w-3.5 h-3.5 fill-current" />
+                    <ThumbsUp className="w-3.5 h-3.5" />
+                    <Bookmark className="w-3.5 h-3.5 fill-current" />
+                  </div>
+                  <div className="now-social-body">
+                    <div className="now-social-meta">
+                      <span className="now-social-avatar">S</span>
+                      <span className="now-social-date">{item.date}</span>
+                    </div>
+                    <p className="now-social-text">
+                      <strong>{item.title}</strong>
+                      {item.excerpt ? ` — ${item.excerpt}` : ""}
+                    </p>
+                  </div>
+                </a>
+              ))}
+            </div>
           ))}
         </div>
       </div>

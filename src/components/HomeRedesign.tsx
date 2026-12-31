@@ -550,7 +550,7 @@ export function HomeMemoriesGallery() {
 }
 
 export function HomeNewsSocialGrid() {
-  const items = news.slice(4, 9).map((n) => ({
+  const items = news.slice(0, 10).map((n) => ({
     title: n.title,
     date: n.date,
     img: n.img,
