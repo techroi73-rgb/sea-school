@@ -1532,11 +1532,41 @@
   font-weight: 800;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
 }
-.principal-quote-row {
+.principal-spin-ring {
+  transform-origin: center;
+  animation: spinSlow 32s linear infinite;
+}
+.principal-sparkle-1 {
+  animation: starPulse 3s ease-in-out infinite;
+}
+.principal-sparkle-2 {
+  animation: starPulse 3s ease-in-out infinite 1.4s;
+}
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+@keyframes starPulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+.principal-arch-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 190px 190px 36px 36px;
+  background: radial-gradient(circle, rgba(248, 198, 48, 0.25) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+.principal-quote-card {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
 }
 .principal-quote-mark {
   font-family: var(--font-serif);
@@ -1550,10 +1580,35 @@
   font-family: var(--font-serif);
   font-size: clamp(18px, 1.55vw, 22px);
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.94);
-  margin: 0;
-  padding-left: 0;
-  border-left: 0;
+  color: rgba(255, 255, 255, 0.96);
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.principal-awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.principal-award-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(248, 198, 48, 0.16);
+  border: 1px solid rgba(248, 198, 48, 0.38);
+  color: #ffe270;
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .principal-spin-ring,
+  .principal-sparkle-1,
+  .principal-sparkle-2 {
+    animation: none;
+  }
 }
 .people-nav-btn {
   width: 34px;

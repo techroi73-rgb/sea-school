@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Award, MessageCircle, Phone } from "lucide-react";
 import { news, school } from "@/lib/content";
 import announcements from "@/lib/announcements.json";
 import { url } from "@/lib/identity";
@@ -282,26 +282,38 @@ export function HomePrincipal() {
   return (
     <section className="home-principal-sec" data-scout-section="principal">
       <div className="principal-bg-rings" aria-hidden="true">
-        <svg viewBox="0 0 420 420" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 460 460" fill="none" aria-hidden="true">
           <circle
-            cx="190"
-            cy="210"
-            r="190"
+            className="principal-spin-ring"
+            cx="230"
+            cy="230"
+            r="212"
+            stroke="rgba(248, 198, 48, 0.28)"
+            strokeWidth="1.5"
+            strokeDasharray="6 10"
+          />
+          <circle
+            cx="230"
+            cy="230"
+            r="186"
             stroke="rgba(255,255,255,0.12)"
             strokeWidth="1.2"
           />
           <path
-            d="M350 48 L355 63 L370 68 L355 73 L350 88 L345 73 L330 68 L345 63 Z"
+            className="principal-sparkle-1"
+            d="M390 62 L395 77 L410 82 L395 87 L390 102 L385 87 L370 82 L385 77 Z"
             fill="#f8c630"
           />
           <path
-            d="M392 332 L395 341 L404 344 L395 347 L392 356 L389 347 L380 344 L389 341 Z"
+            className="principal-sparkle-2"
+            d="M418 352 L421 361 L430 364 L421 367 L418 376 L415 367 L406 364 L415 361 Z"
             fill="#93c5fd"
           />
         </svg>
       </div>
       <div className="home-wrap home-principal-grid">
         <div className="principal-arch-wrap">
+          <div className="principal-arch-glow" aria-hidden="true" />
           <div className="principal-arch-img">
             <Photo
               id={principal.image}
@@ -320,7 +332,7 @@ export function HomePrincipal() {
             <br />
             <em>Shaping futures.</em>
           </h2>
-          <div className="principal-quote-row">
+          <div className="principal-quote-card">
             <span className="principal-quote-mark" aria-hidden="true">
               “
             </span>
@@ -329,13 +341,19 @@ export function HomePrincipal() {
               support are essential for student success.
             </blockquote>
           </div>
-          <p className="principal-meta">
+          <div className="principal-meta">
             <strong>{principal.name}</strong>
-            <br />
-            Golden Educationist of India Award 2013
-            <br />
-            Indo International Shikshan Rathan Award 2018
-          </p>
+            <div className="principal-awards">
+              <span className="principal-award-chip">
+                <Award className="w-3.5 h-3.5" /> Golden Educationist of India
+                Award 2013
+              </span>
+              <span className="principal-award-chip">
+                <Award className="w-3.5 h-3.5" /> Indo International Shikshan
+                Rathan Award 2018
+              </span>
+            </div>
+          </div>
           <a href={url("principals-message")} className="home-btn home-btn-gold">
             Read principal&apos;s message <ArrowRight className="w-4 h-4" />
           </a>
