@@ -9,6 +9,7 @@ import {
   Briefcase,
   ChevronLeft,
   ChevronRight,
+  GraduationCap,
   Heart,
   MessageCircle,
   Phone,
@@ -622,14 +623,17 @@ export function TeachersCarouselSection({
                 </div>
                 <h3>{teacher.name}</h3>
                 <div className="teacher-meta-row">
-                  <span className="teacher-qual">{qualification}</span>
+                  <span className="teacher-qual">
+                    <GraduationCap className="w-[11px] h-[11px] shrink-0" />
+                    <span>{qualification}</span>
+                  </span>
                   {experience && (
                     <span
                       className="teacher-exp"
                       title={`Experience: ${experience}`}
                     >
-                      <Briefcase className="w-3 h-3 shrink-0" />
-                      {experience}
+                      <Briefcase className="w-[11px] h-[11px] shrink-0" />
+                      <span>{experience}</span>
                     </span>
                   )}
                 </div>
