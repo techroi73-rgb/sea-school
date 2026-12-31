@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   ArrowRight,
+  Bookmark,
   CheckCircle2,
   ChevronRight,
   Quote,
@@ -15,17 +16,13 @@ export type HeroVariant = "brand" | "photographic" | "split" | "editorial";
 export function InnerBreadcrumbs({
   group,
   title,
-  dark = true,
 }: {
   group: string;
   title: string;
   dark?: boolean;
 }) {
   return (
-    <nav
-      aria-label="Breadcrumb"
-      className={`ip-crumb ${dark ? "ip-crumb-dark" : "ip-crumb-light"}`}
-    >
+    <nav aria-label="Breadcrumb" className="ip-crumb">
       <a href="/">Home</a>
       <ChevronRight />
       <span>{group}</span>
@@ -54,112 +51,58 @@ export function InnerHero({
   badges?: string[];
   actions?: ReactNode;
 }) {
-  if (variant === "split" && photoId) {
-    return (
-      <header className="ip-hero ip-hero-split">
-        <div className="ip-wrap ip-hero-split-grid">
-          <InnerReveal>
-            <InnerBreadcrumbs group={group} title={title} dark={false} />
-            <span className="ip-hero-eyebrow ip-hero-eyebrow-light">
-              {eyebrow ?? group}
-            </span>
-            <h1 className="ip-hero-title" style={{ color: "var(--ip-navy)" }}>
-              {title}
-            </h1>
-            <p className="ip-hero-lead" style={{ color: "var(--ip-body)" }}>
-              {summary}
-            </p>
+  return (
+    <header className="ip-hero">
+      {variant === "photographic" && photoId ? (
+        <>
+          <div className="ip-hero-photo-bg">
+            <Photo id={photoId} alt={title} sizes="100vw" eager />
+          </div>
+          <div className="ip-hero-photo-scrim" aria-hidden="true" />
+        </>
+      ) : null}
+
+      <div className="ip-hero-watermark" aria-hidden="true">
+        {title}
+      </div>
+
+      <div
+        className={`ip-wrap relative z-10 ${
+          variant === "split" && photoId ? "ip-hero-split-grid" : ""
+        }`}
+      >
+        <InnerReveal>
+          <div>
+            <InnerBreadcrumbs group={group} title={title} />
+            {eyebrow && <div className="ip-hero-eyebrow">• {eyebrow}</div>}
+            <h1 className="ip-hero-title">{title}</h1>
+            <div className="ip-hero-rule" aria-hidden="true" />
+            <p className="ip-hero-lead">{summary}</p>
             {badges.length > 0 && (
               <div className="ip-hero-badges">
                 {badges.map((b) => (
-                  <span key={b} className="ip-hero-pill ip-hero-pill-light">
+                  <span key={b} className="ip-hero-pill">
                     {b}
                   </span>
                 ))}
               </div>
             )}
             {actions && <div className="mt-5 flex flex-wrap gap-3">{actions}</div>}
-          </InnerReveal>
+          </div>
+        </InnerReveal>
+
+        {variant === "split" && photoId && (
           <InnerReveal delay={0.08}>
             <div className="ip-hero-media">
               <Photo
                 id={photoId}
                 alt={title}
-                sizes="(max-width: 900px) 100vw, 42vw"
+                sizes="(max-width: 900px) 100vw, 40vw"
                 eager
               />
             </div>
           </InnerReveal>
-        </div>
-      </header>
-    );
-  }
-
-  if (variant === "photographic" && photoId) {
-    return (
-      <header className="ip-hero ip-hero-photo">
-        <div className="ip-hero-photo-bg">
-          <Photo
-            id={photoId}
-            alt={title}
-            sizes="100vw"
-            eager
-          />
-        </div>
-        <div className="ip-hero-photo-scrim" aria-hidden="true" />
-        <div className="ip-wrap relative z-10">
-          <InnerReveal>
-            <InnerBreadcrumbs group={group} title={title} dark />
-            <span className="ip-hero-eyebrow ip-hero-eyebrow-dark">
-              {eyebrow ?? group}
-            </span>
-            <h1 className="ip-hero-title">{title}</h1>
-            <p className="ip-hero-lead" style={{ color: "rgba(255,255,255,0.9)" }}>
-              {summary}
-            </p>
-            {badges.length > 0 && (
-              <div className="ip-hero-badges">
-                {badges.map((b) => (
-                  <span key={b} className="ip-hero-pill ip-hero-pill-dark">
-                    {b}
-                  </span>
-                ))}
-              </div>
-            )}
-            {actions && <div className="mt-5 flex flex-wrap gap-3">{actions}</div>}
-          </InnerReveal>
-        </div>
-      </header>
-    );
-  }
-
-  return (
-    <header
-      className={`ip-hero ${
-        variant === "editorial" ? "ip-hero-editorial" : "ip-hero-brand"
-      }`}
-    >
-      <div className="ip-wrap relative z-10">
-        <InnerReveal>
-          <InnerBreadcrumbs group={group} title={title} dark />
-          <span className="ip-hero-eyebrow ip-hero-eyebrow-dark">
-            {eyebrow ?? group}
-          </span>
-          <h1 className="ip-hero-title">{title}</h1>
-          <p className="ip-hero-lead" style={{ color: "rgba(255,255,255,0.88)" }}>
-            {summary}
-          </p>
-          {badges.length > 0 && (
-            <div className="ip-hero-badges">
-              {badges.map((b) => (
-                <span key={b} className="ip-hero-pill ip-hero-pill-dark">
-                  {b}
-                </span>
-              ))}
-            </div>
-          )}
-          {actions && <div className="mt-5 flex flex-wrap gap-3">{actions}</div>}
-        </InnerReveal>
+        )}
       </div>
     </header>
   );
@@ -186,7 +129,6 @@ export function InnerSectionHead({
   title,
   accent,
   subtitle,
-  center = false,
   action,
 }: {
   eyebrow: string;
@@ -198,10 +140,12 @@ export function InnerSectionHead({
 }) {
   return (
     <InnerReveal>
-      <div className={`ip-sec-head ${center ? "center" : ""}`}>
-        <div>
-          <span className="ip-eyebrow">• {eyebrow}</span>
-          <h2 className="ip-sec-title">
+      <div className="ip-bar-head">
+        <div className="ip-bar-left">
+          <span className="ip-bar-icon" aria-hidden="true">
+            <Bookmark className="w-4 h-4" />
+          </span>
+          <h2 className="ip-bar-title">
             {title}
             {accent && (
               <>
@@ -210,14 +154,16 @@ export function InnerSectionHead({
               </>
             )}
           </h2>
-          {subtitle && <p className="ip-sec-sub">{subtitle}</p>}
         </div>
-        {action && (
-          <a href={action.href} className="ip-btn ip-btn-outline">
-            {action.label} <ArrowRight className="w-4 h-4" />
+        {action ? (
+          <a href={action.href} className="ip-bar-pill inline-flex items-center gap-1.5">
+            {action.label} <ArrowRight className="w-3.5 h-3.5" />
           </a>
+        ) : (
+          <span className="ip-bar-pill">{eyebrow}</span>
         )}
       </div>
+      {subtitle && <p className="ip-sec-sub">{subtitle}</p>}
     </InnerReveal>
   );
 }
@@ -246,57 +192,52 @@ export function InnerSplit({
   action?: { label: string; href: string; style?: "blue" | "gold" | "outline" };
 }) {
   return (
-    <div className={`ip-split ${reverse ? "reverse" : ""}`}>
-      <InnerReveal>
-        <div>
-          <span className="ip-eyebrow">• {eyebrow}</span>
-          <h2 className="ip-sec-title mb-4">
-            {title}
-            {accent && (
-              <>
-                {" "}
-                <em>{accent}</em>
-              </>
-            )}
-          </h2>
-          <div className="ip-prose-body">
-            {paragraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
-            ))}
-          </div>
-          {bullets && bullets.length > 0 && (
-            <ul className="ip-checklist">
-              {bullets.map((b) => (
-                <li key={b}>
-                  <CheckCircle2 />
-                  <span>{b}</span>
-                </li>
+    <div>
+      <InnerSectionHead eyebrow={eyebrow} title={title} accent={accent} />
+      <div className={`ip-split ${reverse ? "reverse" : ""}`}>
+        <InnerReveal>
+          <div>
+            <div className="ip-prose-stack">
+              {paragraphs.map((p, idx) => (
+                <div key={idx} className="ip-prose-card">
+                  <p>{p}</p>
+                </div>
               ))}
-            </ul>
-          )}
-          {action && (
-            <div className="mt-6">
-              <a
-                href={action.href}
-                className={`ip-btn ip-btn-${action.style ?? "blue"}`}
-              >
-                {action.label} <ArrowRight className="w-4 h-4" />
-              </a>
             </div>
-          )}
-        </div>
-      </InnerReveal>
+            {bullets && bullets.length > 0 && (
+              <ul className="ip-checklist">
+                {bullets.map((b) => (
+                  <li key={b}>
+                    <CheckCircle2 />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {action && (
+              <div className="mt-5">
+                <a
+                  href={action.href}
+                  className={`ip-btn ip-btn-${action.style ?? "blue"}`}
+                >
+                  {action.label} <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            )}
+          </div>
+        </InnerReveal>
 
-      <InnerReveal delay={0.08}>
-        <div className="ip-split-img">
-          <Photo
-            id={photoId}
-            alt={photoAlt}
-            sizes="(max-width: 880px) 100vw, 45vw"
-          />
-          {badge && <span className="ip-split-badge">{badge}</span>}
-        </div>
-      </InnerReveal>
+        <InnerReveal delay={0.08}>
+          <div className="ip-split-img">
+            <Photo
+              id={photoId}
+              alt={photoAlt}
+              sizes="(max-width: 880px) 100vw, 45vw"
+            />
+            {badge && <span className="ip-split-badge">{badge}</span>}
+          </div>
+        </InnerReveal>
+      </div>
     </div>
   );
 }
@@ -320,23 +261,24 @@ export function InnerFeatureGrid({
     <div className={`ip-grid-${cols}`}>
       {items.map((item, idx) => {
         const Icon = item.icon;
+        const tone = item.tone ?? (idx % 2 === 0 ? "blue" : "red");
         const inner = (
           <>
-            <span className={`ip-card-icon ${item.tone ?? "blue"}`}>
-              <Icon className="w-5 h-5" />
+            <span className={`ip-card-icon ${tone}`}>
+              <Icon className="w-4 h-4" />
             </span>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </>
         );
         return (
-          <InnerReveal key={item.title} delay={(idx % 4) * 0.05}>
+          <InnerReveal key={item.title} delay={(idx % 4) * 0.04}>
             {item.href ? (
-              <a href={item.href} className="ip-card h-full">
+              <a href={item.href} className={`ip-card tone-${tone} h-full`}>
                 {inner}
               </a>
             ) : (
-              <div className="ip-card h-full">{inner}</div>
+              <div className={`ip-card tone-${tone} h-full`}>{inner}</div>
             )}
           </InnerReveal>
         );
@@ -353,7 +295,7 @@ export function InnerTimeline({
   return (
     <div className={`ip-timeline ${steps.length === 3 ? "cols-3" : ""}`}>
       {steps.map((step, idx) => (
-        <InnerReveal key={step.title} delay={idx * 0.06}>
+        <InnerReveal key={step.title} delay={idx * 0.05}>
           <div className="ip-step h-full">
             <span className="ip-step-num">{step.tag}</span>
             <h3>{step.title}</h3>
@@ -373,7 +315,7 @@ export function InnerStatsBand({
   return (
     <div className="ip-stats-grid">
       {stats.map((s, idx) => (
-        <InnerReveal key={s.label} delay={idx * 0.06}>
+        <InnerReveal key={s.label} delay={idx * 0.05}>
           <div className="ip-stat-card">
             <div className="ip-stat-val">
               <AnimatedCounter value={s.value} suffix={s.suffix ?? ""} />
@@ -396,7 +338,7 @@ export function InnerHighlightQuote({
   return (
     <InnerReveal>
       <div className="ip-quote-box">
-        <Quote className="w-8 h-8 text-[#f8c630]" aria-hidden="true" />
+        <Quote className="w-7 h-7 text-[#f8c630]" aria-hidden="true" />
         <blockquote>“{quote}”</blockquote>
         <span className="ip-quote-author">{author}</span>
       </div>
