@@ -484,7 +484,38 @@
   color: var(--ip-red);
 }
 
-/* ---------- Feature / Info Cards (Alternating Blue & Red Accents) ---------- */
+@media (min-width: 880px) {
+  .inner-page-root .ip-sticky-col {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    height: auto !important;
+  }
+}
+.inner-page-root .ip-acrostic-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.inner-page-root .ip-acrostic-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ip-heading);
+  background: #ffffff;
+  border: 1px solid var(--ip-border);
+  border-left: 3px solid var(--ip-blue);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.inner-page-root .ip-acrostic-list li:nth-child(even) {
+  border-left-color: var(--ip-red);
+}
 .inner-page-root .ip-grid-2,
 .inner-page-root .ip-grid-3,
 .inner-page-root .ip-grid-4 {

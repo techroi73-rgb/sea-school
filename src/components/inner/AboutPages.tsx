@@ -308,12 +308,17 @@ export function LeadershipProfilePage({
   const highlightQuote =
     paragraphs.find((p) => p.length > 60 && p.length < 180) ?? meta.quoteFallback;
 
+  const cleanName = person.name
+    .replace(/\s*Founder,\s*Chairman\.?/i, "")
+    .trim();
+  const roleShort = meta.role.split(" · ")[0];
+
   return (
     <>
       <InnerHero
         variant="editorial"
         group={meta.group}
-        title={person.name}
+        title={cleanName}
         summary={meta.role}
         eyebrow="School Leadership"
         badges={["S.E.A. Primary & Higher Secondary School", "K.R. Puram, Bengaluru"]}
@@ -322,11 +327,11 @@ export function LeadershipProfilePage({
       <InnerSection tone="white">
         <InnerSectionHead
           eyebrow="Message from leadership"
-          title={person.name}
-          accent={`· ${meta.role.split(" · ")[0]}`}
+          title={cleanName}
+          accent={`· ${roleShort}`}
         />
         <div className="ip-split ip-split-portrait">
-          <InnerReveal className="h-full">
+          <InnerReveal className="ip-sticky-col">
             <div className="ip-split-col">
               <div
                 className="ip-split-img"
@@ -339,7 +344,7 @@ export function LeadershipProfilePage({
                 {slug === "principals-message" ? (
                   <Image
                     src="/principal-asha.jpg"
-                    alt={person.name}
+                    alt={cleanName}
                     fill
                     sizes="(max-width: 880px) 85vw, 380px"
                     quality={95}
@@ -349,20 +354,23 @@ export function LeadershipProfilePage({
                 ) : (
                   <Photo
                     id={person.image}
-                    alt={person.name}
+                    alt={cleanName}
                     sizes="(max-width: 880px) 85vw, 380px"
                     quality={95}
                   />
                 )}
-                <span className="ip-split-badge">
-                  {person.name} · {meta.role.split(" · ")[0]}
+                <span
+                  className="ip-split-badge"
+                  style={{ textAlign: "center" }}
+                >
+                  {cleanName}
                 </span>
               </div>
 
               <div className="ip-mini-facts">
                 <div className="ip-mini-fact">
-                  <strong>{meta.role.split(" · ")[0]}</strong>
-                  <span>S.E.A. School Leadership</span>
+                  <strong>{roleShort}</strong>
+                  <span>SEA Group of Institution</span>
                 </div>
                 <div className="ip-mini-fact">
                   <strong>Est. 2001</strong>
@@ -392,7 +400,7 @@ export function LeadershipProfilePage({
             <div className="ip-split-col">
               {slug === "founders-message" ? (
                 <>
-                  <ul className="ip-checklist" style={{ marginTop: 0 }}>
+                  <ul className="ip-acrostic-list">
                     {[
                       ["K", "Keen in Determination"],
                       ["R", "Resourceful"],
