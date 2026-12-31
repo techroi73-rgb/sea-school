@@ -2197,9 +2197,24 @@
 
 /* Home Footer */
 .home-footer {
-  background: #0d182d;
+  background: var(--navy);
   color: rgba(255, 255, 255, 0.78);
   padding-block: 54px 28px;
+}
+.home-footer .brand {
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.home-footer .brand img {
+  width: 56px;
+  height: auto;
+}
+.home-footer .affiliation {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--home-gold);
+  font-weight: 700;
 }
 .home-footer-grid {
   display: grid;

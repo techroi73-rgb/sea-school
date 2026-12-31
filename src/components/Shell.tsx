@@ -56,26 +56,11 @@ export function Footer() {
         <div className="home-wrap">
           <div className="home-footer-grid">
             <div>
-              <a
-                href="/"
-                className="home-brand-pill mb-4"
-                aria-label={name}
-              >
-                <Image
-                  width={1524}
-                  height={1484}
-                  alt="School crest"
-                  src="/crest.png"
-                  sizes="40px"
-                />
-                <span>
-                  <strong className="home-brand-sea">S.E.A</strong>
-                  <small>Primary &amp; Higher Secondary School</small>
-                </span>
-              </a>
+              <Brand />
+              <div className="affiliation">{affiliation}</div>
               <p className="text-sm leading-relaxed max-w-xs text-slate-300 mt-3">
                 Serving families in K.R. Puram, Bengaluru since 2001, from
-                Nursery to Class 10. {affiliation}.
+                Nursery to Class 10.
               </p>
             </div>
 
