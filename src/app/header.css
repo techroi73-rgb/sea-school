@@ -241,11 +241,11 @@ body:has(.school-menu[open]) {
 .ref-menu-shell {
   width: 100%;
   min-height: 100%;
-  padding: 22px 24px 40px;
+  padding: 16px 24px 20px;
 }
 .ref-menu-topbar {
   width: min(100%, 1230px);
-  margin: 0 auto 48px;
+  margin: 0 auto clamp(18px, 2.6vh, 36px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -302,25 +302,25 @@ body:has(.school-menu[open]) {
   padding: 0;
 }
 .ref-menu-pillars li {
-  margin-bottom: 34px;
+  margin-bottom: clamp(14px, 2vh, 24px);
 }
 .ref-menu-pillars a {
   display: inline-block;
   text-decoration: none;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
 }
 .ref-pillar-prefix {
   display: block;
-  font-size: 24px;
+  font-size: clamp(16px, 1.4vw, 20px);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: 0.3px;
   text-transform: uppercase;
   color: #e5e5e5;
 }
 .ref-pillar-main {
   display: block;
-  font-size: clamp(32px, 2.8vw, 40px);
+  font-size: clamp(26px, 2.2vw, 34px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.5px;
@@ -349,10 +349,10 @@ body:has(.school-menu[open]) {
   transition: width 0.3s ease;
 }
 .ref-menu-pillars a::after {
-  margin-top: 10px;
+  margin-top: 6px;
 }
 .ref-menu-group > ul a::after {
-  margin-top: 5px;
+  margin-top: 3px;
 }
 .ref-menu-pillars a:hover::after,
 .ref-menu-pillars li.current-menu-item a::after,
@@ -372,17 +372,17 @@ body:has(.school-menu[open]) {
   }
 }
 .ref-menu-group {
-  margin-bottom: 36px;
+  margin-bottom: clamp(16px, 2.2vh, 26px);
 }
 .ref-menu-subhead {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   line-height: normal;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #1e1e1e;
-  margin: 0 0 14px;
+  margin: 0 0 8px;
 }
 .ref-menu-group ul {
   list-style: none;
@@ -390,13 +390,13 @@ body:has(.school-menu[open]) {
   padding: 0;
 }
 .ref-menu-group > ul li {
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 .ref-menu-group > ul a {
   display: inline-block;
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 600;
-  line-height: 21px;
+  line-height: 19px;
   letter-spacing: 0.2px;
   text-transform: lowercase;
   color: #d0021b;
@@ -458,20 +458,20 @@ body:has(.school-menu[open]) {
 .ref-news-stack {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 .ref-news-card {
   display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 14px;
+  grid-template-columns: 124px 1fr;
+  gap: 12px;
   align-items: start;
   text-decoration: none;
 }
 .ref-news-thumb {
   position: relative;
-  width: 140px;
-  height: 92px;
+  width: 124px;
+  height: 74px;
   overflow: hidden;
   border-radius: 0;
   background: #f1f5f9;
@@ -506,7 +506,7 @@ body:has(.school-menu[open]) {
   text-decoration: none;
 }
 .ref-menu-credits {
-  margin-top: 44px;
+  margin-top: clamp(16px, 2.2vh, 28px);
   font-size: 10px;
   line-height: 13px;
   text-transform: lowercase;
