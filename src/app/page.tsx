@@ -1,5 +1,5 @@
+import { Hero } from "@/components/Hero";
 import {
-  HomeHero,
   HomeStatsStrip,
   HomeSeaLetters,
   HomeSeaNow,
@@ -19,7 +19,7 @@ export const metadata = seo("index");
 export default function Home() {
   return (
     <div className="home-page">
-      <HomeHero />
+      <Hero />
       <HomeStatsStrip />
       <HomeSeaLetters />
       <HomeSeaNow />
